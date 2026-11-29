@@ -1,0 +1,77 @@
+<!doctype html>
+<!--
+  HOW TO EDIT (English)
+  1. Change only the lines marked data-edit. One idea per slide. Slide counter top-right: "02 / 07".
+  2. Theme: data-theme="dark" on #frame = dark set (default for video-first audiences). data-theme="light" = paper set
+     (v1.1: member chose LIGHT for the LinkedIn carousel). Or add #theme=light / #theme=dark to the end of the address (#guides&theme=light shows the safe box too).
+  3. Open in Chrome. Add #guides to see the safe box (72 px every side). Export:
+     "$CHROME_PATH" --headless=new --screenshot=slide-02.png --window-size=1080,1350 --hide-scrollbars "carousel-slide.html#theme=light"
+  4. Every slide of one carousel uses the same theme. First slide = hook, last slide = one action + wordmark.
+  5. Compliance carousel? Keep "Not legal advice." on the last slide at least.
+  Template: carousel 1080×1350 · DARK + LIGHT · brand Quietharbour Security · tokens v1.1 · 2026-10-31
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quietharbour Security — carousel slide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root { /* light roles from tokens.json */
+    --color-bg: #F6F4EF; --color-surface: #FFFFFF; --color-text-1: #101828; --color-text-2: #3F4B5E; --color-text-3: #5B6675;
+    --color-primary: #1F4E99; --color-on-primary: #FFFFFF; --color-secondary: #D9E2F2; --color-accent: #19776A; --color-on-accent: #FFFFFF;
+    --border-card: 1px solid rgba(16,24,40,0.12);
+    --font-heading: "Manrope", "Inter", system-ui, sans-serif; --font-body: "Inter", system-ui, sans-serif; --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    --size-headline: 80px; --size-body: 44px; --size-label: 30px; --size-number: 150px;
+    --space: 8px; --radius: 12px;
+    --safe-top: 72px; --safe-bottom: 72px; --safe-left: 72px; --safe-right: 72px;
+  }
+  #frame[data-theme="dark"] { /* dark set from tokens.json */
+    --color-bg: #0B1220; --color-surface: #161F31; --color-text-1: #EEF2F7; --color-text-2: #B6C2D3; --color-text-3: #8B99AE;
+    --color-primary: #8DB0F2; --color-on-primary: #0B1220; --color-secondary: #22304A; --color-accent: #5FD0BD; --color-on-accent: #0B1220;
+    --border-card: 1px solid rgba(238,242,247,0.14);
+  }
+  html, body { margin: 0; background: #888; }
+  #frame { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--color-bg); color: var(--color-text-1); font-family: var(--font-body); }
+  .safe { position: absolute; top: var(--safe-top); bottom: var(--safe-bottom); left: var(--safe-left); right: var(--safe-right); display: grid; grid-template-rows: auto auto 1fr auto; gap: calc(var(--space) * 4); }
+  .head { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--font-mono); font-size: var(--size-label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-3); }
+  .head b { color: var(--color-accent); font-weight: 500; }
+  .number { font-family: var(--font-heading); font-size: var(--size-number); font-weight: 800; line-height: 1; letter-spacing: -0.04em; color: var(--color-primary); padding-top: 0.1em; }
+  .headline { font-family: var(--font-heading); font-size: var(--size-headline); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; margin: 0; padding-top: 0.2em; }
+  .body { font-size: var(--size-body); line-height: 1.45; color: var(--color-text-2); margin: calc(var(--space) * 3) 0 0; max-width: 92%; }
+  .card { background: var(--color-surface); border: var(--border-card); border-radius: var(--radius); padding: calc(var(--space) * 3) calc(var(--space) * 4); font-family: var(--font-mono); font-size: var(--size-label); line-height: 1.5; color: var(--color-text-2); align-self: end; }
+  .card span { color: var(--color-accent); }
+  .foot { display: flex; justify-content: space-between; align-items: center; border-top: 2px solid var(--color-text-3); padding-top: calc(var(--space) * 3); }
+  .legal { font-family: var(--font-mono); font-size: 26px; color: var(--color-text-3); }
+  .logo { font-family: var(--font-heading); font-weight: 700; font-size: 36px; color: var(--color-text-1); }
+  .safe-guides { display: none; position: absolute; top: var(--safe-top); bottom: var(--safe-bottom); left: var(--safe-left); right: var(--safe-right); border: 3px dashed rgba(255,0,0,.7); pointer-events: none; }
+  body.guides .safe-guides { display: block; }
+</style>
+</head>
+<body>
+<div id="frame" data-format="carousel" data-brand="Quietharbour Security" data-theme="dark">
+  <div class="safe">
+    <div class="head"><span data-edit="text"><b>Incident readiness</b> · in 7 slides</span><span data-edit="text">02 / 07</span></div>
+    <div class="number" data-edit="text">4 h 20 m</div>
+    <div>
+      <h1 class="headline" data-edit="text">That is the median time to restore one database</h1>
+      <p class="body" data-edit="text">Measured across eleven real restores we ran with clients this year. Nobody had a backup problem. Everybody had a restore problem.</p>
+    </div>
+    <div>
+      <div class="card" data-edit="text"><span>evidence</span> · 11 restores · fastest 48 m · slowest 19 h · 3 needed a vendor ticket</div>
+      <div class="foot" style="margin-top: 32px;">
+        <span class="legal" data-edit="text">Not legal advice.</span>
+        <!-- data-edit="logo": replace with <img src="logo-wordmark.svg"> -->
+        <span class="logo" data-edit="logo">quietharbour</span>
+      </div>
+    </div>
+  </div>
+  <div class="safe-guides"></div>
+</div>
+<script>
+  const q = new URLSearchParams(location.search + '&' + location.hash.slice(1));
+  if (q.has('guides')) document.body.classList.add('guides');
+  if (q.get('theme')) document.getElementById('frame').dataset.theme = q.get('theme');
+</script>
+</body>
+</html>

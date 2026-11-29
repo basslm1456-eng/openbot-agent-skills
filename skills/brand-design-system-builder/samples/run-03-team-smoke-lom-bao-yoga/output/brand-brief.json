@@ -1,0 +1,25 @@
+{
+  "meta": { "brief_version": "1.0", "created": "2026-10-31", "member_language": "th", "slug": "lom-bao-yoga", "source": "conversation" },
+  "business": { "name": "ลมเบา โยคะ", "name_fixed": true, "offer": "สตูดิโอโยคะกลุ่มเล็ก 6 คน ย่านอารีย์ และคลาสออนไลน์ (มีคลาสเช้า 6:30)", "industry": "wellness / yoga studio", "price_level": "mid", "primary_action": "จองคลาสผ่าน LINE" },
+  "audience": { "who": "ผู้หญิงทำงานออฟฟิศ 30–45 ปี กรุงเทพฯ ปวดหลัง เครียด", "markets": ["Bangkok"], "wants": "มีเวลาของตัวเอง หายเครียด หลังดีขึ้น" },
+  "language": { "main": "th", "others": ["en"], "scripts": ["thai", "latin"] },
+  "platforms": [
+    { "name": "instagram", "formats": ["feed-portrait", "story-reel"], "content_type": "mix" },
+    { "name": "youtube", "formats": ["yt-thumbnail"], "content_type": "talking-head" },
+    { "name": "line", "formats": [], "content_type": "graphic" }
+  ],
+  "personality": { "words": ["สงบ", "พรีเมียมแต่อบอุ่น", "ตรงไปตรงมา"], "person_at_party": "พูดเบา ๆ แต่ทุกคนหันมาฟัง", "feel_after_2s": "หายใจออกยาว ๆ", "never_feel": ["ฟิตเนสตะโกน", "แพงจนไม่กล้าเข้า"], "values": ["เวลาที่เป็นของคุณจริง ๆ (assumption)"] },
+  "taste": {
+    "likes": [ { "what": "บัญชีตกแต่งบ้านสไตล์สแกนดิเนเวีย ถ่ายแสงธรรมชาติ", "why": "แสงนุ่ม พื้นที่ว่าง" }, { "what": "แบรนด์ชาญี่ปุ่น", "why": "ขาวเยอะ ตัวหนังสือน้อย" } ],
+    "dislikes": [ { "what": "ลุคฟิตเนสนีออน", "why": "ตะโกน ไม่สงบ" }, { "what": "รูปสต็อกท่าโยคะผาดโผน", "why": "ไม่จริง กดดันคนเริ่มต้น" } ],
+    "colours_have": ["เขียวเซจ", "ขาวนวล"], "colours_avoid": ["ชมพูหวาน"], "fonts_have": [], "font_feel": "นุ่มคม อ่านง่าย ไม่ใช้ลายมือ (assumption)", "look": "both"
+  },
+  "assets": { "logo": "", "photos": "รูปสตูดิโอและครู ถ่ายมือถือตอนเช้า แสงเข้าหน้าต่าง", "old_posts": "", "keep_exactly": [], "open_to_change": [] },
+  "rules": { "must_include": ["LINE @lombao-yoga", "อารีย์"], "must_avoid": ["คำว่า รักษา", "คำว่า หายขาด", "เคลมทางการแพทย์"], "print": false },
+  "assumptions": [
+    { "field": "personality.values", "assumed": "เวลาที่เป็นของคุณจริง ๆ", "why": "จาก A2 อยากมีเวลาของตัวเอง" },
+    { "field": "taste.font_feel", "assumed": "นุ่มคม อ่านง่าย ไม่ใช้ลายมือ", "why": "จากแบรนด์ที่ชอบ (ขาวเยอะ ตัวหนังสือน้อย)" },
+    { "field": "business.price_level", "assumed": "mid", "why": "พรีเมียมแต่อบอุ่น + ห้ามแพงจนไม่กล้าเข้า" }
+  ],
+  "confirmed": { "by_member": true, "quote": "ใช่ค่ะ เพิ่มว่าออนไลน์มีคลาสเช้า 6:30 ด้วย", "date": "2026-10-31" }
+}

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Halbrook AI — 3 directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=Noto+Sans+JP:wght@400;500;700&family=Fira+Sans:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500&family=Shippori+Mincho:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; background: #ffffff; }
+  body { font-family: "IBM Plex Sans", "Noto Sans JP", system-ui, sans-serif; color: #161B26; }
+  .head { padding: 40px 48px 24px; border-bottom: 1px solid #D9D5CC; }
+  .head h1 { font-size: 30px; font-weight: 600; letter-spacing: -0.01em; }
+  .head p { font-size: 16px; color: #5C6670; margin-top: 6px; }
+  .row { padding: 36px 48px 40px; border-bottom: 1px solid #D9D5CC; }
+  .row .title { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px; }
+  .row .title h2 { font-size: 24px; font-weight: 600; }
+  .row .title span { font-size: 14px; color: #5C6670; text-transform: uppercase; letter-spacing: 0.06em; }
+  .swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 20px; }
+  .sw { height: 112px; border: 1px solid rgba(0,0,0,.08); padding: 10px 12px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .sw b { font-size: 13px; font-weight: 600; }
+  .sw small { font-size: 12px; opacity: .85; }
+  .sample { display: grid; grid-template-columns: 1fr 300px; gap: 20px; }
+  .page { border: 1px solid rgba(0,0,0,.08); padding: 36px 40px; min-height: 380px; position: relative; }
+  .page .label { font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; margin-bottom: 18px; }
+  .page h3 { font-size: 54px; line-height: 1.12; letter-spacing: -0.01em; margin-bottom: 18px; }
+  .page .jp { font-size: 34px; line-height: 1.5; margin-bottom: 18px; }
+  .page p { font-size: 21px; line-height: 1.5; max-width: 560px; margin-bottom: 18px; }
+  .page .num { font-size: 20px; font-variant-numeric: tabular-nums; display: block; }
+  .page .mark { text-align: right; margin-top: 22px; font-size: 22px; }
+  .thumb { border: 1px solid rgba(0,0,0,.08); padding: 28px 28px; display: flex; flex-direction: column; justify-content: space-between; }
+  .thumb .t { font-size: 15px; text-transform: uppercase; letter-spacing: 0.08em; opacity: .75; }
+  .thumb h4 { font-size: 44px; line-height: 1.1; }
+  .thumb .jp { font-size: 22px; line-height: 1.5; margin-top: 10px; }
+  .note { font-size: 15px; color: #5C6670; margin-top: 14px; line-height: 1.45; }
+
+  /* A · Ruled Ink */
+  .a { font-family: "IBM Plex Sans", "Noto Sans JP", system-ui, sans-serif; }
+  .a .page { background: #F7F4EE; color: #161B26; border-top: 1px solid #161B26; border-bottom: 1px solid #161B26; }
+  .a .page .label { color: #5C6670; font-family: "IBM Plex Mono", monospace; }
+  .a .page h3 { font-weight: 600; }
+  .a .page h3 em { font-style: normal; color: #C73E1D; }
+  .a .page .num { color: #5C6670; font-family: "IBM Plex Mono", monospace; border-top: 1px solid #161B26; padding-top: 10px; display: inline-block; }
+  .a .page .mark { font-weight: 500; }
+  .a .page .mark span { border-bottom: 1px solid #1C2D4F; padding-bottom: 2px; margin-right: 8px; color: #1C2D4F; }
+  .a .thumb { background: #161B26; color: #F7F4EE; }
+  .a .thumb h4 { font-weight: 600; }
+  .a .thumb .t { color: #9AA3AE; }
+  .a .thumb h4 em { font-style: normal; color: #E8745A; }
+
+  /* B · Quiet Margin */
+  .b { font-family: "Fira Sans", "Zen Kaku Gothic New", system-ui, sans-serif; }
+  .b .page { background: #F8F5EF; color: #26201C; padding: 56px 72px; }
+  .b .page .label { color: #73685D; text-transform: none; letter-spacing: 0; font-weight: 400; }
+  .b .page h3 { font-weight: 500; }
+  .b .page h3 em { font-style: normal; border-bottom: 2px solid #4F6640; }
+  .b .page p { color: #26201C; }
+  .b .page .num { color: #73685D; }
+  .b .page .mark { font-weight: 400; letter-spacing: 0.02em; color: #4A3B32; }
+  .b .page .mark span { margin-right: 1em; }
+  .b .thumb { background: #26201C; color: #F8F5EF; }
+  .b .thumb h4 { font-weight: 500; }
+  .b .thumb .t { color: #9DB07E; opacity: 1; }
+
+  /* C · Bold Folio */
+  .c { font-family: "Inter", "Shippori Mincho", system-ui, sans-serif; }
+  .c .page { background: #FAF7F2; color: #1E2A26; }
+  .c .page .label { color: #5F6E68; }
+  .c .page h3 { font-family: "Fraunces", "Shippori Mincho", serif; font-weight: 700; font-optical-sizing: auto; font-size: 60px; }
+  .c .page h3 em { font-style: normal; color: #8A2E2B; }
+  .c .page .jp { font-family: "Shippori Mincho", serif; font-weight: 700; }
+  .c .page .rule { height: 1px; background: #5F6E68; width: 120px; margin-bottom: 18px; }
+  .c .page .num { color: #173F36; }
+  .c .page .mark { font-family: "Fraunces", serif; font-weight: 600; font-size: 24px; color: #173F36; }
+  .c .page .mark i { font-style: normal; color: #8A2E2B; }
+  .c .thumb { background: #1E2A26; color: #FAF7F2; }
+  .c .thumb h4 { font-family: "Fraunces", "Shippori Mincho", serif; font-weight: 700; font-size: 48px; }
+  .c .thumb h4 em { font-style: normal; color: #F2A49E; }
+  .c .thumb .t { color: #A9B5AF; opacity: 1; }
+  .c .thumb .jp { font-family: "Shippori Mincho", serif; }
+</style>
+</head>
+<body>
+<div class="head">
+  <h1>Halbrook AI — three directions</h1>
+  <p>Light main look · warm white + one deep ink · no gradient, no purple, no neon · fonts OFL · 2026-10-31 · Director</p>
+</div>
+
+<!-- A -->
+<section class="row a">
+  <div class="title"><h2>A · Ruled Ink</h2><span>cool ink · grotesk · figure-like · modern</span></div>
+  <div class="swatches">
+    <div class="sw" style="background:#F7F4EE;color:#161B26"><b>#F7F4EE</b><small>paper · background</small></div>
+    <div class="sw" style="background:#161B26;color:#F7F4EE"><b>#161B26</b><small>ink · text</small></div>
+    <div class="sw" style="background:#1C2D4F;color:#F7F4EE"><b>#1C2D4F</b><small>deep ink blue · primary</small></div>
+    <div class="sw" style="background:#5C6670;color:#F7F4EE"><b>#5C6670</b><small>slate · secondary</small></div>
+    <div class="sw" style="background:#C73E1D;color:#F7F4EE"><b>#C73E1D</b><small>vermilion · accent</small></div>
+  </div>
+  <div class="sample">
+    <div class="page">
+      <div class="label">Fig. 1 · Bill of lading</div>
+      <h3>Documents in.<br>Checked data <em>out.</em></h3>
+      <div class="jp">書類を、確認済みのデータに。</div>
+      <p>Ledgerline reads bills of lading, claims forms and invoices — and shows you where it is not sure.</p>
+      <div class="num">12,480 pages · 0.6 % flagged · 2026-10</div>
+      <div class="mark"><span>Halbrook</span>AI</div>
+    </div>
+    <div class="thumb">
+      <div class="t">YouTube · dark set</div>
+      <div><h4>Where it <em>fails</em></h4><div class="jp">失敗する場所</div></div>
+    </div>
+  </div>
+  <div class="note">IBM Plex Sans 400/500/600 + Noto Sans JP 400/500/700 · IBM Plex Mono 500 for labels (optional) · OFL · wordmark: Plex Sans Medium, rule under "Halbrook" only</div>
+</section>
+
+<!-- B -->
+<section class="row b">
+  <div class="title"><h2>B · Quiet Margin</h2><span>warm ink · humanist sans · architectural · quietest</span></div>
+  <div class="swatches">
+    <div class="sw" style="background:#F8F5EF;color:#26201C"><b>#F8F5EF</b><small>warm white · background</small></div>
+    <div class="sw" style="background:#26201C;color:#F8F5EF"><b>#26201C</b><small>umber ink · text</small></div>
+    <div class="sw" style="background:#4A3B32;color:#F8F5EF"><b>#4A3B32</b><small>deep umber · primary</small></div>
+    <div class="sw" style="background:#E6DFD3;color:#26201C"><b>#E6DFD3</b><small>stone · secondary</small></div>
+    <div class="sw" style="background:#4F6640;color:#F8F5EF"><b>#4F6640</b><small>moss · accent</small></div>
+  </div>
+  <div class="sample">
+    <div class="page">
+      <div class="label">Ledgerline</div>
+      <h3>Documents in.<br>Checked data <em>out.</em></h3>
+      <div class="jp">書類を、確認済みのデータに。</div>
+      <p>Ledgerline reads bills of lading, claims forms and invoices — and shows you where it is not sure.</p>
+      <div class="num">12,480 pages · 0.6 % flagged · 2026-10</div>
+      <div class="mark"><span>halbrook</span>ai</div>
+    </div>
+    <div class="thumb">
+      <div class="t">YouTube · dark set</div>
+      <div><h4>Where it fails</h4><div class="jp">失敗する場所</div></div>
+    </div>
+  </div>
+  <div class="note">Fira Sans 400/500/600 + Zen Kaku Gothic New 400/500/700 · OFL · wordmark: lowercase, a full em of space between "halbrook" and "ai"</div>
+</section>
+
+<!-- C -->
+<section class="row c">
+  <div class="title"><h2>C · Bold Folio</h2><span>green ink · editorial serif · classic · louder headline</span></div>
+  <div class="swatches">
+    <div class="sw" style="background:#FAF7F2;color:#1E2A26"><b>#FAF7F2</b><small>cream · background</small></div>
+    <div class="sw" style="background:#1E2A26;color:#FAF7F2"><b>#1E2A26</b><small>green-black · text</small></div>
+    <div class="sw" style="background:#173F36;color:#FAF7F2"><b>#173F36</b><small>bottle green · primary</small></div>
+    <div class="sw" style="background:#5F6E68;color:#FAF7F2"><b>#5F6E68</b><small>sage · secondary</small></div>
+    <div class="sw" style="background:#8A2E2B;color:#FAF7F2"><b>#8A2E2B</b><small>oxblood · accent</small></div>
+  </div>
+  <div class="sample">
+    <div class="page">
+      <div class="label">Notes from the model · 04</div>
+      <h3>Documents in.<br>Checked data <em>out.</em></h3>
+      <div class="jp">書類を、確認済みのデータに。</div>
+      <div class="rule"></div>
+      <p>Ledgerline reads bills of lading, claims forms and invoices — and shows you where it is not sure.</p>
+      <div class="num">12,480 pages · 0.6 % flagged · 2026-10</div>
+      <div class="mark">Halbrook AI<i>.</i></div>
+    </div>
+    <div class="thumb">
+      <div class="t">YouTube · dark set</div>
+      <div><h4>Where it <em>fails</em></h4><div class="jp">失敗する場所</div></div>
+    </div>
+  </div>
+  <div class="note">Fraunces 600/700 headings + Inter 400/500 body + Shippori Mincho 400/600/700 (Japanese) · OFL · wordmark: "Halbrook AI." with an oxblood full stop</div>
+</section>
+</body>
+</html>

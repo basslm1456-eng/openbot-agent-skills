@@ -1,0 +1,78 @@
+{
+  "meta": {
+    "brief_version": "1.1",
+    "created": "2026-10-31",
+    "member_language": "th",
+    "slug": "tiew-ruea-lung-tom",
+    "source": "conversation"
+  },
+  "business": {
+    "name": "เตี๋ยวเรือลุงต้อม",
+    "name_fixed": true,
+    "offer": "ก๋วยเตี๋ยวเรือ นนทบุรี ต้มน้ำซุปเองทุกเช้า 15 บาท/ชาม เปิดมา 20 กว่าปี",
+    "industry": "food-street",
+    "price_level": "budget",
+    "primary_action": "ทัก LINE สั่งกลับบ้าน / มาที่ร้าน"
+  },
+  "audience": {
+    "who": "คนแถวบ้าน · พนักงานออฟฟิศใกล้ร้านช่วงเที่ยง · วัยรุ่นที่เห็นจาก TikTok",
+    "markets": ["นนทบุรี", "กรุงเทพฯ ฝั่งเหนือ"],
+    "wants": "ของอร่อย ถูก ร้านจริง ไม่ปรุงแต่ง"
+  },
+  "language": {
+    "main": "th",
+    "others": [],
+    "scripts": ["thai", "latin"]
+  },
+  "platforms": [
+    { "name": "tiktok", "formats": ["story-reel"], "content_type": "mix" },
+    { "name": "facebook", "formats": ["feed-square", "story-reel", "cover-fb"], "content_type": "photo" },
+    { "name": "line", "formats": [], "content_type": "graphic" }
+  ],
+  "personality": {
+    "words": ["อบอุ่น", "ขี้เล่น", "บ้าน ๆ ของจริง"],
+    "person_at_party": "ลุงใจดีที่ตะโกนทักลูกค้าประจำทุกคน พูดตรง ตลกนิด ๆ (เดาให้ สมาชิกยืนยันแล้ว)",
+    "feel_after_2s": "หิว + ร้านนี้น่ารักจัง",
+    "never_feel": ["เชนใหญ่", "แพง", "แอปส่งอาหาร"],
+    "values": ["ต้มเองทุกเช้า", "ราคาเดิม", "ของจริง", "คำประจำร้าน: กินให้อิ่มก่อนค่อยจ่าย"]
+  },
+  "taste": {
+    "likes": [
+      { "what": "เพจคาเฟ่เล็ก ๆ ที่ถ่ายอาหารโทนอุ่นแบบฟิล์ม", "why": "ดูแล้วอยากกิน" },
+      { "what": "ป้ายตลาดเขียนมือ แดง/ครีม", "why": "ดูเป็นของจริง" }
+    ],
+    "dislikes": [
+      { "what": "ร้านเชนที่เนี้ยบเหมือนกันหมด", "why": "ดูไม่มีคน" },
+      { "what": "สีนีออนสะท้อนแสงแบบแอปส่งอาหาร", "why": "ไม่ใช่ร้าน" }
+    ],
+    "colours_have": ["แดงเข้มเหมือนน้ำตก (ป้ายหน้าร้าน ไม่มีโค้ด)"],
+    "colours_avoid": ["เขียวนีออน", "ส้มนีออน"],
+    "fonts_have": [],
+    "font_feel": "มน ปลายนุ่ม + คำเด่นลายมือ (เดาให้)",
+    "look": "both"
+  },
+  "assets": {
+    "logo": "",
+    "photos": "รูปจากมือถือ: เรือ ชาม พ่อตักเส้น",
+    "old_posts": "โพสต์ Facebook ถ่ายเอง ไม่มีรูปแบบ",
+    "keep_exactly": ["ชื่อร้าน", "สีแดงป้ายหน้าร้าน"],
+    "open_to_change": ["ทุกอย่างที่เหลือ"]
+  },
+  "rules": {
+    "must_include": ["LINE @lungtom-boat"],
+    "must_avoid": ["หน้าตาเหมือนเชนดัง"],
+    "print": false
+  },
+  "assumptions": [
+    { "field": "personality.person_at_party", "assumed": "ลุงใจดีตะโกนทักลูกค้าประจำ", "why": "จากคำว่า อบอุ่น ขี้เล่น บ้าน ๆ" },
+    { "field": "personality.values", "assumed": "ต้มเองทุกเช้า ราคาเดิม ของจริง", "why": "สมาชิกเล่าเรื่องน้ำซุปกับราคาเอง" },
+    { "field": "taste.font_feel", "assumed": "ตัวมนปลายนุ่ม + คำเด่นลายมือ 1 คำ", "why": "ชอบป้ายเขียนมือ และต้องอ่านง่ายบนมือถือ" },
+    { "field": "platforms[].content_type", "assumed": "รูปถ่ายนำ คลิปรอง", "why": "มีรูปเยอะ ไม่มีกราฟิก" },
+    { "field": "business.price_level", "assumed": "budget", "why": "15 บาท/ชาม" }
+  ],
+  "confirmed": {
+    "by_member": true,
+    "quote": "ใช่ค่ะ แก้นิดนึง … ขอเพิ่มว่าพ่อชอบพูดว่า \"กินให้อิ่มก่อนค่อยจ่าย\" … ที่เหลือโอเคหมด",
+    "date": "2026-10-31"
+  }
+}

@@ -1,0 +1,416 @@
+{
+ "pack": "02 Future UI",
+ "version": "v1.2",
+ "tone": "โทนเทคล้ำสมัย คม สั้น สะอาด ไม่การ์ตูน ไม่เลเซอร์",
+ "format": "moves",
+ "sounds_dir": ".",
+ "note": "ไฟล์ทุกตัว ≈ −16 LUFS · gain_db = ปรับจากไฟล์ตอนวางลงคลิปคนพูด (ผ่านการฟังแล้ว) · ใช้กับ tools/auto_sfx.py",
+ "rules": {
+  "lead_s": 0.05,
+  "family_gap_s": 2.5,
+  "voice_floor_db": -5,
+  "master": "−14 LUFS · true peak ≤ −1.5 dB",
+  "spacing": "จังหวะเดียว = เสียงเดียว (<0.3 วิ) · ห่าง <0.8 วิ เก็บตัวสำคัญ · กลุ่มเดียวกันห่าง whoosh 2.5 / hit 1.5 / boom 6 / build 4 / ui 0.8 วิ",
+  "density": "คนพูดหน้ากล้อง ≈ 1 เสียงต่อ 2–3 วิ (คลิปตัวอย่าง 64 จุด / 3 นาที) · ไม่ต้องมีเสียงทุกฉาก"
+ },
+ "pair_ok": [],
+ "std_roles": {},
+ "roles": {
+  "Glitch": {
+   "code": "TRN",
+   "category": "01_Transitions",
+   "use_when": "เปลี่ยนเรื่อง / ฉากที่ภาพกระตุกแบบกลิตช์",
+   "files": [
+    "01_Transitions/TRN_Glitch_1.wav"
+   ],
+   "gain_db": -10,
+   "align": "peak",
+   "align_offset": 0.0,
+   "group": "whoosh",
+   "priority": 5,
+   "big": false,
+   "on_voice": true,
+   "tested_with_voice": true,
+   "anchor_s": [
+    0.145
+   ],
+   "dur_s": [
+    0.513
+   ],
+   "level_peak_db": -13,
+   "mix_db": 0.0
+  },
+  "Reveal": {
+   "code": "TRN",
+   "category": "01_Transitions",
+   "use_when": "ภาพขยายเต็มจอ / ซูม / แฟลชเปิดภาพ — เสียงยืดดิจิทัล ผู้ตรวจเลือกใช้แทนเสียงลมหลายจุด",
+   "files": [
+    "01_Transitions/TRN_Reveal_1.wav",
+    "01_Transitions/TRN_Reveal_2.wav",
+    "01_Transitions/TRN_Reveal_3.wav",
+    "01_Transitions/TRN_Reveal_4.wav",
+    "01_Transitions/TRN_Reveal_5.wav"
+   ],
+   "gain_db": -10,
+   "align": "peak",
+   "align_offset": 0.0,
+   "group": "whoosh",
+   "priority": 4,
+   "big": false,
+   "on_voice": true,
+   "tested_with_voice": true,
+   "anchor_s": [
+    0.587,
+    0.208,
+    0.466,
+    0.102,
+    0.032
+   ],
+   "dur_s": [
+    1.6,
+    1.247,
+    1.6,
+    1.096,
+    0.768
+   ],
+   "level_peak_db": -13,
+   "mix_db": 0.0
+  },
+  "Sweep": {
+   "code": "TRN",
+   "category": "01_Transitions",
+   "use_when": "เปลี่ยนฉากเร็ว ปัดภาพ — ใช้บ่อยที่สุดในหมวดนี้",
+   "files": [
+    "01_Transitions/TRN_Sweep_1.wav",
+    "01_Transitions/TRN_Sweep_2.wav"
+   ],
+   "gain_db": -9,
+   "align": "peak",
+   "align_offset": 0.0,
+   "group": "whoosh",
+   "priority": 3,
+   "big": false,
+   "on_voice": true,
+   "tested_with_voice": true,
+   "anchor_s": [
+    0.164,
+    0.43
+   ],
+   "dur_s": [
+    0.524,
+    0.9
+   ],
+   "level_peak_db": -12,
+   "mix_db": 0.0
+  },
+  "Blip": {
+   "code": "ACC",
+   "category": "02_Accents_Text",
+   "use_when": "ตัวหนังสือ / การ์ดโผล่บนจอ — ใช้บ่อยที่สุด",
+   "files": [
+    "02_Accents_Text/TXT_Blip_1.wav",
+    "02_Accents_Text/TXT_Blip_2.wav",
+    "02_Accents_Text/TXT_Blip_3.wav"
+   ],
+   "gain_db": -7,
+   "align": "peak",
+   "align_offset": 0.0,
+   "group": "ui",
+   "priority": 6,
+   "big": false,
+   "on_voice": true,
+   "tested_with_voice": true,
+   "anchor_s": [
+    0.097,
+    0.076,
+    0.006
+   ],
+   "dur_s": [
+    0.174,
+    0.169,
+    0.35
+   ],
+   "level_peak_db": -10,
+   "mix_db": 0.0
+  },
+  "Ding": {
+   "code": "ACC",
+   "category": "02_Accents_Text",
+   "use_when": "คำเน้นตอนคนพูดหน้ากล้อง · เงิน · ผลลัพธ์ · ตัวเลขดี ๆ (ใช้แทนเสียงกระแทก) · Ding_2 = ติ๊กถูก / ผ่าน / อนุมัติ",
+   "files": [
+    "02_Accents_Text/TXT_Ding_1.wav",
+    "02_Accents_Text/TXT_Ding_2.wav"
+   ],
+   "gain_db": -9,
+   "align": "peak",
+   "align_offset": 0.0,
+   "group": "ui",
+   "priority": 7,
+   "big": false,
+   "on_voice": true,
+   "tested_with_voice": true,
+   "anchor_s": [
+    0.023,
+    0.139
+   ],
+   "dur_s": [
+    1.4,
+    0.72
+   ],
+   "level_peak_db": -12,
+   "mix_db": 0.0
+  },
+  "Pop": {
+   "code": "ACC",
+   "category": "02_Accents_Text",
+   "use_when": "ตัวหนังสือเด้งออกมา",
+   "files": [
+    "02_Accents_Text/TXT_Pop.wav"
+   ],
+   "gain_db": -7,
+   "align": "peak",
+   "align_offset": 0.0,
+   "group": "ui",
+   "priority": 4,
+   "big": false,
+   "on_voice": true,
+   "tested_with_voice": false,
+   "anchor_s": [
+    0.017
+   ],
+   "dur_s": [
+    0.212
+   ],
+   "level_peak_db": -10,
+   "mix_db": 0.0
+  },
+  "Type": {
+   "code": "ACC",
+   "category": "02_Accents_Text",
+   "use_when": "ตัวหนังสือพิมพ์ขึ้นทีละตัว — เสียงเริ่มพร้อมตัวแรก",
+   "files": [
+    "02_Accents_Text/TXT_Type_1.wav",
+    "02_Accents_Text/TXT_Type_2.wav"
+   ],
+   "gain_db": -4,
+   "align": "start",
+   "align_offset": 0.0,
+   "group": "micro",
+   "priority": 5,
+   "big": false,
+   "on_voice": true,
+   "tested_with_voice": true,
+   "anchor_s": [
+    0.172,
+    0.732
+   ],
+   "dur_s": [
+    0.762,
+    0.927
+   ],
+   "level_peak_db": -7,
+   "mix_db": 0.0
+  },
+  "Click": {
+   "code": "ACC",
+   "category": "02_Accents_Text",
+   "use_when": "ไอคอนโผล่ / เคอร์เซอร์กดปุ่ม / ติ๊กถูก / รายการ 1-2-3",
+   "files": [
+    "02_Accents_Text/UI_Click_2.wav",
+    "02_Accents_Text/UI_Click_3.wav"
+   ],
+   "gain_db": -9,
+   "align": "peak",
+   "align_offset": 0.0,
+   "group": "ui",
+   "priority": 5,
+   "big": false,
+   "on_voice": true,
+   "tested_with_voice": true,
+   "anchor_s": [
+    0.047,
+    0.043
+   ],
+   "dur_s": [
+    0.3,
+    0.366
+   ],
+   "level_peak_db": -12,
+   "mix_db": 0.0
+  },
+  "Count": {
+   "code": "ACC",
+   "category": "02_Accents_Text",
+   "use_when": "ตัวเลขวิ่ง / นับถอยหลัง / ตาราง — ไฟล์ยาว 1–1.4 วิ เลือกตามความยาวของตัวเลขที่วิ่ง",
+   "files": [
+    "02_Accents_Text/UI_Count_2.wav",
+    "02_Accents_Text/UI_Count_4.wav",
+    "02_Accents_Text/UI_Count_6.wav"
+   ],
+   "gain_db": -10,
+   "align": "peak_at",
+   "align_offset": 0.05,
+   "group": "ui",
+   "priority": 7,
+   "big": false,
+   "on_voice": true,
+   "tested_with_voice": false,
+   "anchor_s": [
+    1.156,
+    0.088,
+    0.014
+   ],
+   "dur_s": [
+    1.4,
+    1.4,
+    0.952
+   ],
+   "level_peak_db": -13,
+   "mix_db": 0.0
+  },
+  "Hover": {
+   "code": "ACC",
+   "category": "02_Accents_Text",
+   "use_when": "กล่อง UI / หน้าต่างลอยขึ้น",
+   "files": [
+    "02_Accents_Text/UI_Hover_1.wav",
+    "02_Accents_Text/UI_Hover_2.wav",
+    "02_Accents_Text/UI_Hover_3.wav"
+   ],
+   "gain_db": -7,
+   "align": "peak",
+   "align_offset": 0.0,
+   "group": "ui",
+   "priority": 5,
+   "big": false,
+   "on_voice": true,
+   "tested_with_voice": true,
+   "anchor_s": [
+    0.246,
+    0.027,
+    0.084
+   ],
+   "dur_s": [
+    0.515,
+    0.223,
+    0.566
+   ],
+   "level_peak_db": -10,
+   "mix_db": 0.0
+  },
+  "Drop": {
+   "code": "IMP",
+   "category": "03_Impacts",
+   "use_when": "ปิดฉาก / ตัดดำ / ภาพดับ",
+   "files": [
+    "03_Impacts/IMP_Drop.wav",
+    "03_Impacts/IMP_Drop_2.wav"
+   ],
+   "gain_db": -4,
+   "align": "peak",
+   "align_offset": 0.0,
+   "group": "boom",
+   "priority": 9,
+   "big": true,
+   "on_voice": false,
+   "tested_with_voice": true,
+   "anchor_s": [
+    0.004,
+    0.923
+   ],
+   "dur_s": [
+    2.2,
+    2.2
+   ],
+   "level_peak_db": -7,
+   "mix_db": 0.0
+  },
+  "GlitchHit": {
+   "code": "IMP",
+   "category": "03_Impacts",
+   "use_when": "เปิดคลิป (hook) / ตัวเลขใหญ่ / คำหนัก — ผู้ตรวจเลือกแทนกระแทกใหญ่",
+   "files": [
+    "03_Impacts/IMP_GlitchHit_1.wav",
+    "03_Impacts/IMP_GlitchHit_2.wav",
+    "03_Impacts/IMP_GlitchHit_3.wav",
+    "03_Impacts/IMP_GlitchHit_4.wav"
+   ],
+   "gain_db": -6,
+   "align": "peak",
+   "align_offset": 0.0,
+   "group": "hit",
+   "priority": 8,
+   "big": false,
+   "on_voice": true,
+   "tested_with_voice": true,
+   "anchor_s": [
+    0.392,
+    0.116,
+    0.162,
+    0.109
+   ],
+   "dur_s": [
+    0.8,
+    0.648,
+    0.298,
+    0.582
+   ],
+   "level_peak_db": -9,
+   "mix_db": 0.0
+  },
+  "PowerUp": {
+   "code": "RSR",
+   "category": "04_Risers",
+   "use_when": "ไต่ก่อนประเด็นใหญ่ — เสียงจบตรงจุด แล้วตามด้วย GlitchHit",
+   "files": [
+    "04_Risers/RSR_PowerUp_2.wav"
+   ],
+   "gain_db": -11,
+   "align": "end",
+   "align_offset": 0.0,
+   "group": "build",
+   "priority": 5,
+   "big": false,
+   "on_voice": true,
+   "tested_with_voice": false,
+   "anchor_s": [
+    0.037
+   ],
+   "dur_s": [
+    1.6
+   ],
+   "level_peak_db": -14,
+   "mix_db": 0.0
+  },
+  "SweepUp": {
+   "code": "RSR",
+   "category": "04_Risers",
+   "use_when": "ภาพหดเข้า / ดูดเข้ากลางจอ — เสียงจบตอนภาพหดเสร็จ",
+   "files": [
+    "04_Risers/RSR_SweepUp_1.wav",
+    "04_Risers/RSR_SweepUp_2.wav",
+    "04_Risers/RSR_SweepUp_3.wav"
+   ],
+   "gain_db": -10,
+   "align": "end",
+   "align_offset": 0.02,
+   "group": "whoosh",
+   "priority": 5,
+   "big": false,
+   "on_voice": true,
+   "tested_with_voice": false,
+   "anchor_s": [
+    0.942,
+    0.027,
+    1.009
+   ],
+   "dur_s": [
+    0.975,
+    0.695,
+    1.05
+   ],
+   "level_peak_db": -13,
+   "mix_db": 0.0
+  }
+ }
+}

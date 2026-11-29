@@ -1,0 +1,23 @@
+{
+  "meta": { "brief_version": "1.0", "created": "2026-10-31", "member_language": "en", "slug": "marrowfield-social", "source": "existing-brand" },
+  "business": { "name": "Marrowfield Social", "name_fixed": true, "offer": "12-person social media agency in Lisbon: strategy, content and paid social for DTC fashion and food brands in Portugal, Spain and the UK; monthly newsletter (no template needed)", "industry": "social media agency", "price_level": "premium", "primary_action": "book a call / apply" },
+  "audience": { "who": "Founders and marketing heads at DTC fashion and food brands; potential hires", "markets": ["Portugal", "Spain", "United Kingdom"], "wants": "an agency that makes their brand talked about" },
+  "language": { "main": "en", "others": ["pt"], "scripts": ["latin"] },
+  "platforms": [
+    { "name": "instagram", "formats": ["feed-portrait", "story-reel", "carousel"], "content_type": "mix" },
+    { "name": "linkedin", "formats": ["li-post"], "content_type": "graphic" }
+  ],
+  "personality": { "words": ["bold", "witty", "sharp"], "never_feel": ["corporate", "growth-hacker with rocket emojis", "pastel template-y"], "values": ["Work that gets talked about (assumption)"] },
+  "taste": {
+    "likes": [ { "what": "a Dutch design studio", "why": "huge type, one unexpected colour per piece" }, { "what": "magazine cover typography", "why": "editorial scale and confidence" } ],
+    "dislikes": [ { "what": "blue-gradient agency sites", "why": "corporate, interchangeable" }, { "what": "stock photos of people laughing at laptops", "why": "fake" } ],
+    "colours_have": ["acid lime ≈ #C8FF3D", "black"], "colours_avoid": ["blue gradients", "pastels"], "fonts_have": [], "font_feel": "sharp, condensed, editorial", "look": "both"
+  },
+  "assets": { "logo": "wordmark MARROWFIELD, heavy condensed sans, all caps, tight tracking — described, no file", "photos": "client work screenshots (with permission), team photos", "old_posts": "inconsistent fonts", "keep_exactly": ["wordmark", "acid lime + black"], "open_to_change": ["fonts", "layout", "everything else"] },
+  "rules": { "must_include": ["@marrowfield"], "must_avoid": ["client logos or numbers without written permission", "guaranteed results claims"], "print": false },
+  "assumptions": [
+    { "field": "personality.values", "assumed": "Work that gets talked about", "why": "from bold · witty and case-study carousels" },
+    { "field": "business.price_level", "assumed": "premium", "why": "12-person specialist team, three markets" }
+  ],
+  "confirmed": { "by_member": true, "quote": "Correct. Add that we also run a monthly newsletter but no template needed for it.", "date": "2026-10-31" }
+}

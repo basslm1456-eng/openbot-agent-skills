@@ -1,0 +1,25 @@
+{
+  "meta": { "brief_version": "1.0", "created": "2026-10-31", "member_language": "en", "slug": "halbrook-ai", "source": "conversation" },
+  "business": { "name": "Halbrook AI", "name_fixed": true, "offer": "Product Ledgerline: document-understanding software that reads bills of lading, claims forms and invoices for logistics and insurance teams and turns them into checked data", "industry": "B2B AI software", "price_level": "premium", "primary_action": "book a demo" },
+  "audience": { "who": "Operations leaders and CTOs at mid-size logistics and insurance companies", "markets": ["Southeast Asia", "Japan", "European Union"], "wants": "fewer manual document errors, proof the tool is reliable" },
+  "language": { "main": "en", "others": ["ja"], "scripts": ["latin", "cjk"] },
+  "platforms": [
+    { "name": "linkedin", "formats": ["li-post", "carousel"], "content_type": "graphic" },
+    { "name": "x", "formats": ["x-post"], "content_type": "graphic" },
+    { "name": "youtube", "formats": ["yt-thumbnail"], "content_type": "talking-head" },
+    { "name": "website", "formats": ["web-og"], "content_type": "graphic" }
+  ],
+  "personality": { "words": ["precise", "calm", "human"], "person_at_party": "the engineer who explains the hard thing in one sentence and doesn't oversell", "feel_after_2s": "these people know what they're doing and won't waste my time", "never_feel": ["sci-fi", "hype", "glowing brain"], "values": ["show the model's limits honestly"] },
+  "taste": {
+    "likes": [ { "what": "a scientific journal's figure style", "why": "thin rules, clear labels, nothing decorative" }, { "what": "a Japanese architecture firm's website", "why": "white space, one accent, thin lines" } ],
+    "dislikes": [ { "what": "purple-to-blue AI gradients", "why": "hype, interchangeable" }, { "what": "robot faces and neural-net glow", "why": "sci-fi" } ],
+    "colours_have": ["warm white", "one deep ink-like colour (not fixed)"], "colours_avoid": ["purple", "neon"], "fonts_have": [], "font_feel": "humanist, readable small, tabular numbers", "look": "both"
+  },
+  "assets": { "logo": "", "photos": "product screenshots, team photos in the office", "old_posts": "", "keep_exactly": [], "open_to_change": [] },
+  "rules": { "must_include": ["Ledgerline on product posts (assumption)"], "must_avoid": ["100% accurate claims", "replaces your team claims", "AI-generated faces"], "print": false },
+  "assumptions": [
+    { "field": "rules.must_include", "assumed": "nothing mandatory on every post; Ledgerline on product posts", "why": "member skipped D4; product name added at M1" },
+    { "field": "business.price_level", "assumed": "premium", "why": "40 people, three regions, CTO audience" }
+  ],
+  "confirmed": { "by_member": true, "quote": "Yes. One edit: our product is called Ledgerline, mention it.", "date": "2026-10-31" }
+}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>halbrook ai — draft wordmark preview (outlined SVG via img)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; background:#fff; font-family:"IBM Plex Mono", ui-monospace, monospace; color:#161B26; }
+  .cap { font-size:14px; color:#5C6670; text-transform:uppercase; letter-spacing:.06em; padding:12px 48px 0; }
+  .panel { padding:24px 48px 40px; display:flex; align-items:center; }
+  .paper { background:#F7F4EE; border-top:1px solid #161B26; border-bottom:1px solid #161B26; }
+  .ink { background:#161B26; color:#F7F4EE; }
+  .ink .cap { color:#9AA3AE; }
+  img { display:block; }
+  .clear { position:relative; display:inline-block; padding:62px; border:1px dashed #C73E1D; }
+  .clear::after { content:"clear space = height of 'h'"; position:absolute; right:12px; bottom:8px; font-size:12px; color:#C73E1D; }
+  .sizes { display:flex; gap:48px; align-items:flex-end; }
+  .draft { font-size:14px; color:#5C6670; padding:24px 48px; line-height:1.5; }
+</style></head>
+<body>
+  <div class="cap">draft · AI-generated · not a final logo · outlined paths from IBM Plex Sans Medium 500 · loaded here as &lt;img&gt; with no web font (proof it is self-contained)</div>
+  <div class="panel paper"><div class="clear"><img src="draft-wordmark.svg" width="560" alt="halbrook ai"></div></div>
+  <div class="ink"><div class="cap">dark version · draft-wordmark-dark.svg · paper #F7F4EE on ink</div>
+    <div class="panel"><img src="draft-wordmark-dark.svg" width="560" alt="halbrook ai"></div></div>
+  <div class="cap">minimum sizes · 160 px (li-post) · 110 px (profile) · 48 px (watermark)</div>
+  <div class="panel paper sizes">
+    <img src="draft-wordmark.svg" width="160" alt=""><img src="draft-wordmark.svg" width="110" alt=""><img src="draft-wordmark.svg" width="48" alt="">
+  </div>
+  <div class="draft">logo/draft-wordmark.svg (ink) · logo/draft-wordmark-dark.svg (paper) — text converted to paths with fontTools, one em of space between the words kept · member asked for "a draft wordmark to react to" · B's lowercase idea set in A's face (M2)</div>
+</body></html>

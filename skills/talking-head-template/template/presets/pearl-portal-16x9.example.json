@@ -1,0 +1,433 @@
+{
+ "name": "Demo_PearlPortal_16x9",
+ "template": "S87 Pearl Portal (After Effects build)",
+ "ratio": "16:9",
+ "duration": 46.6,
+ "demo_note": "preset S87 Pearl Portal (AE · 16:9) ที่อนุมัติ 2026-11-16 · การ์ด/เวทีใช้ฟุตของเจ้าของงานเท่านั้น · ยอดบนการ์ด = ยอดจริงที่มีหลักฐาน · คำ cue ทุกตัวมาจาก plan/words.json ของงาน",
+ "matte": "work/matte_s87.mp4",
+ "voice": {
+  "file": "work/voice.wav",
+  "end": 43.45
+ },
+ "music": {
+  "bed": "music/bed.wav",
+  "music_lu": 200,
+  "music_fade_in": 0.2,
+  "music_fade_out": 0.8,
+  "_note": "music_lu 200 = ไม่มีเพลง (ตาม order)"
+ },
+ "hook": {
+  "end": 4.12,
+  "word": "AI 2027",
+  "word_font": "AvenirNextCondensed-Heavy",
+  "word_size": 200,
+  "word_y": 215,
+  "word_tracking": 0,
+  "colors": [
+   "#FFE1D6",
+   "#FF4A2E"
+  ],
+  "word_in": 0.05,
+  "word_out": 3.85,
+  "stack": [
+   {
+    "text": "ผมคิดว่า",
+    "size": "big",
+    "x": 420,
+    "y": 520,
+    "t": [
+     "ผม",
+     0
+    ]
+   },
+   {
+    "text": "ยุคหน้า",
+    "size": "small",
+    "x": 440,
+    "y": 420,
+    "t": [
+     "หน้า",
+     0
+    ]
+   },
+   {
+    "text": "ถัดๆ ไป",
+    "size": "big",
+    "x": 440,
+    "y": 630,
+    "t": [
+     "ถัดๆไป",
+     0
+    ]
+   }
+  ],
+  "streak": 0.7,
+  "streak_pts": [
+   [
+    620,
+    1060
+   ],
+   [
+    640,
+    520
+   ],
+   [
+    1040,
+    230
+   ],
+   [
+    1420,
+    500
+   ],
+   [
+    1440,
+    1000
+   ]
+  ],
+  "streak_in": [
+   [
+    0,
+    0
+   ],
+   [
+    -30,
+    200
+   ],
+   [
+    -260,
+    0
+   ],
+   [
+    0,
+    -200
+   ],
+   [
+    0,
+    -200
+   ]
+  ],
+  "streak_out": [
+   [
+    0,
+    0
+   ],
+   [
+    30,
+    -200
+   ],
+   [
+    260,
+    0
+   ],
+   [
+    0,
+    200
+   ],
+   [
+    0,
+    0
+   ]
+  ],
+  "stack_big": 104,
+  "stack_small": 44,
+  "word_x": 480,
+  "accent": "shine"
+ },
+ "proof": {
+  "start": 4.12,
+  "end": 8.92,
+  "w": 128,
+  "gap": 34,
+  "y": 300,
+  "cards": [
+   {
+    "media": "media_own/dubai.mp4",
+    "t": [
+     "น่ากลัว",
+     0
+    ],
+    "count": [
+     38.1,
+     38.8
+    ],
+    "unit": "K"
+   },
+   {
+    "media": "media_own/hk.mp4",
+    "t": [
+     "ทำให้",
+     0
+    ],
+    "count": [
+     36.4,
+     36.9
+    ],
+    "unit": "K"
+   },
+   {
+    "media": "media_own/gym.mp4",
+    "t": [
+     "งาน",
+     0
+    ],
+    "count": [
+     39.1,
+     39.8
+    ],
+    "unit": "K"
+   }
+  ],
+  "cx": 1640,
+  "count_size": 26
+ },
+ "statement": {
+  "start": 13.17,
+  "end": 21.42,
+  "y": 960,
+  "size": 72,
+  "lines": [
+   {
+    "tokens": [
+     {
+      "text": "สิ่งที่",
+      "t": [
+       "สิ่ง",
+       0
+      ]
+     },
+     {
+      "text": "สำคัญ",
+      "t": [
+       "สำคัญ",
+       0
+      ]
+     },
+     {
+      "text": "ที่สุด",
+      "t": [
+       "ที่สุด",
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "tokens": [
+     {
+      "text": "มันคือ",
+      "t": [
+       "มัน",
+       2
+      ]
+     },
+     {
+      "text": "เรื่องของเรา",
+      "t": [
+       "เรื่อง",
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "tokens": [
+     {
+      "text": "จะต้อง",
+      "t": [
+       "ต้อง",
+       0
+      ]
+     },
+     {
+      "text": "ปรับตัว",
+      "t": [
+       "ปรับตัว",
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "tokens": [
+     {
+      "text": "จากจุดเดิม",
+      "t": [
+       "จาก",
+       0
+      ]
+     },
+     {
+      "text": "มาเป็นจุดนี้",
+      "t": [
+       "มา",
+       1
+      ]
+     }
+    ],
+    "out": "slide"
+   }
+  ]
+ },
+ "stage": {
+  "start": 21.44,
+  "end": 32.44,
+  "portal": 0.45,
+  "box_from": [
+   470,
+   250
+  ],
+  "box_to": [
+   1060,
+   700
+  ],
+  "phone": {
+   "w": 820,
+   "h": 481,
+   "top": 110
+  },
+  "label": {
+   "w": 520,
+   "h": 160,
+   "top": 640
+  },
+  "btn": [
+   1520,
+   350
+  ],
+  "styles": {
+   "violet": [
+    "#1E1638",
+    "#4B33B8",
+    "#FFFFFF"
+   ],
+   "sky": [
+    "#FFFFFF",
+    "#86B7F6",
+    "#0E1B33"
+   ],
+   "ink": [
+    "#15161A",
+    "#2B2F38",
+    "#FFFFFF"
+   ]
+  },
+  "items": [
+   {
+    "media": "media_wide/dubai.mp4",
+    "title": "City Story",
+    "style": "sky"
+   },
+   {
+    "media": "media_wide/copen.mp4",
+    "title": "Travel Film",
+    "style": "violet"
+   },
+   {
+    "media": "media_wide/gym.mp4",
+    "title": "Discipline",
+    "style": "ink"
+   },
+   {
+    "media": "media_wide/hk.mp4",
+    "title": "Talking Head",
+    "style": "violet"
+   },
+   {
+    "media": "media_wide/mood.mp4",
+    "title": "Mood Film",
+    "style": "ink"
+   },
+   {
+    "media": "media_wide/dubai2.mp4",
+    "title": "Lifestyle",
+    "style": "sky"
+   },
+   {
+    "media": "media_wide/savage.mp4",
+    "title": "Training",
+    "style": "ink"
+   },
+   {
+    "media": "media_wide/copen.mp4",
+    "title": "Travel Film",
+    "style": "violet"
+   },
+   {
+    "media": "media_wide/hk.mp4",
+    "title": "Talking Head",
+    "style": "violet"
+   }
+  ],
+  "clicks": [
+   23.1,
+   24.3,
+   25.5,
+   26.7,
+   27.9,
+   29.1,
+   30.3,
+   31.5
+  ],
+  "ring_y": 420
+ },
+ "back": {
+  "start": 32.46
+ },
+ "captions": {
+  "ranges": [
+   [
+    8.92,
+    13.17
+   ],
+   [
+    32.46,
+    43.45
+   ]
+  ],
+  "y": 965,
+  "size": 76,
+  "max_words": 2,
+  "max_chars": 12,
+  "drop": [
+   "นะ",
+   "ครับ"
+  ],
+  "emph": {
+   "แย่งงาน": "#FF3348",
+   "disruption": "#F5E834",
+   "ไม่ใช่": "#FF3348"
+  }
+ },
+ "canvas": [
+  1920,
+  1080
+ ],
+ "vignette": 0,
+ "outro": {
+  "start": 42.55,
+  "fade": 0.95,
+  "text": "AI 2027",
+  "font": "AvenirNext-Regular",
+  "size": 150,
+  "tracking": 400
+ },
+ "prep": {
+  "src": "src/raw.mp4",
+  "canvas": [
+   1920,
+   1080
+  ],
+  "keep": [
+   [
+    0.37,
+    4.45
+   ],
+   [
+    4.78,
+    7.78
+   ]
+  ],
+  "feather": 0,
+  "_note": "keep = ช่วงที่เก็บ (CUT-14 จาก pause_qc) · 9:16 ใช้ crop + fit + extend_bottom"
+ }
+}

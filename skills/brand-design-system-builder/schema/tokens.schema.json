@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "brand-design-system-builder/tokens.schema.json",
+  "title": "Brand tokens — the single source of truth for a member brand",
+  "type": "object",
+  "required": ["meta", "color", "type", "space", "radius", "motion", "safe_area"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["brand", "version", "status", "updated"],
+      "properties": {
+        "brand": { "type": "string" },
+        "slug": { "type": "string" },
+        "version": { "type": "string", "pattern": "^\\d+\\.\\d+(\\.\\d+)?$" },
+        "status": { "type": "string", "enum": ["Draft", "Confirmed by member"] },
+        "updated": { "type": "string", "format": "date" },
+        "direction": { "type": "string", "description": "Name of the chosen direction" },
+        "language": { "type": "string" },
+        "note": { "type": "string" }
+      }
+    },
+    "color": {
+      "type": "object",
+      "required": ["roles", "pairs"],
+      "properties": {
+        "roles": {
+          "type": "object",
+          "required": ["bg", "surface", "text-1", "text-2", "primary", "on-primary", "accent"],
+          "additionalProperties": { "type": "string", "pattern": "^(#[0-9a-fA-F]{6}|rgba?\\(.*\\))$" },
+          "description": "bg · surface · text-1 · text-2 · text-3 · primary · secondary · accent · success · warning · danger · on-primary · on-accent · scrim"
+        },
+        "roles_use": { "type": "object", "additionalProperties": { "type": "string" }, "description": "role → where it is used, in the member's language" },
+        "dark": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Optional override set for the dark variant (same keys as roles)" },
+        "pairs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["fg", "bg", "use", "min"],
+            "properties": {
+              "fg": { "type": "string", "description": "role name or hex" },
+              "bg": { "type": "string" },
+              "use": { "type": "string" },
+              "min": { "type": "number", "description": "4.5 body · 3 large/UI" },
+              "ratio": { "type": "number", "description": "filled by tools/contrast_check.py" },
+              "override": { "type": "string", "description": "member's reason when ratio < min is accepted" }
+            }
+          }
+        },
+        "max_saturated_per_frame": { "type": "integer", "default": 3 }
+      }
+    },
+    "type": {
+      "type": "object",
+      "required": ["families", "scale"],
+      "properties": {
+        "families": {
+          "type": "object",
+          "required": ["heading", "body"],
+          "additionalProperties": {
+            "type": "object",
+            "required": ["name", "weights", "licence", "scripts"],
+            "properties": {
+              "name": { "type": "string" },
+              "weights": { "type": "array", "items": { "type": "integer" } },
+              "licence": { "type": "string" },
+              "scripts": { "type": "array", "items": { "type": "string" } },
+              "fallback": { "type": "string" },
+              "source": { "type": "string", "description": "where to download — verify" }
+            }
+          }
+        },
+        "stack": { "type": "object", "additionalProperties": { "type": "string" }, "description": "CSS font-family stacks per role" },
+        "scale": {
+          "type": "object",
+          "description": "canvas id → role → px",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": { "type": "number" }
+          }
+        },
+        "line_height": { "type": "object", "additionalProperties": { "type": "number" } },
+        "letter_spacing": { "type": "object", "additionalProperties": { "type": "string" } },
+        "script_rules": { "type": "object", "additionalProperties": { "type": "string" } },
+        "case": { "type": "object", "additionalProperties": { "type": "string" }, "description": "headline / label case rules" }
+      }
+    },
+    "space": {
+      "type": "object",
+      "required": ["base", "steps"],
+      "properties": {
+        "base": { "type": "integer" },
+        "steps": { "type": "array", "items": { "type": "integer" } },
+        "margin": { "type": "object", "additionalProperties": { "type": "integer" }, "description": "canvas id → margin px" },
+        "grid": { "type": "object", "additionalProperties": { "type": "object" }, "description": "canvas id → {columns, gutter}" }
+      }
+    },
+    "radius": { "type": "object", "additionalProperties": { "type": "integer" } },
+    "shadow": { "type": "object", "additionalProperties": { "type": "string" } },
+    "border": { "type": "object", "additionalProperties": { "type": "string" } },
+    "motion": {
+      "type": "object",
+      "required": ["pace", "ease", "enter_ms", "exit_ms"],
+      "properties": {
+        "pace": { "type": "string", "enum": ["slow", "medium", "fast"] },
+        "ease": { "type": "string", "description": "cubic-bezier(...)" },
+        "ease_words": { "type": "string" },
+        "enter_ms": { "type": "integer" },
+        "exit_ms": { "type": "integer" },
+        "stagger_ms": { "type": "integer" },
+        "text_unit": { "type": "string", "enum": ["word", "line", "block"] },
+        "transitions": { "type": "array", "items": { "type": "string" } },
+        "logo_sting_ms": { "type": "integer" },
+        "caption_style": { "type": "string" },
+        "music_mood": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "safe_area": {
+      "type": "object",
+      "description": "canvas id → {w, h, top, bottom, left, right} in px",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["w", "h", "top", "bottom", "left", "right"],
+        "properties": {
+          "w": { "type": "integer" }, "h": { "type": "integer" },
+          "top": { "type": "integer" }, "bottom": { "type": "integer" },
+          "left": { "type": "integer" }, "right": { "type": "integer" }
+        }
+      }
+    },
+    "logo": {
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["wordmark", "monogram", "symbol+word", "symbol", "existing"] },
+        "clear_space": { "type": "string" },
+        "min_px": { "type": "object", "additionalProperties": { "type": "integer" } },
+        "mono": { "type": "string" },
+        "on_backgrounds": { "type": "array", "items": { "type": "string" } },
+        "files": { "type": "array", "items": { "type": "string" } },
+        "draft_ai_generated": { "type": "boolean" }
+      }
+    },
+    "image": {
+      "type": "object",
+      "properties": {
+        "style": { "type": "string" },
+        "grade": { "type": "string" },
+        "avoid": { "type": "array", "items": { "type": "string" } },
+        "scrim": { "type": "string", "description": "e.g. linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,.65) 100%)" },
+        "ai_label": { "type": "string" }
+      }
+    },
+    "voice": {
+      "type": "object",
+      "properties": {
+        "headline_case": { "type": "string" },
+        "headline_max_words": { "type": "integer" },
+        "emoji": { "type": "string" },
+        "handle_placement": { "type": "string" },
+        "must_include": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

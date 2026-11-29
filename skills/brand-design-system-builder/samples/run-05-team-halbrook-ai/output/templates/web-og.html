@@ -1,0 +1,103 @@
+<!doctype html>
+<!--
+  HOW TO EDIT — Halbrook AI · website share image (Open Graph) · 1200×630 · light (paper) · also the X post image
+  1. Edit only the elements marked data-edit. Headline ≤ 6 words, sentence case, no exclamation mark; one
+     paragraph ≤ 7 words per line; the button text ≤ 3 words.
+  2. Logo: <img src="../logo/draft-wordmark.svg"> (a DRAFT, AI-generated, not a final logo — your designer replaces
+     the file). Swap the src to change it; keep the width ≥ 160 px and never stretch it.
+  3. Colours and sizes live in :root and come from tokens.json — do not add new ones. Exactly one vermilion
+     element per frame: here the dot in front of the label. The button is deep ink blue (primary), the only
+     filled block. Never write "100% accurate" or "replaces your team".
+  4. Check: open in Chrome with ?guides=1 after the file name to see the safe-area box (normal tab only).
+     Keep every text inside the dashed box. If the headline wraps to 3 lines, shorten the words, not the font.
+  5. Export: "$CHROME_PATH" --headless=new --hide-scrollbars --virtual-time-budget=20000 --window-size=1200,630 --screenshot=web-og.png web-og.html
+     Use the same PNG for X (x-post reuses this file — member M3: "X reusing the share image is fine").
+  Placeholders (the data-edit elements, in order): {{label}} · {{headline}} · {{body}} · {{cta}} · {{handle}} · {{site}} — the markup carries real sample copy, swap it for yours.
+  Template: web-og 1200x630 · brand Halbrook AI · tokens v1.0 · 2026-10-31
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Halbrook AI — web-og share image</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* from tokens.css v1.0 — do not invent new colours here */
+    --color-bg: #F7F4EE;
+    --color-surface: #EEEAE1;
+    --color-text-1: #161B26;
+    --color-text-2: #5C6670;
+    --color-text-3: #626B77;
+    --color-primary: #1C2D4F;
+    --color-on-primary: #F7F4EE;
+    --color-secondary: #5C6670;
+    --color-accent: #C73E1D;
+    --color-on-accent: #F7F4EE;
+    --color-rule: #161B26;
+    --color-hairline: #D9D5CC;
+    --color-scrim: rgba(22,27,38,0.72);
+    --font-heading: "IBM Plex Sans", "Noto Sans JP", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-body: "IBM Plex Sans", "Noto Sans JP", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", "Noto Sans JP", ui-monospace, Menlo, monospace;
+    /* type scale li-1200 (1200-wide canvas) */
+    --size-headline: 64px;
+    --size-title: 48px;
+    --size-body: 32px;
+    --size-label: 24px;
+    --size-button: 26px;
+    --size-footnote: 24px;
+    --space-2: 8px; --space-3: 16px; --space-4: 24px; --space-5: 32px; --space-6: 48px;
+    --radius-sm: 2px;
+    --margin: 48px;
+    --safe-top: 40px; --safe-bottom: 40px; --safe-left: 40px; --safe-right: 40px;   /* tokens.safe_area.web-og */
+  }
+  html, body { margin: 0; background: #888; }
+  #frame {
+    position: relative; width: 1200px; height: 630px; overflow: hidden;
+    background: var(--color-bg); color: var(--color-text-1); font-family: var(--font-body);
+    font-variant-numeric: tabular-nums;
+  }
+  .content { position: absolute; inset: var(--margin); display: flex; flex-direction: column; }
+  .top-row, .foot-row { display: flex; align-items: center; justify-content: space-between; }
+  .top-row { padding-bottom: var(--space-4); border-bottom: 1px solid var(--color-rule); }   /* 24 px ≥ logo clear space (0.73 × 25 px) */
+  .foot-row { padding-top: var(--space-3); border-top: 1px solid var(--color-rule); margin-top: auto; }
+  .logo { display: block; width: 192px; height: auto; margin: 0; }   /* wordmark 7.57:1 → 25 px high; min 160 px wide */
+  .label { font-family: var(--font-mono); font-weight: 500; font-size: var(--size-label); line-height: 1.5;
+           letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-2); margin: 0; display: flex; align-items: center; gap: var(--space-3); }
+  .label::before { content: ""; width: 12px; height: 12px; border-radius: 999px; background: var(--color-accent); }   /* the one vermilion element */
+  .headline { font-family: var(--font-heading); font-weight: 600; font-size: var(--size-headline); line-height: 1.15;
+              letter-spacing: -0.01em; margin: var(--space-4) 0 0; padding-top: 0.25em; max-width: 14em; }
+  .body { font-size: var(--size-body); font-weight: 400; line-height: 1.5; margin: var(--space-3) 0 0; max-width: 30em; padding-top: 0.25em; }
+  .cta { display: inline-block; align-self: flex-start; margin-top: var(--space-4);
+         font-family: var(--font-body); font-weight: 500; font-size: var(--size-button); line-height: 1.5;
+         padding: 14px 24px; border-radius: var(--radius-sm); background: var(--color-primary); color: var(--color-on-primary); }
+  .footnote { font-family: var(--font-mono); font-weight: 400; font-size: var(--size-footnote); line-height: 1.5;
+              color: var(--color-text-3); margin: 0; white-space: nowrap; }
+  .safe-guides { display: none; position: absolute; top: var(--safe-top); bottom: var(--safe-bottom); left: var(--safe-left); right: var(--safe-right);
+                 border: 3px dashed rgba(255,0,0,.7); pointer-events: none; }
+  body.show-guides .safe-guides { display: block; }
+</style>
+</head>
+<body>
+<div id="frame" data-format="web-og" data-brand="Halbrook AI">
+  <div class="content">
+    <div class="top-row">
+      <!-- draft wordmark, AI-generated, not a final logo — the member's designer replaces this file -->
+      <img class="logo" src="../logo/draft-wordmark.svg" data-edit="logo" alt="halbrook ai (draft)">
+      <p class="label" data-edit="text">Ledgerline · document understanding</p>
+    </div>
+    <h1 class="headline" data-edit="text">Documents in. Checked data out.</h1>
+    <p class="body" data-edit="text">Bills of lading, claims forms and invoices read into checked fields, with every limit published.</p>
+    <span class="cta" data-edit="text">Book a demo</span>
+    <div class="foot-row">
+      <p class="footnote" data-edit="text">@halbrookai</p>
+      <p class="footnote" data-edit="text">halbrook.ai</p>
+    </div>
+  </div>
+  <div class="safe-guides"></div>
+</div>
+<script>if (location.search.includes('guides=1')) document.body.classList.add('show-guides');</script>
+</body>
+</html>

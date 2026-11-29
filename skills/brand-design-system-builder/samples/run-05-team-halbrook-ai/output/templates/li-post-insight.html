@@ -1,0 +1,116 @@
+<!doctype html>
+<!--
+  HOW TO EDIT — Halbrook AI · LinkedIn post image "insight" · 1200×627 · light (paper)
+  1. Edit only the elements marked data-edit. Text: change the words between the tags (headline ≤ 6 words,
+     one paragraph, ≤ 7 words per line). Keep the stat as digits + a short unit line.
+  2. Logo: <img src="../logo/draft-wordmark.svg"> (a DRAFT, AI-generated, not a final logo — your designer replaces
+     the file). Swap the src to change it; keep the width ≥ 160 px and never stretch it.
+  3. Colours and sizes live in :root and come from tokens.json — do not add new ones. Exactly one vermilion
+     element per frame: here it is the stat number. Never write "100% accurate" or "replaces your team".
+  4. Check: open this file in Chrome and add ?guides=1 to the address to see the safe-area box (normal tab only).
+     Keep every text inside the dashed box. If the headline wraps to 3 lines, shorten the words, not the font.
+  5. Export: "$CHROME_PATH" --headless=new --hide-scrollbars --virtual-time-budget=20000 --window-size=1200,627 --screenshot=li-post-insight.png li-post-insight.html
+  Placeholders (the data-edit elements, in order): {{label}} · {{headline}} · {{body}} · {{number}} · {{unit}} · {{handle}} · {{source}} · {{date}} — the markup carries real sample copy, swap it for yours.
+  Template: li-post 1200x627 · brand Halbrook AI · tokens v1.0 · 2026-10-31
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Halbrook AI — li-post insight</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* from tokens.css v1.0 — do not invent new colours here */
+    --color-bg: #F7F4EE;
+    --color-surface: #EEEAE1;
+    --color-text-1: #161B26;
+    --color-text-2: #5C6670;
+    --color-text-3: #626B77;
+    --color-primary: #1C2D4F;
+    --color-on-primary: #F7F4EE;
+    --color-secondary: #5C6670;
+    --color-accent: #C73E1D;
+    --color-on-accent: #F7F4EE;
+    --color-rule: #161B26;
+    --color-hairline: #D9D5CC;
+    --color-scrim: rgba(22,27,38,0.72);
+    --font-heading: "IBM Plex Sans", "Noto Sans JP", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-body: "IBM Plex Sans", "Noto Sans JP", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", "Noto Sans JP", ui-monospace, Menlo, monospace;
+    /* type scale li-1200 */
+    --size-headline: 64px;
+    --size-title: 48px;
+    --size-body: 32px;
+    --size-label: 24px;
+    --size-number: 96px;
+    --size-footnote: 24px;
+    --space-2: 8px; --space-3: 16px; --space-4: 24px; --space-5: 32px; --space-6: 48px; --space-7: 64px;
+    --radius-sm: 2px;
+    --margin: 48px;
+    --safe-top: 40px; --safe-bottom: 40px; --safe-left: 40px; --safe-right: 40px;   /* tokens.safe_area.li-post */
+  }
+  html, body { margin: 0; background: #888; }
+  #frame {
+    position: relative; width: 1200px; height: 627px; overflow: hidden;
+    background: var(--color-bg); color: var(--color-text-1); font-family: var(--font-body);
+    font-variant-numeric: tabular-nums;
+  }
+  .content {
+    position: absolute; inset: var(--margin);
+    display: flex; flex-direction: column;
+  }
+  /* figure style: one 1 px rule at the top of the block and one at the bottom */
+  .top-row, .foot-row { display: flex; align-items: center; justify-content: space-between; }
+  .top-row { padding-bottom: var(--space-4); border-bottom: 1px solid var(--color-rule); }   /* 24 px ≥ logo clear space (0.73 × 25 px) */
+  .foot-row { padding-top: var(--space-3); border-top: 1px solid var(--color-rule); margin-top: auto; }
+  .logo { display: block; width: 192px; height: auto; margin: 0; }   /* wordmark 7.57:1 → 25 px high; min 160 px wide */
+  .label { font-family: var(--font-mono); font-weight: 500; font-size: var(--size-label); line-height: 1.5;
+           letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-2); margin: 0; }
+  .grid { display: grid; grid-template-columns: 1fr 400px; column-gap: var(--space-6); padding-top: var(--space-4); align-items: start; }
+  .headline { font-family: var(--font-heading); font-weight: 600; font-size: var(--size-headline); line-height: 1.15;
+              letter-spacing: -0.01em; margin: 0; padding-top: 0.25em; }
+  .body { font-size: var(--size-body); font-weight: 400; line-height: 1.5; color: var(--color-text-1);
+          margin: var(--space-4) 0 0; max-width: 20em; padding-top: 0.25em; }
+  .stat { border-top: 1px solid var(--color-rule); padding-top: var(--space-3); margin-top: 0.25em; }
+  .stat .number { font-family: var(--font-heading); font-weight: 600; font-size: var(--size-number); line-height: 1.0;
+                  color: var(--color-accent); margin: 0; padding-top: 0.25em; white-space: nowrap; }   /* the one vermilion element */
+  .stat .unit { font-size: var(--size-label); font-weight: 500; line-height: 1.5; color: var(--color-text-2); margin: var(--space-2) 0 0; }
+  .footnote { font-family: var(--font-mono); font-weight: 400; font-size: var(--size-footnote); line-height: 1.5;
+              color: var(--color-text-3); margin: 0; white-space: nowrap; }
+  .foot-row .footnote:first-child { margin-right: var(--space-4); }
+  /* safe-area guides: open with ?guides=1 in a normal Chrome tab, or add class "show-guides" to <body> for headless export */
+  .safe-guides { display: none; position: absolute; top: var(--safe-top); bottom: var(--safe-bottom); left: var(--safe-left); right: var(--safe-right);
+                 border: 3px dashed rgba(255,0,0,.7); pointer-events: none; }
+  body.show-guides .safe-guides { display: block; }
+</style>
+</head>
+<body>
+<div id="frame" data-format="li-post" data-brand="Halbrook AI">
+  <div class="content">
+    <div class="top-row">
+      <!-- draft wordmark, AI-generated, not a final logo — the member's designer replaces this file -->
+      <img class="logo" src="../logo/draft-wordmark.svg" data-edit="logo" alt="halbrook ai (draft)">
+      <p class="label" data-edit="text">Fig. 1 · Ledgerline · bill of lading</p>
+    </div>
+    <div class="grid">
+      <div>
+        <h1 class="headline" data-edit="text">Where the model still fails</h1>
+        <p class="body" data-edit="text">Handwritten weights and stamped-over totals. We route those pages to a person, not a guess.</p>
+      </div>
+      <div class="stat">
+        <p class="number" data-edit="text">4.2%</p>
+        <p class="unit" data-edit="text">of pages sent to a human reviewer</p>
+      </div>
+    </div>
+    <div class="foot-row">
+      <p class="footnote" data-edit="text">@halbrookai · Source: Ledgerline eval set, Q3 2026</p>
+      <p class="footnote" data-edit="text">2026-10</p>
+    </div>
+  </div>
+  <div class="safe-guides"></div>
+</div>
+<script>if (location.search.includes('guides=1')) document.body.classList.add('show-guides');</script>
+</body>
+</html>

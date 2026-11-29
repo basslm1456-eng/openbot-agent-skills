@@ -1,0 +1,1121 @@
+{
+ "name": "portal-portfolio-talking-head — measured motion spec",
+ "status": "Draft",
+ "date": "2026-11-16",
+ "slug": "portal-portfolio-talking-head",
+ "clips": {
+  "a": {
+   "w": 1080,
+   "h": 1920,
+   "fps": 30.0,
+   "dur": 9.0,
+   "lang": "en",
+   "files": [
+    "measure.json",
+    "motion.json",
+    "text.json",
+    "sfx.json",
+    "words.json"
+   ]
+  }
+ },
+ "sources": {
+  "per_clip": {
+   "a": ".ref-work/ig-Dfw5D0/m"
+  },
+  "modules": null,
+  "breakdown": null,
+  "src_format": "'clip <x> <file>.json: <field>' · 'range' = min/max over the clips listed · null = 'not measured — <reason>'",
+  "quartiles": "statistics.quantiles(n=4, method='inclusive')",
+  "generator": "skills/motion-viral-editing/scripts/motion_spec.py"
+ },
+ "pacing": {
+  "duration": {
+   "a": {
+    "value": 9.0,
+    "unit": "s",
+    "src": "clip a measure.json: dur"
+   }
+  },
+  "words": {
+   "a": {
+    "value": 35,
+    "unit": "words",
+    "src": "clip a measure.json: speech.words"
+   }
+  },
+  "wpm": {
+   "a": {
+    "value": 236,
+    "unit": "words/min",
+    "src": "clip a measure.json: speech.wpm"
+   }
+  },
+  "first_word": {
+   "a": {
+    "value": 0.0,
+    "unit": "s",
+    "src": "clip a measure.json: speech.first"
+   }
+  },
+  "last_word": {
+   "a": {
+    "value": 8.88,
+    "unit": "s",
+    "src": "clip a measure.json: speech.last"
+   }
+  },
+  "pauses_over_0_30s": {
+   "a": {
+    "value": 0,
+    "unit": "count/clip",
+    "src": "clip a words.json: gaps between consecutive words (s[n+1]-e[n]) > 0.30 s"
+   }
+  },
+  "pauses_at_least_0_25s": {
+   "a": {
+    "value": 0,
+    "unit": "count/clip",
+    "src": "clip a words.json: gaps between consecutive words >= 0.25 s"
+   }
+  },
+  "longest_pause": {
+   "a": {
+    "value": 0.12,
+    "unit": "s",
+    "src": "clip a words.json: max gap between consecutive words"
+   }
+  },
+  "pause_q25_q50_q75": {
+   "a": {
+    "value": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "unit": "s",
+    "src": "clip a words.json: inclusive quartiles of gaps between consecutive words"
+   }
+  },
+  "transitions_total": {
+   "a": {
+    "value": 19,
+    "unit": "count/clip",
+    "src": "clip a motion.json: len(transitions)"
+   }
+  },
+  "mean_interval_between_visual_changes": {
+   "a": {
+    "value": 0.47,
+    "unit": "s",
+    "src": "clip a measure+motion.json: measure.dur / len(motion.transitions)"
+   }
+  },
+  "median_gap_between_transitions": {
+   "a": {
+    "value": 0.2,
+    "unit": "s",
+    "src": "clip a motion.json: median of gaps between transitions[].t"
+   }
+  },
+  "hard_cuts": {
+   "a": {
+    "value": 16,
+    "unit": "count/clip",
+    "src": "clip a measure.json: cuts.n"
+   }
+  },
+  "soft_changes": {
+   "a": {
+    "value": 2,
+    "unit": "count/clip",
+    "src": "clip a measure.json: len(cuts.soft)"
+   }
+  },
+  "flashes": {
+   "a": {
+    "value": 2,
+    "unit": "count/clip",
+    "src": "clip a measure.json: len(cuts.flashes)"
+   }
+  },
+  "hard_cut_shot_mean": {
+   "a": {
+    "value": 0.53,
+    "unit": "s",
+    "src": "clip a measure.json: cuts.shot_mean"
+   }
+  },
+  "hard_cut_shot_min": {
+   "a": {
+    "value": 0.1,
+    "unit": "s",
+    "src": "clip a measure.json: cuts.shot_min"
+   }
+  },
+  "hard_cut_shot_max": {
+   "a": {
+    "value": 2.03,
+    "unit": "s",
+    "src": "clip a measure.json: cuts.shot_max"
+   }
+  },
+  "cuts_on_beat": {
+   "a": {
+    "value": 31.2,
+    "unit": "% of cuts within ±80 ms of a beat",
+    "src": "clip a measure.json: audio.cuts_on_beat_pct"
+   }
+  },
+  "person_in_frame": {
+   "a": {
+    "value": 66.7,
+    "unit": "% of seconds",
+    "src": "clip a measure.json: person_frames_pct"
+   }
+  },
+  "person_area_median": {
+   "a": {
+    "value": 0.266,
+    "unit": "fraction of frame",
+    "src": "clip a measure.json: person_area_median"
+   }
+  }
+ },
+ "transitions": {
+  "_note": "frames are counted at the motion analysis rate (motion.json: fps). ease = the motion.json event that overlaps the transition window (t0..t1) or starts within 0.25 s of it. Type names are script labels: confirm on bursts (PLAYBOOK lesson 20) before building.",
+  "blur-cut": {
+   "a": {
+    "count": {
+     "value": 9,
+     "unit": "count",
+     "src": "clip a motion.json: transitions[type=blur-cut]"
+    },
+    "frames": {
+     "value": [
+      1,
+      6,
+      17,
+      9,
+      9,
+      7,
+      7,
+      7,
+      1
+     ],
+     "unit": "frames @30fps",
+     "src": "clip a motion.json: transitions[type=blur-cut].frames"
+    },
+    "items": {
+     "value": [
+      {
+       "t": 2.433,
+       "frames": 1,
+       "dir": "",
+       "ease": "power1.in",
+       "ease_frames": 16,
+       "seam": "rack-focus blur-cut (seam 5)",
+       "confidence": "วัดได้",
+       "evidence": "d=149 frac=0.06 flow=1.0px coh=0.31 zoom=-0.0% sharp_dip=0.00 frames=1"
+      },
+      {
+       "t": 2.533,
+       "frames": 6,
+       "dir": "",
+       "ease": "power1.in",
+       "ease_frames": 16,
+       "seam": "rack-focus blur-cut (seam 5)",
+       "confidence": "วัดได้",
+       "evidence": "d=30 frac=0.22 flow=2.3px coh=0.20 zoom=+0.2% sharp_dip=0.00 frames=6"
+      },
+      {
+       "t": 4.833,
+       "frames": 17,
+       "dir": "",
+       "ease": "power1.out",
+       "ease_frames": 4,
+       "seam": "rack-focus blur-cut (seam 5)",
+       "confidence": "วัดได้",
+       "evidence": "d=79 frac=0.00 flow=0.0px coh=0.00 zoom=+0.0% sharp_dip=0.02 frames=17"
+      },
+      {
+       "t": 5.467,
+       "frames": 9,
+       "dir": "",
+       "ease": "power1.out",
+       "ease_frames": 3,
+       "seam": "rack-focus blur-cut (seam 5)",
+       "confidence": "วัดได้",
+       "evidence": "d=30 frac=0.29 flow=8.1px coh=0.78 zoom=+0.1% sharp_dip=0.06 frames=9"
+      },
+      {
+       "t": 5.567,
+       "frames": 9,
+       "dir": "",
+       "ease": "power1.out",
+       "ease_frames": 3,
+       "seam": "rack-focus blur-cut (seam 5)",
+       "confidence": "วัดได้",
+       "evidence": "d=56 frac=0.40 flow=12.9px coh=0.93 zoom=-0.1% sharp_dip=0.06 frames=9"
+      },
+      {
+       "t": 6.133,
+       "frames": 7,
+       "dir": "",
+       "ease": "power1.in",
+       "ease_frames": 3,
+       "seam": "rack-focus blur-cut (seam 5)",
+       "confidence": "วัดได้",
+       "evidence": "d=23 frac=0.27 flow=7.6px coh=0.82 zoom=+0.0% sharp_dip=0.06 frames=7"
+      },
+      {
+       "t": 6.267,
+       "frames": 7,
+       "dir": "",
+       "ease": "power1.out",
+       "ease_frames": 3,
+       "seam": "rack-focus blur-cut (seam 5)",
+       "confidence": "วัดได้",
+       "evidence": "d=22 frac=0.38 flow=9.4px coh=0.98 zoom=-0.2% sharp_dip=0.06 frames=7"
+      },
+      {
+       "t": 6.967,
+       "frames": 7,
+       "dir": "",
+       "ease": "sine.inOut",
+       "ease_frames": 6,
+       "seam": "rack-focus blur-cut (seam 5)",
+       "confidence": "วัดได้",
+       "evidence": "d=18 frac=0.32 flow=12.3px coh=0.63 zoom=+0.2% sharp_dip=0.05 frames=7"
+      },
+      {
+       "t": 7.2,
+       "frames": 1,
+       "dir": "",
+       "ease": "sine.inOut",
+       "ease_frames": 6,
+       "seam": "rack-focus blur-cut (seam 5)",
+       "confidence": "วัดได้",
+       "evidence": "d=3 frac=0.22 flow=12.3px coh=0.69 zoom=-0.1% sharp_dip=0.05 frames=1"
+      }
+     ],
+     "unit": "t s / frames / ease",
+     "src": "clip a motion.json: transitions[type=blur-cut] joined with events[] by time"
+    }
+   },
+   "frames_range": {
+    "value": [
+     1,
+     17
+    ],
+    "unit": "frames",
+    "src": "min/max over clips a motion.json: transitions[type=blur-cut].frames"
+   }
+  },
+  "scale-through-in": {
+   "a": {
+    "count": {
+     "value": 2,
+     "unit": "count",
+     "src": "clip a motion.json: transitions[type=scale-through-in]"
+    },
+    "frames": {
+     "value": [
+      1,
+      1
+     ],
+     "unit": "frames @30fps",
+     "src": "clip a motion.json: transitions[type=scale-through-in].frames"
+    },
+    "items": {
+     "value": [
+      {
+       "t": 1.333,
+       "frames": 1,
+       "dir": "+ blur",
+       "ease": null,
+       "ease_frames": null,
+       "seam": "zoom-through (seam 1) — ชิ้นเดียวขยายเต็มจอ",
+       "confidence": "วัดได้",
+       "evidence": "d=26 frac=0.38 flow=5.4px coh=0.48 zoom=+0.8% sharp_dip=0.09 frames=1"
+      },
+      {
+       "t": 8.1,
+       "frames": 1,
+       "dir": "+ blur",
+       "ease": "none (linear)",
+       "ease_frames": 3,
+       "seam": "zoom-through (seam 1) — ชิ้นเดียวขยายเต็มจอ",
+       "confidence": "วัดได้",
+       "evidence": "d=192 frac=0.48 flow=2.4px coh=0.35 zoom=+0.5% sharp_dip=0.04 frames=1"
+      }
+     ],
+     "unit": "t s / frames / ease",
+     "src": "clip a motion.json: transitions[type=scale-through-in] joined with events[] by time"
+    }
+   },
+   "frames_range": {
+    "value": [
+     1,
+     1
+    ],
+    "unit": "frames",
+    "src": "min/max over clips a motion.json: transitions[type=scale-through-in].frames"
+   }
+  },
+  "scale-through-out": {
+   "a": {
+    "count": {
+     "value": 3,
+     "unit": "count",
+     "src": "clip a motion.json: transitions[type=scale-through-out]"
+    },
+    "frames": {
+     "value": [
+      17,
+      17,
+      15
+     ],
+     "unit": "frames @30fps",
+     "src": "clip a motion.json: transitions[type=scale-through-out].frames"
+    },
+    "items": {
+     "value": [
+      {
+       "t": 4.7,
+       "frames": 17,
+       "dir": "+ blur",
+       "ease": "power1.out",
+       "ease_frames": 4,
+       "seam": "inverse zoom-through (seam 2)",
+       "confidence": "วัดได้",
+       "evidence": "d=20 frac=0.80 flow=3.2px coh=0.52 zoom=-2.0% sharp_dip=0.02 frames=17"
+      },
+      {
+       "t": 4.867,
+       "frames": 17,
+       "dir": "+ blur",
+       "ease": "power1.out",
+       "ease_frames": 4,
+       "seam": "inverse zoom-through (seam 2)",
+       "confidence": "วัดได้",
+       "evidence": "d=55 frac=0.42 flow=8.1px coh=0.99 zoom=-1.2% sharp_dip=0.02 frames=17"
+      },
+      {
+       "t": 5.0,
+       "frames": 15,
+       "dir": "+ blur",
+       "ease": "power1.out",
+       "ease_frames": 4,
+       "seam": "inverse zoom-through (seam 2)",
+       "confidence": "วัดได้",
+       "evidence": "d=19 frac=0.40 flow=8.1px coh=0.96 zoom=-0.5% sharp_dip=0.02 frames=15"
+      }
+     ],
+     "unit": "t s / frames / ease",
+     "src": "clip a motion.json: transitions[type=scale-through-out] joined with events[] by time"
+    }
+   },
+   "frames_range": {
+    "value": [
+     15,
+     17
+    ],
+    "unit": "frames",
+    "src": "min/max over clips a motion.json: transitions[type=scale-through-out].frames"
+   }
+  },
+  "slide": {
+   "a": {
+    "count": {
+     "value": 2,
+     "unit": "count",
+     "src": "clip a motion.json: transitions[type=slide]"
+    },
+    "frames": {
+     "value": [
+      4,
+      3
+     ],
+     "unit": "frames @30fps",
+     "src": "clip a motion.json: transitions[type=slide].frames"
+    },
+    "items": {
+     "value": [
+      {
+       "t": 0.7,
+       "frames": 4,
+       "dir": "ขวาล่าง",
+       "ease": "กลับไปมา/สั่น",
+       "ease_frames": 15,
+       "seam": "nudge / push slide",
+       "confidence": "วัดได้",
+       "evidence": "d=22 frac=0.51 flow=5.1px coh=0.65 zoom=+0.1% sharp_dip=0.09 frames=4"
+      },
+      {
+       "t": 0.8,
+       "frames": 3,
+       "dir": "ขวา",
+       "ease": "power1.out",
+       "ease_frames": 6,
+       "seam": "nudge / push slide",
+       "confidence": "วัดได้",
+       "evidence": "d=19 frac=0.52 flow=5.1px coh=0.65 zoom=+0.1% sharp_dip=0.09 frames=3"
+      }
+     ],
+     "unit": "t s / frames / ease",
+     "src": "clip a motion.json: transitions[type=slide] joined with events[] by time"
+    }
+   },
+   "frames_range": {
+    "value": [
+     3,
+     4
+    ],
+    "unit": "frames",
+    "src": "min/max over clips a motion.json: transitions[type=slide].frames"
+   }
+  },
+  "swap": {
+   "a": {
+    "count": {
+     "value": 1,
+     "unit": "count",
+     "src": "clip a motion.json: transitions[type=swap]"
+    },
+    "frames": {
+     "value": [
+      1
+     ],
+     "unit": "frames @30fps",
+     "src": "clip a motion.json: transitions[type=swap].frames"
+    },
+    "items": {
+     "value": [
+      {
+       "t": 1.8,
+       "frames": 1,
+       "dir": "",
+       "ease": null,
+       "ease_frames": null,
+       "seam": "element hard swap / glitch (ไม่ใช่เปลี่ยนฉาก)",
+       "confidence": "วัดได้",
+       "evidence": "d=9 frac=0.18 flow=2.3px coh=0.38 zoom=-0.1% sharp_dip=1.18 frames=1"
+      }
+     ],
+     "unit": "t s / frames / ease",
+     "src": "clip a motion.json: transitions[type=swap] joined with events[] by time"
+    }
+   },
+   "frames_range": {
+    "value": [
+     1,
+     1
+    ],
+    "unit": "frames",
+    "src": "min/max over clips a motion.json: transitions[type=swap].frames"
+   }
+  },
+  "ui-reflow": {
+   "a": {
+    "count": {
+     "value": 2,
+     "unit": "count",
+     "src": "clip a motion.json: transitions[type=ui-reflow]"
+    },
+    "frames": {
+     "value": [
+      8,
+      14
+     ],
+     "unit": "frames @30fps",
+     "src": "clip a motion.json: transitions[type=ui-reflow].frames"
+    },
+    "items": {
+     "value": [
+      {
+       "t": 1.167,
+       "frames": 8,
+       "dir": "",
+       "ease": "power1.out",
+       "ease_frames": 6,
+       "seam": "UI reflow — หลายชิ้นเลื่อนพร้อมกัน (GSAP timeline)",
+       "confidence": "เดา (หลายชิ้น — แยกท่าจาก burst)",
+       "evidence": "d=28 frac=0.58 flow=5.4px coh=0.45 zoom=+0.9% sharp_dip=0.07 frames=8"
+      },
+      {
+       "t": 4.567,
+       "frames": 14,
+       "dir": "",
+       "ease": "กลับไปมา/สั่น",
+       "ease_frames": 22,
+       "seam": "UI reflow — หลายชิ้นเลื่อนพร้อมกัน (GSAP timeline)",
+       "confidence": "เดา (หลายชิ้น — แยกท่าจาก burst)",
+       "evidence": "d=31 frac=0.55 flow=3.2px coh=0.51 zoom=-0.4% sharp_dip=0.20 frames=14"
+      }
+     ],
+     "unit": "t s / frames / ease",
+     "src": "clip a motion.json: transitions[type=ui-reflow] joined with events[] by time"
+    }
+   },
+   "frames_range": {
+    "value": [
+     8,
+     14
+    ],
+    "unit": "frames",
+    "src": "min/max over clips a motion.json: transitions[type=ui-reflow].frames"
+   }
+  },
+  "event_ease_counts": {
+   "a": {
+    "value": {
+     "none (linear)": 2,
+     "power1.in": 4,
+     "power1.out": 4,
+     "sine.inOut": 1,
+     "กลับไปมา/สั่น": 2
+    },
+    "unit": "count of motion events per ease",
+    "src": "clip a motion.json: Counter(events[].ease)"
+   }
+  },
+  "event_kind_counts": {
+   "a": {
+    "value": {
+     "camera-pan": 3,
+     "move": 9,
+     "scale": 1
+    },
+    "unit": "count of motion events per kind",
+    "src": "clip a motion.json: Counter(events[].kind)"
+   }
+  },
+  "move_frames_by_ease": {
+   "a": {
+    "value": {
+     "power1.out": [
+      6,
+      4,
+      3,
+      3
+     ],
+     "กลับไปมา/สั่น": [
+      22
+     ],
+     "power1.in": [
+      3,
+      3,
+      4
+     ],
+     "sine.inOut": [
+      6
+     ]
+    },
+    "unit": "frames",
+    "src": "clip a motion.json: events[kind=move].frames grouped by ease"
+   }
+  },
+  "camera_moves": {
+   "a": {
+    "value": [
+     {
+      "t0": 0.167,
+      "kind": "camera-pan",
+      "dir": "ขึ้น",
+      "frames": 15,
+      "ease": "กลับไปมา/สั่น",
+      "overshoot_pct": 0.0,
+      "peak_speed": 78.9
+     },
+     {
+      "t0": 2.6,
+      "kind": "camera-pan",
+      "dir": "ลง",
+      "frames": 16,
+      "ease": "power1.in",
+      "overshoot_pct": 0.0,
+      "peak_speed": 53.0
+     },
+     {
+      "t0": 8.1,
+      "kind": "camera-pan",
+      "dir": "ลง",
+      "frames": 3,
+      "ease": "none (linear)",
+      "overshoot_pct": 0.0,
+      "peak_speed": 18.2
+     }
+    ],
+    "unit": "t0 s / frames / ease / overshoot % / peak speed",
+    "src": "clip a motion.json: events[kind starts with camera]"
+   }
+  },
+  "back_out_bounces": {
+   "a": {
+    "value": [],
+    "unit": "frames / ease / overshoot %",
+    "src": "clip a motion.json: events[ease contains back]"
+   }
+  }
+ },
+ "captions": {
+  "_filter": {
+   "value": "sync != null AND zone in [กลาง-กลาง]",
+   "unit": null,
+   "src": "text.json: tracks[].sync, tracks[].zone — isolates the spoken-caption layer from UI/card text; change with --caption-zone if the captions sit elsewhere"
+  },
+  "n_tracks": {
+   "a": {
+    "value": 8,
+    "unit": "tracks",
+    "src": "clip a text.json: text.json tracks[] with sync != null AND zone in [กลาง-กลาง]"
+   }
+  },
+  "words_per_chunk_median": {
+   "a": {
+    "value": 1.0,
+    "unit": "words",
+    "src": "clip a text.json: text.json tracks[] with sync != null AND zone in [กลาง-กลาง] → median(words)"
+   }
+  },
+  "words_per_chunk_max": {
+   "a": {
+    "value": 4,
+    "unit": "words",
+    "src": "clip a text.json: text.json tracks[] with sync != null AND zone in [กลาง-กลาง] → max(words)"
+   }
+  },
+  "words_per_chunk_distribution": {
+   "a": {
+    "value": {
+     "1": 5,
+     "2": 1,
+     "3": 1,
+     "4": 1
+    },
+    "unit": "words: count",
+    "src": "clip a text.json: text.json tracks[] with sync != null AND zone in [กลาง-กลาง] → Counter(words)"
+   }
+  },
+  "hold_s_q25_q50_q75": {
+   "a": {
+    "value": [
+     0.3,
+     0.45,
+     0.65
+    ],
+    "unit": "s",
+    "src": "clip a text.json: text.json tracks[] with sync != null AND zone in [กลาง-กลาง] → inclusive quartiles of on_s"
+   }
+  },
+  "height_pct_q25_q50_q75": {
+   "a": {
+    "value": [
+     2.52,
+     4.15,
+     6.62
+    ],
+    "unit": "% of frame height (OCR box)",
+    "src": "clip a text.json: text.json tracks[] with sync != null AND zone in [กลาง-กลาง] → inclusive quartiles of height_pct"
+   }
+  },
+  "y_pct_q25_q50_q75": {
+   "a": {
+    "value": [
+     52.25,
+     57.5,
+     60.25
+    ],
+    "unit": "% of frame height (box centre)",
+    "src": "clip a text.json: text.json tracks[] with sync != null AND zone in [กลาง-กลาง] → inclusive quartiles of center_pct[1]"
+   }
+  },
+  "y_pct_median": {
+   "a": {
+    "value": 57.5,
+    "unit": "% of frame height (box centre)",
+    "src": "clip a text.json: text.json tracks[] with sync != null AND zone in [กลาง-กลาง] → median(center_pct[1])"
+   }
+  },
+  "x_pct_median": {
+   "a": {
+    "value": 50.5,
+    "unit": "% of frame width (box centre)",
+    "src": "clip a text.json: text.json tracks[] with sync != null AND zone in [กลาง-กลาง] → median(center_pct[0])"
+   }
+  },
+  "sync_offset_ms_median_signed": {
+   "a": {
+    "value": -210.0,
+    "unit": "ms (+ = text after word)",
+    "src": "clip a text.json: text.json tracks[] with sync != null AND zone in [กลาง-กลาง] → median(sync.offset_ms)"
+   }
+  },
+  "sync_offset_ms_median_abs": {
+   "a": {
+    "value": 320.0,
+    "unit": "ms",
+    "src": "clip a text.json: text.json tracks[] with sync != null AND zone in [กลาง-กลาง] → median(|sync.offset_ms|)"
+   }
+  },
+  "sync_offset_ms_median_all_text": {
+   "a": {
+    "value": 20,
+    "unit": "ms",
+    "src": "clip a text.json: summary.sync_offset_ms_median (all synced tracks)"
+   }
+  },
+  "entry_counts": {
+   "a": {
+    "value": {
+     "cut-in": 5,
+     "slide": 2,
+     "word-by-word": 1
+    },
+    "unit": "count",
+    "src": "clip a text.json: text.json tracks[] with sync != null AND zone in [กลาง-กลาง] → Counter(first word of entry)"
+   }
+  },
+  "exit_counts": {
+   "a": {
+    "value": {
+     "หายทันที": 4,
+     "เบลอ/จางออก": 3,
+     "หดออก": 1
+    },
+    "unit": "count",
+    "src": "clip a text.json: text.json tracks[] with sync != null AND zone in [กลาง-กลาง] → Counter(exit)"
+   }
+  },
+  "text_entry_counts_all_tracks": {
+   "a": {
+    "value": {
+     "slide": 8,
+     "cut-in": 16,
+     "slam": 1,
+     "word-by-word": 1
+    },
+    "unit": "count",
+    "src": "clip a text.json: summary.entries (all text incl. UI)"
+   }
+  },
+  "typewriter_ms_per_char": {
+   "a": {
+    "value": null,
+    "unit": "ms/char",
+    "src": "not measured — clip a text.json: tracks[entry starts typewriter] → ms per char from entry — no data in this clip"
+   }
+  },
+  "colour_main": {
+   "value": null,
+   "unit": "hex",
+   "src": "not measured — OCR text_color/bg_color on glowing or anti-aliased caption fill is unreliable (the fill often lands in bg_color); read the caption colour on the sheets and write it into the template, not here"
+  },
+  "glow": {
+   "value": null,
+   "unit": "px / opacity",
+   "src": "not measured — no measurement file reports glow radius or strength"
+  },
+  "accent_hexes": {
+   "_note": "saturation ≥ 0.45 and value ≥ 0.55 in HSV · one entry per hue family seen on ≥ 2 OCR samples · OCR may report a bright glyph fill in bg_color — check the cited track on text_tracks.jpg",
+   "cyan": {
+    "value": "#5EBDDA",
+    "unit": "hex",
+    "src": "clip a text.json: tracks[T01].text_color (most saturated of 2 samples in the cyan family)"
+   },
+   "blue": {
+    "value": "#4290C0",
+    "unit": "hex",
+    "src": "clip a text.json: tracks[T05].text_color (most saturated of 3 samples in the blue family)"
+   }
+  }
+ },
+ "modules": {
+  "_note": "Module windows (which seconds belong to which scene type) come from None; every number inside a window is a measured field from that clip. enter/exit = the motion.json transition within ±0.35 s of the window edge."
+ },
+ "colour": {
+  "palette": {
+   "a": {
+    "value": [
+     {
+      "hex": "#F1EFED",
+      "share": 0.378
+     },
+     {
+      "hex": "#070909",
+      "share": 0.347
+     },
+     {
+      "hex": "#2E2A32",
+      "share": 0.125
+     },
+     {
+      "hex": "#746169",
+      "share": 0.059
+     },
+     {
+      "hex": "#AAA5BD",
+      "share": 0.057
+     },
+     {
+      "hex": "#23677D",
+      "share": 0.034
+     }
+    ],
+    "unit": "hex + share",
+    "src": "clip a measure.json: palette"
+   }
+  },
+  "top1_hex": {
+   "a": {
+    "value": "#F1EFED",
+    "unit": "hex",
+    "src": "clip a measure.json: palette[0].hex"
+   }
+  },
+  "top1_share": {
+   "a": {
+    "value": 37.8,
+    "unit": "% of pixels",
+    "src": "clip a measure.json: palette[0].share"
+   }
+  },
+  "dark_share": {
+   "a": {
+    "value": 47.2,
+    "unit": "% of pixels",
+    "src": "clip a measure.json: sum(palette[].share) where relative luma < 0.20"
+   }
+  },
+  "light_share": {
+   "a": {
+    "value": 37.8,
+    "unit": "% of pixels",
+    "src": "clip a measure.json: sum(palette[].share) where relative luma > 0.85"
+   }
+  },
+  "accent_hexes": "see captions.accent_hexes"
+ },
+ "audio": {
+  "sfx_count": {
+   "a": {
+    "value": 2,
+    "unit": "count",
+    "src": "clip a sfx.json: summary.n"
+   }
+  },
+  "sfx_per_min": {
+   "a": {
+    "value": 13.4,
+    "unit": "per min",
+    "src": "clip a sfx.json: summary.per_min"
+   }
+  },
+  "sfx_first_t": {
+   "a": {
+    "value": 3.17,
+    "unit": "s",
+    "src": "clip a sfx.json: min(sfx[].t)"
+   }
+  },
+  "sfx_paired_with_visual": {
+   "a": {
+    "value": 2,
+    "unit": "count",
+    "src": "clip a sfx.json: summary.paired_with_visual"
+   }
+  },
+  "sfx_categories": {
+   "a": {
+    "value": {
+     "impact": 2
+    },
+    "unit": "count (script labels, not ear-checked)",
+    "src": "clip a sfx.json: summary.categories"
+   }
+  },
+  "sfx_gap_median": {
+   "a": {
+    "value": 0.43,
+    "unit": "s",
+    "src": "clip a sfx.json: median gap between sfx[].t"
+   }
+  },
+  "sfx_gap_max": {
+   "a": {
+    "value": 0.43,
+    "unit": "s",
+    "src": "clip a sfx.json: max gap between sfx[].t"
+   }
+  },
+  "centroid_q25_q50_q75": {
+   "a": {
+    "value": [
+     4654.0,
+     4654.0,
+     4654.0
+    ],
+    "unit": "Hz",
+    "src": "clip a sfx.json: inclusive quartiles of sfx[].centroid_hz"
+   }
+  },
+  "sfx_below_300hz": {
+   "a": {
+    "value": 0,
+    "unit": "count",
+    "src": "clip a sfx.json: count(sfx[].centroid_hz < 300)"
+   }
+  },
+  "sfx_above_bed_median": {
+   "a": {
+    "value": 8.45,
+    "unit": "dB over surrounding music",
+    "src": "clip a sfx.json: median(sfx[].above_bed_db)"
+   }
+  },
+  "sfx_vs_voice_q25_q50_q75": {
+   "a": {
+    "value": [
+     -16.98,
+     -13.85,
+     -10.72
+    ],
+    "unit": "dB vs voice",
+    "src": "clip a sfx.json: inclusive quartiles of sfx[].vs_vo_db"
+   }
+  },
+  "sfx_vs_voice_median": {
+   "a": {
+    "value": -13.85,
+    "unit": "dB vs voice",
+    "src": "clip a sfx.json: median(sfx[].vs_vo_db)"
+   }
+  },
+  "sfx_decay_median": {
+   "a": {
+    "value": 0.49,
+    "unit": "s",
+    "src": "clip a sfx.json: median(sfx[].decay_s)"
+   }
+  },
+  "sfx_over_voice": {
+   "a": {
+    "value": 2,
+    "unit": "count",
+    "src": "clip a sfx.json: count(sfx[].over_voice)"
+   }
+  },
+  "sfx_on_beat": {
+   "a": {
+    "value": 0,
+    "unit": "count",
+    "src": "clip a sfx.json: count(sfx[].on_beat)"
+   }
+  },
+  "sfx_roles": {
+   "a": {
+    "value": {
+     "text": {
+      "n": 2,
+      "vs_vo_db_q25_q50_q75": [
+       -16.98,
+       -13.85,
+       -10.72
+      ],
+      "above_bed_db_median": 8.45,
+      "centroid_hz_median": 4654.0,
+      "decay_s_median": 0.49,
+      "offset_ms_median": 34.5
+     }
+    },
+    "unit": "per role: count · dB vs voice · dB over music · Hz · s · ms",
+    "src": "clip a sfx.json: sfx[] grouped by near.what first word (text / transition / motion / none)"
+   }
+  },
+  "voice_rms": {
+   "a": {
+    "value": -18.1,
+    "unit": "dBFS RMS (voice while speaking)",
+    "src": "clip a sfx.json: vo_db"
+   }
+  },
+  "stems_rms": {
+   "a": {
+    "value": {
+     "vocals": -18.2,
+     "drums": -23.5,
+     "bass": -39.6,
+     "other": -34.4
+    },
+    "unit": "dBFS RMS",
+    "src": "clip a sfx.json: stems_db"
+   }
+  },
+  "drums_vs_vocals": {
+   "a": {
+    "value": -5.3,
+    "unit": "dB (stem RMS, not LU)",
+    "src": "clip a sfx.json: stems_db.drums − stems_db.vocals"
+   }
+  },
+  "bass_vs_vocals": {
+   "a": {
+    "value": -21.4,
+    "unit": "dB (stem RMS, not LU)",
+    "src": "clip a sfx.json: stems_db.bass − stems_db.vocals"
+   }
+  },
+  "music_bed_lu_vs_voice": {
+   "value": null,
+   "unit": "LU",
+   "src": "not measured — only stem RMS in dBFS exists; sfx.py reports no LUFS per stem"
+  },
+  "master_lufs": {
+   "a": {
+    "value": -14.1,
+    "unit": "LUFS",
+    "src": "clip a measure.json: audio.lufs_i"
+   }
+  },
+  "master_true_peak": {
+   "a": {
+    "value": -0.1,
+    "unit": "dBTP",
+    "src": "clip a measure.json: audio.true_peak"
+   }
+  },
+  "master_lra": {
+   "a": {
+    "value": 2.9,
+    "unit": "LU",
+    "src": "clip a measure.json: audio.lra"
+   }
+  },
+  "music_bpm": {
+   "a": {
+    "value": 123.0,
+    "unit": "BPM",
+    "src": "clip a measure.json: audio.bpm"
+   }
+  },
+  "music_bands": {
+   "a": {
+    "value": {
+     "sub": 0.239,
+     "low": 0.591,
+     "mid": 0.092,
+     "hi": 0.077
+    },
+    "unit": "share",
+    "src": "clip a measure.json: audio.bands"
+   }
+  }
+ },
+ "limits": [
+  "SFX categories are script matches against the SFX index, not ear-checked; demucs has no SFX stem, so beat-aligned hits not paired with a visual were dropped as music (PLAYBOOK lesson 19)",
+  "clip a: text.json samples every 0.1 s — text entry/exit frame counts and eases are not measured; OCR reads the first frame 1–3 frames late (lesson 17)",
+  "transition type names are script labels (motion.json); confirm on bursts before building (lesson 20)",
+  "no module windows given (--modules / --breakdown) — modules section is empty"
+ ]
+}

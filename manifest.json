@@ -1,0 +1,303 @@
+{
+  "skills": {
+    "brand-design-system-builder": {
+      "packages": [
+        {
+          "path": "skills/brand-design-system-builder",
+          "roles": [
+            "Cover Designer"
+          ]
+        }
+      ]
+    },
+    "content-100x": {
+      "packages": [
+        {
+          "path": "skills/content-100x",
+          "roles": [
+            "Mindset Scout",
+            "Quality Control",
+            "Video Editor",
+            "Social Media Manager",
+            "Content Researcher"
+          ]
+        }
+      ]
+    },
+    "content-strategist": {
+      "packages": [
+        {
+          "path": "skills/content-strategist",
+          "roles": [
+            "Video Editor",
+            "Content Researcher"
+          ]
+        },
+        {
+          "path": "variants/social-media-manager/content-strategist",
+          "roles": [
+            "Social Media Manager"
+          ]
+        }
+      ]
+    },
+    "creative-designer": {
+      "packages": [
+        {
+          "path": "skills/creative-designer",
+          "roles": [
+            "Cover Designer",
+            "Video Editor"
+          ]
+        }
+      ]
+    },
+    "daily-brief": {
+      "source": "OpenBot Marketplace — Daily Brief"
+    },
+    "html-chrome": {
+      "packages": [
+        {
+          "path": "skills/html-chrome",
+          "roles": [
+            "Chief of Staff"
+          ]
+        }
+      ]
+    },
+    "meeting-actions": {
+      "source": "OpenBot Marketplace — Meeting Actions"
+    },
+    "openbot-data": {
+      "source": "OpenBot built-in"
+    },
+    "openbot-site-hosting": {
+      "source": "OpenBot built-in"
+    },
+    "openbot-skill-creator": {
+      "source": "OpenBot built-in"
+    },
+    "sfx-future-ui-auto": {
+      "packages": [
+        {
+          "path": "skills/sfx-future-ui-auto",
+          "roles": [
+            "Video Editor"
+          ]
+        }
+      ]
+    },
+    "short-video-storytelling-th": {
+      "packages": [
+        {
+          "path": "skills/short-video-storytelling-th",
+          "roles": [
+            "Quality Control",
+            "Video Editor",
+            "Social Media Manager",
+            "Content Researcher"
+          ]
+        }
+      ]
+    },
+    "skill-repo-openbot": {
+      "packages": [
+        {
+          "path": "skills/skill-repo-openbot",
+          "roles": [
+            "Chief of Staff"
+          ]
+        }
+      ]
+    },
+    "social-growth": {
+      "packages": [
+        {
+          "path": "skills/social-growth",
+          "roles": [
+            "Community Admin",
+            "Publisher",
+            "Social Media Manager",
+            "Content Researcher"
+          ]
+        }
+      ]
+    },
+    "story-beats": {
+      "packages": [
+        {
+          "path": "skills/story-beats",
+          "roles": [
+            "Video Editor",
+            "Social Media Manager"
+          ]
+        }
+      ]
+    },
+    "talking-head-template": {
+      "packages": [
+        {
+          "path": "skills/talking-head-template",
+          "roles": [
+            "Video Editor"
+          ]
+        }
+      ]
+    },
+    "thai-python-output-on-windows": {
+      "packages": [
+        {
+          "path": "skills/thai-python-output-on-windows",
+          "roles": [
+            "Video Editor"
+          ]
+        }
+      ]
+    },
+    "thai-voice-tone-storyteller": {
+      "packages": [
+        {
+          "path": "skills/thai-voice-tone-storyteller",
+          "roles": [
+            "Quality Control",
+            "Video Editor",
+            "Social Media Manager"
+          ]
+        }
+      ]
+    }
+  },
+  "agent_assignments": {
+    "Argus": [
+      "openbot-data",
+      "openbot-site-hosting",
+      "openbot-skill-creator"
+    ],
+    "Athena": [
+      "openbot-data",
+      "openbot-site-hosting",
+      "openbot-skill-creator"
+    ],
+    "Atlas": [
+      "openbot-data",
+      "openbot-site-hosting",
+      "openbot-skill-creator"
+    ],
+    "Chief of Staff": [
+      "daily-brief",
+      "html-chrome",
+      "meeting-actions",
+      "openbot-data",
+      "openbot-site-hosting",
+      "openbot-skill-creator",
+      "skill-repo-openbot"
+    ],
+    "Community Admin": [
+      "openbot-data",
+      "openbot-site-hosting",
+      "openbot-skill-creator",
+      "social-growth"
+    ],
+    "Content Researcher": [
+      "content-100x",
+      "content-strategist",
+      "openbot-data",
+      "openbot-site-hosting",
+      "openbot-skill-creator",
+      "short-video-storytelling-th",
+      "social-growth"
+    ],
+    "Cover Designer": [
+      "brand-design-system-builder",
+      "creative-designer",
+      "openbot-data",
+      "openbot-site-hosting",
+      "openbot-skill-creator"
+    ],
+    "Europa": [
+      "openbot-data",
+      "openbot-site-hosting",
+      "openbot-skill-creator"
+    ],
+    "Income Expense": [
+      "openbot-data",
+      "openbot-site-hosting",
+      "openbot-skill-creator"
+    ],
+    "Mindset Scout": [
+      "content-100x",
+      "openbot-data",
+      "openbot-site-hosting",
+      "openbot-skill-creator"
+    ],
+    "Plutus": [
+      "openbot-data",
+      "openbot-site-hosting",
+      "openbot-skill-creator"
+    ],
+    "Poseidon": [
+      "openbot-data",
+      "openbot-site-hosting",
+      "openbot-skill-creator"
+    ],
+    "Prometheus": [
+      "openbot-data",
+      "openbot-site-hosting",
+      "openbot-skill-creator"
+    ],
+    "Publisher": [
+      "openbot-data",
+      "openbot-site-hosting",
+      "openbot-skill-creator",
+      "social-growth"
+    ],
+    "Quality Control": [
+      "content-100x",
+      "openbot-data",
+      "openbot-site-hosting",
+      "openbot-skill-creator",
+      "short-video-storytelling-th",
+      "thai-voice-tone-storyteller"
+    ],
+    "Social Media Manager": [
+      "content-100x",
+      "content-strategist",
+      "openbot-data",
+      "openbot-site-hosting",
+      "openbot-skill-creator",
+      "short-video-storytelling-th",
+      "social-growth",
+      "story-beats",
+      "thai-voice-tone-storyteller"
+    ],
+    "Travel Plan": [
+      "openbot-data",
+      "openbot-site-hosting",
+      "openbot-skill-creator"
+    ],
+    "Video Editor": [
+      "content-100x",
+      "content-strategist",
+      "creative-designer",
+      "openbot-data",
+      "openbot-site-hosting",
+      "openbot-skill-creator",
+      "sfx-future-ui-auto",
+      "short-video-storytelling-th",
+      "story-beats",
+      "talking-head-template",
+      "thai-python-output-on-windows",
+      "thai-voice-tone-storyteller"
+    ],
+    "Web Builder": [
+      "openbot-data",
+      "openbot-site-hosting",
+      "openbot-skill-creator"
+    ],
+    "Zeus": [
+      "openbot-data",
+      "openbot-site-hosting",
+      "openbot-skill-creator"
+    ]
+  }
+}

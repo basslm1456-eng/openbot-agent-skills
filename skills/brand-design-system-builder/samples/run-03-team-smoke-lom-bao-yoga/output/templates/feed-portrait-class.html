@@ -1,0 +1,102 @@
+<!doctype html>
+<!--
+  วิธีแก้ไข (ภาษาไทย)
+  1. แก้เฉพาะบรรทัดที่มี data-edit · ข้อความ: เปลี่ยนคำระหว่างแท็ก (หัวข้อ ≤ 6 คำ ≤ 2 บรรทัด · เนื้อหา 1 บรรทัด)
+  2. รูป: เปลี่ยนค่า --photo ใน :root เป็น url("ชื่อไฟล์รูป.jpg") (รูปสตูดิโอ/ครู แสงเช้าจากหน้าต่าง)
+  3. โลโก้: ตอนนี้เป็นคำว่า "ลมเบา" (data-edit="logo") · เมื่อมีไฟล์โลโก้ให้เปลี่ยนเป็น <img src="logo.svg" height="48">
+  4. สี: แก้ได้เฉพาะใน :root และต้องมาจาก tokens.json เท่านั้น · ห้ามเพิ่มสีใหม่
+  5. ดูเส้นพื้นที่ปลอดภัย: เปิดไฟล์ใน Chrome แล้วเติม ?guides=1 ท้ายที่อยู่ (แท็บปกติเท่านั้น)
+  6. ส่งออก: "$CHROME_PATH" --headless=new --hide-scrollbars --window-size=1080,1350 --screenshot=post.png feed-portrait-class.html
+     ถ้าหัวข้อล้นเป็น 3 บรรทัด ให้ตัดคำ ไม่ลดขนาดตัวอักษร · ห้ามใช้คำว่า รักษา / หายขาด / เคลมทางการแพทย์
+  Template: feed-portrait 1080×1350 · ชุดสว่าง · แบรนด์ ลมเบา โยคะ · tokens v1.0 · 2026-10-31
+-->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ลมเบา โยคะ — feed-portrait class</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Athiti:wght@500;600&family=Noto+Sans+Thai:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* จาก tokens.json v1.0 (ชุดสว่าง) — ห้ามเพิ่มสีใหม่ที่นี่ */
+    --color-bg: #F6F1E8;
+    --color-surface: #FCF9F3;
+    --color-text-1: #2E3630;
+    --color-text-2: #4E6054;
+    --color-text-3: #5E6E66;
+    --color-primary: #58705E;
+    --color-on-primary: #FFFFFF;
+    --color-secondary: #E3D9C8;
+    --color-accent: #A8603F;
+    --color-on-accent: #FFFFFF;
+    --color-scrim: linear-gradient(180deg, rgba(46,54,48,0) 40%, rgba(46,54,48,0.72) 100%);
+    --font-heading: "Athiti", "Noto Sans Thai", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-body: "Noto Sans Thai", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --size-headline: 88px;   /* type.scale.social-1080.headline */
+    --size-body: 44px;       /* type.scale.social-1080.body */
+    --size-label: 30px;      /* type.scale.social-1080.label */
+    --size-caption: 36px;    /* type.scale.social-1080.caption — ปุ่ม CTA */
+    --size-logo: 40px;       /* design-system §6 ตำแหน่งโลโก้ */
+    --space-1: 8px; --space-2: 16px; --space-3: 24px; --space-4: 32px; --space-5: 48px;
+    --radius-md: 16px; --radius-lg: 24px; --radius-pill: 999px;
+    --border-card: 1px solid rgba(46,54,48,0.10);
+    /* รูปตัวอย่าง = ไล่สีจาก token (surface → secondary → เซจอ่อน) · data-edit="image": เปลี่ยนเป็น url("photo.jpg") */
+    --photo: linear-gradient(160deg, #FCF9F3 0%, #E3D9C8 55%, #A3B59F 100%);
+    --safe-top: 60px; --safe-bottom: 60px; --safe-left: 60px; --safe-right: 60px;
+  }
+  html, body { margin: 0; background: #888; }
+  #frame {
+    position: relative; width: 1080px; height: 1350px; overflow: hidden;
+    background: var(--color-bg); color: var(--color-text-1); font-family: var(--font-body);
+  }
+  .safe { position: absolute; top: var(--safe-top); bottom: var(--safe-bottom); left: var(--safe-left); right: var(--safe-right);
+          display: flex; flex-direction: column; gap: var(--space-3); }
+  /* โลโก้ (ตัวหนังสือชั่วคราว) — บนซ้ายในพื้นที่ปลอดภัย · Athiti 600 · 40 px · primary */
+  .logo { font-family: var(--font-heading); font-weight: 600; font-size: var(--size-logo); line-height: 1.4;
+          color: var(--color-primary); padding-top: 0.25em; margin: 0; }
+  .logo small { font-family: var(--font-body); font-weight: 400; font-size: var(--size-label); color: var(--color-text-2); margin-left: var(--space-2); }
+  /* รูป — กินพื้นที่ที่เหลือ · ขอบโค้ง lg · ไม่มีตัวหนังสือทับรูป */
+  .photo { flex: 1 1 auto; min-height: 360px; border-radius: var(--radius-lg); border: var(--border-card);
+           background: var(--photo) center / cover no-repeat; position: relative; overflow: hidden; }
+  .photo .scrim { position: absolute; inset: 0; background: var(--color-scrim); opacity: 0.35; }
+  /* ป้ายเวลา — on-accent บน accent · จุดสีดินเผาจุดเดียวของเฟรม */
+  .pill { align-self: flex-start; font-size: var(--size-label); font-weight: 500; line-height: 1.4; letter-spacing: 0;
+          padding: 10px 20px; border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-on-accent); }
+  .pill b { font-weight: 500; font-variant-numeric: tabular-nums; }
+  /* หัวข้อ — Athiti 600 · 88 px · line-height 1.4 · ≤ 6 คำ ≤ 2 บรรทัด */
+  .hook { font-family: var(--font-heading); font-size: var(--size-headline); font-weight: 600; line-height: 1.4;
+          padding-top: 0.25em; margin: 0; max-width: 92%; letter-spacing: 0; }
+  .hook em { font-style: normal; white-space: nowrap; /* คำเน้นไม่ถูกตัดข้ามบรรทัด */ color: var(--color-primary); }
+  /* เนื้อหา 1 บรรทัด — Noto Sans Thai 400 · 44 px · 1.5 */
+  .body { font-size: var(--size-body); font-weight: 400; line-height: 1.5; color: var(--color-text-2); margin: 0; max-width: 88%; padding-top: 0.25em; }
+  /* แถบ LINE — บรรทัด LINE ซ้าย + ปุ่ม CTA ขวา (ปุ่มเดียวต่อเฟรม สูง ≥ 88) */
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-1); }
+  .handle { font-size: var(--size-label); font-weight: 500; line-height: 1.4; color: var(--color-text-2); padding-top: 0.25em; white-space: nowrap; }
+  .cta { font-size: var(--size-caption); font-weight: 500; line-height: 1.4; color: var(--color-on-primary); background: var(--color-primary);
+         border-radius: var(--radius-pill); padding: 20px 36px; min-height: 88px; box-sizing: border-box; display: inline-flex; align-items: center; white-space: nowrap; }
+  /* เส้นพื้นที่ปลอดภัย: ?guides=1 ในแท็บปกติ หรือใส่ class="show-guides" ที่ <body> ตอน export แบบ headless */
+  .safe-guides { display: none; position: absolute; top: var(--safe-top); bottom: var(--safe-bottom); left: var(--safe-left); right: var(--safe-right);
+                 border: 3px dashed rgba(255,0,0,.7); pointer-events: none; }
+  .safe-guides::after { content: ""; position: absolute; left: -3px; right: -3px; top: 75px; bottom: 75px; border: 2px dashed rgba(0,0,255,.5); } /* กลาง 1080×1080 ที่กริดโปรไฟล์ตัด */
+  body.show-guides .safe-guides { display: block; }
+</style>
+</head>
+<body>
+<div id="frame" data-format="feed-portrait" data-brand="ลมเบา โยคะ">
+  <div class="safe">
+    <p class="logo" data-edit="logo">ลมเบา<small>โยคะ · อารีย์</small></p>
+    <div class="photo" data-edit="image" title="เปลี่ยนค่า --photo ใน :root"><div class="scrim"></div></div>
+    <span class="pill" data-edit="text">คลาสเช้า <b>06:30</b> · จันทร์–ศุกร์</span>
+    <h1 class="hook" data-edit="text">เริ่มเช้าด้วยลมหายใจ <em>ก่อนเปิดคอม</em></h1>
+    <p class="body" data-edit="text">กลุ่มเล็ก 6 คน ที่อารีย์ และออนไลน์ มือใหม่เริ่มได้</p>
+    <div class="bar">
+      <span class="handle" data-edit="text">LINE @lombao-yoga · อารีย์</span>
+      <span class="cta" data-edit="text">จองผ่าน LINE</span>
+    </div>
+  </div>
+  <div class="safe-guides"></div>
+</div>
+<script>if (location.search.includes('guides=1')) document.body.classList.add('show-guides');</script>
+</body>
+</html>

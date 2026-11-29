@@ -1,0 +1,45 @@
+SFX Pack · 02 Future UI — sources (ชื่อใหม่ <- ชื่อเดิม <- คลังที่มา)
+
+[01_Transitions]
+TRN_Sweep_1.wav <- Energy swoosh.mp3 <- คลัง B (SOUND EFFECTS) / Whooshs
+TRN_Sweep_2.wav <- Data_Whoosh.wav <- คลัง A (Lewisdang) / Whooshes
+TRN_Glitch_1.wav <- Fast Glitch 3.mp3 <- คลัง B (SOUND EFFECTS) / Glitch or Electricity
+TRN_Reveal_1.wav <- Shimmer, Sparkle, Glimmer (2).wav <- คลัง B (SOUND EFFECTS) / PREMIUM 💎/Transition ⏩/Sparkle
+TRN_Reveal_2.wav <- Ui stretch.wav <- คลัง A (Lewisdang) / Ui Sound Effects
+TRN_Reveal_3.wav <- Speed Transform.wav <- คลัง B (SOUND EFFECTS) / PREMIUM 💎/Transform 🔄
+
+[02_Accents_Text]
+TXT_Type_1.wav <- v2) Typing (short).wav <- คลัง B (SOUND EFFECTS) / PREMIUM 💎/Typing 🎹
+TXT_Type_2.wav <- Ui Typing.wma <- คลัง A (Lewisdang) / Ui Sound Effects
+TXT_Blip_1.wav <- Granular, Button, Select   (9).wav <- คลัง B (SOUND EFFECTS) / PREMIUM 💎/Button 🔘
+TXT_Blip_2.wav <- Ui Click Digital 04.wav <- คลัง A (Lewisdang) / Ui Sound Effects
+TXT_Ding_1.wav <- Sound 9.wav <- คลัง B (SOUND EFFECTS) / Ding
+TXT_Ding_2.wav <- Correct, Approve , Button (9).wav <- คลัง B (SOUND EFFECTS) / PREMIUM 💎/Button 🔘
+TXT_Pop.wav <- ES_Relay Clicks 33 - SFX Producer.mp3 <- คลัง B (SOUND EFFECTS) / Computer
+UI_Click_2.wav <- Mechanical, Click (5).wav <- คลัง B (SOUND EFFECTS) / PREMIUM 💎/Button 🔘
+UI_Hover_1.wav <- Granular, Transform, Move, Splash (15).wav <- คลัง B (SOUND EFFECTS) / PREMIUM 💎/Granular 🍃
+UI_Hover_2.wav <- Ui button.wav <- คลัง A (Lewisdang) / Ui Sound Effects
+UI_Count_2.wav <- Cinematic Data Collect 2.wav <- คลัง A (Lewisdang) / Data Collect
+UI_Count_4.wav <- Digital counting.mp3 <- คลัง B (SOUND EFFECTS) / VIRAL
+
+[03_Impacts]
+IMP_Drop.wav <- Impact, Sub, Drop.wav <- คลัง B (SOUND EFFECTS) / PREMIUM 💎/Impact & Hit 🔨
+IMP_GlitchHit_1.wav <- Glitch (34).mp3 <- คลัง B (SOUND EFFECTS) / Glitch or Electricity
+IMP_GlitchHit_2.wav <- Granular, Transform, Move, Splash (43).wav <- คลัง B (SOUND EFFECTS) / PREMIUM 💎/Granular 🍃
+IMP_GlitchHit_3.wav <- Fast Glitch 1.mp3 <- คลัง B (SOUND EFFECTS) / Glitch or Electricity
+
+[04_Risers]
+RSR_PowerUp_2.wav <- Premium Riser.wav <- คลัง A (Lewisdang) / Risers
+RSR_SweepUp_1.wav <- Riser Granular (1).wav <- คลัง B (SOUND EFFECTS) / PREMIUM 💎/Transition ⏩/Risers
+RSR_SweepUp_2.wav <- RJD Riser.wav <- คลัง A (Lewisdang) / Risers
+RSR_SweepUp_3.wav <- Granular, Transform, Move, Splash (47).wav <- คลัง B (SOUND EFFECTS) / PREMIUM 💎/Granular 🍃
+
+[เติม 23 พ.ย. — แทนที่เสียงที่ Mr.J ตัด]
+TXT_Blip_3.wav <- Bells 1 Upward 01.wav <- B_SoundEffects / Prize or Achievement  (เติม 23 พ.ย. รอบ 1 · BlipB2)
+TRN_Reveal_4.wav <- Camera_Focusing_sound_effect_non_(getmp3.pro).mp3 <- B_SoundEffects / Camera  (เติม 23 พ.ย. รอบ 1 · RevealC2)
+IMP_Drop_2.wav <- Sub Drop (2).wav <- B_SoundEffects / Cinematic (Boom, Impact, Etc...)  (เติม 23 พ.ย. รอบ 1 · DropA2)
+IMP_GlitchHit_4.wav <- Ui Digital Click.wav <- A_Lewisdang / Ui Sound Effects  (เติม 23 พ.ย. รอบ 1 · GlitchHitC2)
+UI_Click_3.wav <- Ui Glitch Click.wav <- A_Lewisdang / Ui Sound Effects  (เติม 23 พ.ย. รอบ 2 · N1Click)
+UI_Count_6.wav <- Data Collect.wav <- A_Lewisdang / Data Collect  (เติม 23 พ.ย. รอบ 2 · N2Count)
+UI_Hover_3.wav <- qlaunch_00000042 [1].mp3 <- B_SoundEffects / operating system  (เติม 23 พ.ย. รอบ 2 · N4Hover)
+TRN_Reveal_5.wav <- Laser 08, absorb.wav <- B_SoundEffects / Laser  (เติม 23 พ.ย. รอบ 2 · N6Reveal)

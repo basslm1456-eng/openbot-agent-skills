@@ -1,0 +1,65 @@
+<!doctype html>
+<!--
+  HOW TO EDIT (English)
+  1. Change only the lines marked data-edit. Text: replace the words between the tags.
+     Logo: replace logo-wordmark.svg (keep it one colour). Colours: only in :root, copied from tokens.json.
+  2. Open this file in Chrome. Add #guides to the end of the address (works in headless Chrome too; ?guides=1 also works in a normal tab) to see the safe-area box (40 px on every side).
+  3. Export at 100 %: screenshot tool, or
+     "$CHROME_PATH" --headless=new --screenshot=li-post.png --window-size=1200,627 --hide-scrollbars li-post-insight.html
+  4. Headline ≤ 7 words, sentence case, no full stop. If it wraps to 3 lines, shorten the words, not the font.
+  5. Compliance post? Keep the "Not legal advice." line. Other posts: delete that span.
+  Template: li-post 1200×627 · LIGHT set · brand Quietharbour Security · tokens v1.1 · 2026-10-31
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quietharbour Security — li-post insight</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* from tokens.json (light roles) — do not invent new colours here */
+    --color-bg: #F6F4EF; --color-surface: #FFFFFF; --color-text-1: #101828; --color-text-2: #3F4B5E; --color-text-3: #5B6675;
+    --color-primary: #1F4E99; --color-on-primary: #FFFFFF; --color-secondary: #D9E2F2; --color-accent: #19776A; --color-on-accent: #FFFFFF;
+    --font-heading: "Manrope", "Inter", system-ui, sans-serif; --font-body: "Inter", system-ui, sans-serif; --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    --size-headline: 72px; --size-body: 36px; --size-label: 26px;
+    --space: 8px; --radius: 8px;
+    --safe-top: 40px; --safe-bottom: 40px; --safe-left: 40px; --safe-right: 40px;
+  }
+  html, body { margin: 0; background: #888; }
+  #frame { position: relative; width: 1200px; height: 627px; overflow: hidden; background: var(--color-bg); color: var(--color-text-1); font-family: var(--font-body); }
+  .rule-top { position: absolute; top: 0; left: 0; right: 0; height: 8px; background: var(--color-primary); }
+  .safe { position: absolute; top: var(--safe-top); bottom: var(--safe-bottom); left: var(--safe-left); right: var(--safe-right); padding: calc(var(--space) * 3); box-sizing: border-box; display: grid; grid-template-rows: auto 1fr auto; }
+  .label { font-family: var(--font-mono); font-size: var(--size-label); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-3); }
+  .label b { color: var(--color-accent); font-weight: 500; }
+  .headline { font-family: var(--font-heading); font-size: var(--size-headline); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; margin: 0; padding-top: 0.25em; max-width: 92%; align-self: center; }
+  .headline em { font-style: normal; color: var(--color-primary); }
+  .foot { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: calc(var(--space) * 4); }
+  .evidence { font-family: var(--font-mono); font-size: var(--size-label); color: var(--color-text-2); background: var(--color-secondary); border-radius: var(--radius); padding: calc(var(--space) * 1.5) calc(var(--space) * 2); display: inline-block; justify-self: start; }
+  .legal { font-family: var(--font-mono); font-size: 22px; color: var(--color-text-3); margin-top: calc(var(--space) * 1.5); }
+  .logo { font-family: var(--font-heading); font-weight: 700; font-size: 32px; letter-spacing: -0.01em; color: var(--color-text-1); }
+  .logo img { height: 34px; display: block; }
+  .safe-guides { display: none; position: absolute; top: var(--safe-top); bottom: var(--safe-bottom); left: var(--safe-left); right: var(--safe-right); border: 3px dashed rgba(255,0,0,.7); pointer-events: none; }
+  body.guides .safe-guides { display: block; }
+</style>
+</head>
+<body>
+<div id="frame" data-format="li-post" data-brand="Quietharbour Security">
+  <div class="rule-top"></div>
+  <div class="safe">
+    <div class="label" data-edit="text"><b>Insight 04</b> · Incident readiness</div>
+    <h1 class="headline" data-edit="text">Your backups are fine. Your <em>restore time</em> is the problem</h1>
+    <div class="foot">
+      <div>
+        <span class="evidence" data-edit="text">measured: 11 restores · median 4 h 20 m</span>
+        <div class="legal" data-edit="text">Not legal advice.</div>
+      </div>
+      <!-- data-edit="logo": replace this placeholder text with <img src="logo-wordmark.svg" alt="quietharbour"> -->
+      <div class="logo" data-edit="logo">quietharbour</div>
+    </div>
+  </div>
+  <div class="safe-guides"></div>
+</div>
+<script>const q=new URLSearchParams(location.search+'&'+location.hash.slice(1));if(q.has('guides'))document.body.classList.add('guides');</script>
+</body>
+</html>

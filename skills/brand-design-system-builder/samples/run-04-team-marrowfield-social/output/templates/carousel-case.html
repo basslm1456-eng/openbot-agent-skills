@@ -1,0 +1,134 @@
+<!doctype html>
+<!--
+  HOW TO EDIT (English)
+  1. Change only the lines marked data-edit. Headline: max 6 words, 2 lines, UPPER — the words inside <em> sit in the lime block (ink text on lime;
+     lime is NEVER a letter colour on paper). Body: one or two sentences, max 7 words per line. Counter: "2 / 7" etc. — same size on every slide.
+  2. Client screenshot: replace --shot in :root with url("screenshot.png"). ONLY with the client's WRITTEN PERMISSION on file — no client logo,
+     no follower / revenue / ROAS numbers until that permission is noted in the job. The stat block is not in this template on purpose.
+  3. Orange: the badge is the ONE orange element, and on paper orange is a fill with ink text only — never an orange word.
+  4. Wordmark: "MARROWFIELD" (data-edit="logo") is a text stand-in in Anton. When your wordmark file arrives,
+     replace that line with <img src="marrowfield-wordmark.svg" width="220"> (ink-on-paper version).
+  5. Colours: only inside :root / [data-theme="dark"] and only values from tokens.json. Safe area: open in Chrome and add ?guides=1 (normal tab only).
+  6. Export one PNG per slide: "$CHROME_PATH" --headless=new --hide-scrollbars --virtual-time-budget=20000 --window-size=1080,1350 --screenshot=slide-2.png carousel-case.html
+     If the headline wraps to 3 lines, shorten the words — never shrink the font. Keep @marrowfield on every slide.
+  Template: carousel 1080×1350 · PAPER set · case-study slide · brand Marrowfield Social · tokens v1.0 · 2026-10-31
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Marrowfield Social — carousel case-study slide (paper set)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* from tokens.json v1.0 — color.roles = BLACK set (not used on this slide, kept so the two sets stay in one place) */
+    --color-bg: #0A0A0A;
+    --color-surface: #1C1C1A;
+    --color-text-1: #F2F2EE;
+    --color-text-2: #C9C9C2;
+    --color-text-3: #A3A39C;
+    --color-primary: #C8FF3D;
+    --color-on-primary: #0A0A0A;
+    --color-secondary: #FFFFFF;
+    --color-on-secondary: #0A0A0A;
+    --color-accent: #FF4F1F;
+    --color-on-accent: #0A0A0A;
+    --color-scrim: rgba(10,10,10,0.72);
+    --font-heading: "Anton", "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-body: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --size-headline: 124px;  /* type.scale.social-1080.headline */
+    --size-body: 40px;       /* type.scale.social-1080.body */
+    --size-label: 28px;      /* type.scale.social-1080.label */
+    --size-caption: 36px;    /* type.scale.social-1080.caption — slide counter + card caption */
+    --size-handle: 28px;     /* type.scale.social-1080.handle */
+    --size-wordmark: 46px;   /* placeholder only: Anton at 46 px ≈ 220 px wide (logo.min_px.wordmark_width_feed) */
+    --space-1: 8px; --space-2: 16px; --space-3: 24px; --space-4: 32px; --space-5: 48px; --space-6: 64px;
+    --radius-md: 0px;
+    --border-rule: 2px solid #121212;   /* border.rule_on_paper */
+    --margin: 72px;                      /* space.margin.carousel */
+    /* client screenshot placeholder = gradient from paper-set tokens only (no external image) · data-edit="image": replace with url("screenshot.png") */
+    --shot: repeating-linear-gradient(180deg, #FFFFFF 0 56px, #F4F1E8 56px 64px);
+    --safe-top: 72px; --safe-bottom: 72px; --safe-left: 72px; --safe-right: 72px;   /* safe_area.carousel */
+  }
+  /* PAPER SET — tokens.json › color.dark. The key is named "dark" so the contrast checker's dark: prefix works,
+     but it holds the LIGHT paper set and is used for the case-study carousel ONLY. On paper: primary = ink, lime = the highlighter
+     block (secondary) carrying ink text, orange = badge fill with ink text (never a word: 2.91:1 as text fails). */
+  [data-theme="dark"] {
+    --color-bg: #F4F1E8;
+    --color-surface: #FFFFFF;
+    --color-text-1: #121212;
+    --color-text-2: #3A3A36;
+    --color-text-3: #5C5B55;
+    --color-primary: #121212;
+    --color-on-primary: #C8FF3D;
+    --color-secondary: #C8FF3D;
+    --color-on-secondary: #121212;
+    --color-accent: #FF4F1F;
+    --color-on-accent: #121212;
+    --color-success: #1F6B3A;
+    --color-warning: #8A5A00;
+    --color-danger: #A8201A;
+    --color-scrim: rgba(18,18,18,0.72);
+  }
+  html, body { margin: 0; background: #888; }
+  #frame {
+    position: relative; width: 1080px; height: 1350px; overflow: hidden;
+    background: var(--color-bg); color: var(--color-text-1); font-family: var(--font-body);
+  }
+  .safe { position: absolute; top: var(--margin); bottom: var(--margin); left: var(--margin); right: var(--margin);
+          display: flex; flex-direction: column; gap: var(--space-3); }
+  .top { display: flex; align-items: baseline; justify-content: space-between; }
+  /* Label / badge — Archivo 600 · 28 · UPPER · +0.06 em · on-accent (ink) on accent (orange) — THE one orange element, fill only */
+  .label { display: inline-block; font-size: var(--size-label); font-weight: 600; line-height: 1.2; letter-spacing: 0.06em; text-transform: uppercase;
+           padding: var(--space-1) var(--space-2); border-radius: var(--radius-md); background: var(--color-accent); color: var(--color-on-accent); }
+  /* Slide counter — Archivo 600 · 36 · text-2 */
+  .counter { font-size: var(--size-caption); font-weight: 600; line-height: 1.2; color: var(--color-text-2); white-space: nowrap; }
+  /* Headline — Anton 124 · UPPER · lh 0.98 · +0.005 em · ≤ 6 words · ink; one or two words inside the lime block (ink text on lime, 15.9:1) */
+  .headline { font-family: var(--font-heading); font-weight: 400; font-size: var(--size-headline); line-height: 0.98; letter-spacing: 0.005em;
+              text-transform: uppercase; text-wrap: balance; padding-top: 0.25em; margin: 0; color: var(--color-text-1); }
+  .headline em { font-style: normal; white-space: nowrap; display: inline-block; line-height: 0.9; padding: 0.04em 0.08em 0; background: var(--color-secondary); color: var(--color-on-secondary); }
+  /* Body block — Archivo 400 · 40 · lh 1.45 · max 7 words per line */
+  .body { font-size: var(--size-body); font-weight: 400; line-height: 1.45; text-wrap: balance; color: var(--color-text-1); margin: 0; max-width: 860px; padding-top: 0.25em; }
+  /* Screenshot card — surface (white) inside a 2 px ink rule · fills the rest of the column · never bleeds to the edge */
+  .card { flex: 1 1 auto; min-height: 320px; background: var(--color-surface); border: var(--border-rule); padding: var(--space-2);
+          display: flex; flex-direction: column; gap: var(--space-2); }
+  .card .shot { flex: 1 1 auto; background: var(--shot) center / cover no-repeat; }
+  .card .cap { font-size: var(--size-label); font-weight: 400; line-height: 1.3; color: var(--color-text-3); margin: 0; padding-top: 0.25em; }
+  /* Bar — handle bottom-left (text-3) · wordmark bottom-right (ink) · above a 2 px ink rule */
+  .bar { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); border-top: var(--border-rule); padding-top: var(--space-2); }
+  .handle { font-size: var(--size-handle); font-weight: 600; line-height: 1.2; color: var(--color-text-3); white-space: nowrap; }
+  /* Wordmark PLACEHOLDER — Anton 400, −0.02 em, ink on paper. The member's own wordmark file replaces this element. */
+  .wordmark { font-family: var(--font-heading); font-weight: 400; font-size: var(--size-wordmark); line-height: 1; letter-spacing: -0.02em;
+              text-transform: uppercase; color: var(--color-primary); white-space: nowrap; }
+  /* safe-area guides: ?guides=1 in a normal Chrome tab, or class="show-guides" on <body> for headless export */
+  .safe-guides { display: none; position: absolute; top: var(--safe-top); bottom: var(--safe-bottom); left: var(--safe-left); right: var(--safe-right);
+                 border: 3px dashed rgba(255,0,0,.7); pointer-events: none; }
+  body.show-guides .safe-guides { display: block; }
+</style>
+</head>
+<body>
+<!-- data-theme="dark" = the PAPER set (light). Do not remove it: without it the slide falls back to the black set. -->
+<div id="frame" data-theme="dark" data-format="carousel" data-brand="Marrowfield Social" data-set="paper">
+  <div class="safe">
+    <div class="top">
+      <span class="label" data-edit="text">Case study</span>
+      <span class="counter" data-edit="text">2 / 7</span>
+    </div>
+    <h1 class="headline" data-edit="text">Twelve posts. <em>Now one.</em></h1>
+    <p class="body" data-edit="text">A Porto food brand swapped volume for one idea a week. Here is what the feed looked like after.</p>
+    <div class="card">
+      <div class="shot" data-edit="image" title="Replace --shot in :root with url(&quot;screenshot.png&quot;) — written permission required"></div>
+      <p class="cap" data-edit="text">Client screenshot · shared with written permission</p>
+    </div>
+    <div class="bar">
+      <span class="handle" data-edit="text">@marrowfield</span>
+      <!-- wordmark placeholder: replace with <img src="marrowfield-wordmark.svg" width="220" alt="Marrowfield" data-edit="logo"> when the file arrives (ink-on-paper version) -->
+      <span class="wordmark" data-edit="logo" title="Placeholder — replace with the member's wordmark file">Marrowfield</span>
+    </div>
+  </div>
+  <div class="safe-guides"></div>
+</div>
+<script>if (location.search.includes('guides=1')) document.body.classList.add('show-guides');</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+{
+  "meta": {
+    "brief_version": "1.1",
+    "created": "2026-10-31",
+    "member_language": "en",
+    "slug": "quietharbour-security",
+    "source": "existing-brand"
+  },
+  "business": {
+    "name": "Quietharbour Security",
+    "name_fixed": true,
+    "offer": "Two-person B2B cybersecurity consultancy in Berlin: security reviews, incident readiness and compliance preparation for software companies.",
+    "industry": "cybersecurity consulting (B2B)",
+    "price_level": "premium",
+    "primary_action": "book a 30-minute call via the LinkedIn profile"
+  },
+  "audience": {
+    "who": "CTOs and heads of engineering at 50–500-person SaaS companies",
+    "markets": ["Germany", "Netherlands", "United Kingdom"],
+    "wants": "a straight answer with evidence, no drama"
+  },
+  "language": {
+    "main": "en",
+    "others": ["de"],
+    "scripts": ["latin", "latin-ext"]
+  },
+  "platforms": [
+    { "name": "linkedin", "formats": ["li-post", "carousel", "profile"], "content_type": "mix" },
+    { "name": "youtube", "formats": ["yt-thumbnail"], "content_type": "talking-head" }
+  ],
+  "personality": {
+    "words": ["calm", "precise", "trustworthy", "dry humour"],
+    "person_at_party": "stands by the window, answers a question properly, makes one quiet joke",
+    "feel_after_2s": "these people know, and they are not trying to scare me",
+    "never_feel": ["alarmist", "hacker-cliché", "corporate-glossy"],
+    "values": ["no fear-selling", "plain language", "show the evidence"]
+  },
+  "taste": {
+    "likes": [
+      { "what": "Swiss-style editorial newsletter look", "why": "grid, white space, one typeface doing the work" },
+      { "what": "engineering blog with monospaced accents", "why": "feels written by someone who reads logs" }
+    ],
+    "dislikes": [
+      { "what": "neon green on black", "why": "hacker theatre" },
+      { "what": "padlock and shield icons", "why": "says nothing" },
+      { "what": "stock photos of hooded figures", "why": "cliché, scares people" }
+    ],
+    "colours_have": [],
+    "colours_avoid": ["neon green", "alarm red as decoration"],
+    "fonts_have": [],
+    "font_feel": "clean geometric sans + a monospace for accents",
+    "look": "both"
+  },
+  "assets": {
+    "logo": "wordmark 'quietharbour' in lower case, geometric sans, single colour (no file supplied; member describes it)",
+    "photos": "founder portraits and desk shots exist",
+    "old_posts": "a few text-only LinkedIn posts",
+    "keep_exactly": ["the wordmark"],
+    "open_to_change": ["colours", "fonts", "layout", "image style"]
+  },
+  "rules": {
+    "must_include": ["wordmark", "\"Not legal advice.\" line on compliance posts"],
+    "must_avoid": ["images of real people other than the founder", "alarm-red glows", "guarantees such as '100 % secure'"],
+    "print": false
+  },
+  "assumptions": [
+    { "field": "business.price_level", "assumed": "premium", "why": "two-person senior consultancy sells time, not volume" },
+    { "field": "business.primary_action", "assumed": "book a 30-minute call via the LinkedIn profile", "why": "no website or DM keyword mentioned" },
+    { "field": "who makes the posts", "assumed": "the founder, from templates, no designer", "why": "two people, no design tooling named" },
+    { "field": "rules.print", "assumed": "none", "why": "nothing printed was mentioned" }
+  ],
+  "confirmed": {
+    "by_member": true,
+    "quote": "Yes — one change: swap 'YouTube banner' for 'profile picture', we don't need a banner yet. Otherwise correct.",
+    "date": "2026-10-31"
+  }
+}

@@ -1,0 +1,98 @@
+<!doctype html>
+<!--
+  HOW TO EDIT (English)
+  1. Change only the lines marked data-edit. Text: replace the words between the tags.
+     Hook: max 4 words, 2 lines, UPPER — the word inside <em> turns lime. Body: one sentence, max 7 words per line.
+  2. Orange: the badge is the ONE orange element on this frame. Change its words, never add a second orange thing.
+  3. Wordmark: "MARROWFIELD" (data-edit="logo") is a text stand-in in Anton. When your wordmark file arrives,
+     replace that line with <img src="marrowfield-wordmark.svg" width="220"> (lime-on-black version).
+  4. Colours: only inside :root and only values from tokens.json. Never add a new colour.
+  5. Safe area: open this file in Chrome and add ?guides=1 to the address (normal tab only) — red dashed box = safe area,
+     blue dashed box = the centre square Instagram shows on your profile grid; keep the hook inside it.
+  6. Export: "$CHROME_PATH" --headless=new --hide-scrollbars --virtual-time-budget=20000 --window-size=1080,1350 --screenshot=post.png feed-portrait-hook.html
+     If the hook wraps to 3 lines, shorten the words — never shrink the font. Keep @marrowfield. No client names or numbers without written permission.
+  Template: feed-portrait 1080×1350 · black set · brand Marrowfield Social · tokens v1.0 · 2026-10-31
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Marrowfield Social — feed-portrait hook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* from tokens.json v1.0 — color.roles = BLACK set — do not invent new colours here */
+    --color-bg: #0A0A0A;
+    --color-surface: #1C1C1A;
+    --color-text-1: #F2F2EE;
+    --color-text-2: #C9C9C2;
+    --color-text-3: #A3A39C;
+    --color-primary: #C8FF3D;
+    --color-on-primary: #0A0A0A;
+    --color-secondary: #FFFFFF;
+    --color-on-secondary: #0A0A0A;
+    --color-accent: #FF4F1F;
+    --color-on-accent: #0A0A0A;
+    --color-scrim: rgba(10,10,10,0.72);
+    --font-heading: "Anton", "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-body: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --size-hook: 168px;      /* type.scale.social-1080.hook */
+    --size-body: 40px;       /* type.scale.social-1080.body */
+    --size-label: 28px;      /* type.scale.social-1080.label */
+    --size-handle: 28px;     /* type.scale.social-1080.handle */
+    --size-wordmark: 46px;   /* placeholder only: Anton at 46 px ≈ 220 px wide (logo.min_px.wordmark_width_feed) · ≤ 1/3 of the hook */
+    --space-1: 8px; --space-2: 16px; --space-3: 24px; --space-4: 32px; --space-5: 48px; --space-6: 64px;
+    --radius-md: 0px;        /* radius 0 everywhere — sharp corners */
+    --margin: 64px;          /* space.margin.feed-portrait */
+    --safe-top: 60px; --safe-bottom: 60px; --safe-left: 60px; --safe-right: 60px;   /* safe_area.feed-portrait */
+  }
+  html, body { margin: 0; background: #888; }
+  #frame {
+    position: relative; width: 1080px; height: 1350px; overflow: hidden;
+    background: var(--color-bg); color: var(--color-text-1); font-family: var(--font-body);
+  }
+  /* content column sits at the 64 px margin (inside the 60 px safe area) */
+  .safe { position: absolute; top: var(--margin); bottom: var(--margin); left: var(--margin); right: var(--margin);
+          display: flex; flex-direction: column; justify-content: center; gap: var(--space-4); }
+  /* Label / badge — Archivo 600 · 28 · UPPER · +0.06 em · on-accent on accent — THE one orange element */
+  .label { display: inline-block; align-self: flex-start; font-size: var(--size-label); font-weight: 600; line-height: 1.2;
+           letter-spacing: 0.06em; text-transform: uppercase; padding: var(--space-1) var(--space-2); border-radius: var(--radius-md);
+           background: var(--color-accent); color: var(--color-on-accent); }
+  /* Hook block — Anton 168 · UPPER · lh 0.98 · +0.005 em · ≤ 4 words · text-1, one or two words in lime */
+  .hook { font-family: var(--font-heading); font-weight: 400; font-size: var(--size-hook); line-height: 0.98; letter-spacing: 0.005em;
+          text-transform: uppercase; text-wrap: balance; padding-top: 0.25em; margin: 0; max-width: 100%; color: var(--color-text-1); }
+  .hook em { font-style: normal; white-space: nowrap; /* the lime words never split across lines */ color: var(--color-primary); }
+  /* Body block — Archivo 400 · 40 · lh 1.45 · max 7 words per line */
+  .body { font-size: var(--size-body); font-weight: 400; line-height: 1.45; text-wrap: balance; color: var(--color-text-1); margin: 0; max-width: 820px; padding-top: 0.25em; }
+  /* Bar — handle bottom-left (text-3) · wordmark bottom-right (lime) — pinned to the bottom of the column */
+  .bar { position: absolute; left: var(--margin); right: var(--margin); bottom: var(--margin);
+         display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+  .handle { font-size: var(--size-handle); font-weight: 600; line-height: 1.2; color: var(--color-text-3); white-space: nowrap; }
+  /* Wordmark PLACEHOLDER — Anton 400, −0.02 em, lime on black. The member's own wordmark file replaces this element. */
+  .wordmark { font-family: var(--font-heading); font-weight: 400; font-size: var(--size-wordmark); line-height: 1; letter-spacing: -0.02em;
+              text-transform: uppercase; color: var(--color-primary); white-space: nowrap; }
+  /* safe-area guides: ?guides=1 in a normal Chrome tab, or class="show-guides" on <body> for headless export */
+  .safe-guides { display: none; position: absolute; top: var(--safe-top); bottom: var(--safe-bottom); left: var(--safe-left); right: var(--safe-right);
+                 border: 3px dashed rgba(255,0,0,.7); pointer-events: none; }
+  .safe-guides::after { content: ""; position: absolute; left: -3px; right: -3px; top: 72px; bottom: 72px; border: 2px dashed rgba(0,0,255,.55); } /* centre 1080×1080 profile-grid crop */
+  body.show-guides .safe-guides { display: block; }
+</style>
+</head>
+<body>
+<div id="frame" data-format="feed-portrait" data-brand="Marrowfield Social" data-set="black">
+  <div class="safe">
+    <span class="label" data-edit="text">Hot take</span>
+    <h1 class="hook" data-edit="text">One idea. <em>Not twelve.</em></h1>
+    <p class="body" data-edit="text">Posting more is not a strategy. One line people repeat is.</p>
+  </div>
+  <div class="bar">
+    <span class="handle" data-edit="text">@marrowfield</span>
+    <!-- wordmark placeholder: replace with <img src="marrowfield-wordmark.svg" width="220" alt="Marrowfield" data-edit="logo"> when the file arrives -->
+    <span class="wordmark" data-edit="logo" title="Placeholder — replace with the member's wordmark file">Marrowfield</span>
+  </div>
+  <div class="safe-guides"></div>
+</div>
+<script>if (location.search.includes('guides=1')) document.body.classList.add('show-guides');</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<!--
+  HOW TO EDIT (English)
+  1. Change only the lines marked data-edit. Headline ≤ 4 words (thumbnails are seen at 160 px wide).
+     Photo: replace the URL in --photo with a founder still (left third). Logo: replace the wordmark placeholder.
+  2. Open in Chrome. Add #guides to the address to see the safe box (top 40 · bottom 120 for the duration badge · sides 40).
+  3. Export: "$CHROME_PATH" --headless=new --screenshot=thumb.png --window-size=1280,720 --hide-scrollbars yt-thumbnail.html
+  4. Dark set only — thumbnails sit on YouTube's dark UI. Never add a red glow or a padlock.
+  Template: yt-thumbnail 1280×720 · DARK set · brand Quietharbour Security · tokens v1.1 · 2026-10-31
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quietharbour Security — YouTube thumbnail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* from tokens.json (dark set) */
+    --color-bg: #0B1220; --color-surface: #161F31; --color-text-1: #EEF2F7; --color-text-2: #B6C2D3; --color-text-3: #8B99AE;
+    --color-primary: #8DB0F2; --color-on-primary: #0B1220; --color-secondary: #22304A; --color-accent: #5FD0BD; --color-on-accent: #0B1220;
+    --color-scrim: linear-gradient(90deg, rgba(11,18,32,0) 0%, rgba(11,18,32,0.35) 55%, rgba(11,18,32,0.95) 100%);
+    --font-heading: "Manrope", "Inter", system-ui, sans-serif; --font-body: "Inter", system-ui, sans-serif; --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    --size-headline: 120px; --size-label: 40px;
+    --space: 8px; --radius: 8px;
+    /* placeholder photo: CSS gradient — replace with url("founder.jpg") */
+    --photo: linear-gradient(160deg, #2C3547 0%, #1A2233 60%, #0B1220 100%);
+    --safe-top: 40px; --safe-bottom: 120px; --safe-left: 40px; --safe-right: 40px;
+  }
+  html, body { margin: 0; background: #888; }
+  #frame { position: relative; width: 1280px; height: 720px; overflow: hidden; background: var(--color-bg); color: var(--color-text-1); font-family: var(--font-body); }
+  .photo { position: absolute; top: 0; bottom: 0; left: 0; width: 560px; background: var(--photo) center / cover no-repeat; }
+  .scrim { position: absolute; top: 0; bottom: 0; left: 0; width: 560px; background: var(--color-scrim); }
+  .safe { position: absolute; top: var(--safe-top); bottom: var(--safe-bottom); left: var(--safe-left); right: var(--safe-right); display: flex; flex-direction: column; justify-content: center; align-items: flex-end; text-align: right; }
+  .label { font-family: var(--font-mono); font-size: var(--size-label); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-on-accent); background: var(--color-accent); border-radius: 999px; padding: 6px 22px; margin-bottom: calc(var(--space) * 3); }
+  .headline { font-family: var(--font-heading); font-size: var(--size-headline); font-weight: 800; line-height: 1.02; letter-spacing: -0.03em; margin: 0; padding-top: 0.2em; max-width: 680px; }
+  .headline em { font-style: normal; color: var(--color-primary); }
+  .logo { position: absolute; left: var(--safe-left); bottom: var(--safe-bottom); font-family: var(--font-heading); font-weight: 700; font-size: 36px; color: var(--color-text-1); padding: 10px 18px; background: rgba(11,18,32,0.72); border-radius: var(--radius); }
+  .safe-guides { display: none; position: absolute; top: var(--safe-top); bottom: var(--safe-bottom); left: var(--safe-left); right: var(--safe-right); border: 3px dashed rgba(255,0,0,.7); pointer-events: none; }
+  body.guides .safe-guides { display: block; }
+</style>
+</head>
+<body>
+<div id="frame" data-format="yt-thumbnail" data-brand="Quietharbour Security" data-theme="dark">
+  <div class="photo" data-edit="image" title="Replace --photo in :root with the founder still"></div>
+  <div class="scrim"></div>
+  <div class="safe">
+    <span class="label" data-edit="text">Explainer · 9 min</span>
+    <h1 class="headline" data-edit="text">Restore time, <em>not backups</em></h1>
+  </div>
+  <!-- data-edit="logo": replace with <img src="logo-wordmark.svg"> -->
+  <div class="logo" data-edit="logo">quietharbour</div>
+  <div class="safe-guides"></div>
+</div>
+<script>const q=new URLSearchParams(location.search+'&'+location.hash.slice(1));if(q.has('guides'))document.body.classList.add('guides');</script>
+</body>
+</html>

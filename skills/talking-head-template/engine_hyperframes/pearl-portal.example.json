@@ -1,0 +1,333 @@
+{
+ "name": "Demo_PearlPortal",
+ "engine": "midnight-volt",
+ "ratio": "9:16",
+ "speaker_look": "vignette",
+ "duration": 20.45,
+ "recut": {
+  "source": {
+   "master": "src/master.mp4",
+   "cutout": "src/cutout.webm",
+   "voice": "src/voice.wav",
+   "words": "src/words_cut.json"
+  },
+  "window": [
+   0,
+   34.75
+  ],
+  "cuts": [
+   [
+    0.0,
+    0.07
+   ],
+   [
+    1.48,
+    1.61
+   ],
+   [
+    4.29,
+    4.56
+   ],
+   [
+    7.11,
+    7.28
+   ],
+   [
+    9.4,
+    22.69
+   ],
+   [
+    26.53,
+    26.71
+   ],
+   [
+    27.43,
+    27.56
+   ]
+  ],
+  "note": "ใส่ window + cuts ของงาน (CUT-14 จาก pause_qc)",
+  "pause_qc": {
+   "max": 0.3,
+   "head": 0.3,
+   "tail": null,
+   "allow": "19.70-20.60"
+  }
+ },
+ "footage": {
+  "master": "work/master_r.mp4",
+  "cutout": "work/cutout_r.webm",
+  "words": "plan/words_r.json"
+ },
+ "voice": {
+  "file": "work/voice_r.wav",
+  "end": 19.76
+ },
+ "music": {
+  "bed": "music/bed.wav",
+  "music_lu": 20,
+  "music_fade_in": 0.2,
+  "music_fade_out": 0.8,
+  "music_lift": [
+   [
+    19.76,
+    20.45,
+    6
+   ]
+  ]
+ },
+ "chapters": [
+  {
+   "module": "behind_word",
+   "start": 0.0,
+   "end": 2.25,
+   "captions": false,
+   "word": "TECHNICAL",
+   "y": 500,
+   "size": 186,
+   "cue": 0.05,
+   "stack": [
+    {
+     "text": "ส่วนตัว",
+     "cue": [
+      "ส่วนตัว",
+      0
+     ],
+     "size": "big",
+     "x": 430,
+     "y": 1120
+    },
+    {
+     "text": "ผม",
+     "cue": [
+      "ผม",
+      0
+     ],
+     "size": "small",
+     "x": 690,
+     "y": 1118
+    },
+    {
+     "text": "มองว่า",
+     "cue": [
+      "มองว่า",
+      0
+     ],
+     "size": "big",
+     "x": 600,
+     "y": 1250
+    }
+   ],
+   "streak": 0.3
+  },
+  {
+   "module": "proof_trio",
+   "start": 2.25,
+   "end": 5.55,
+   "captions": false,
+   "rack": true,
+   "y": 985,
+   "cards": [
+    {
+     "media": "media/proof_chart.mp4",
+     "cue": [
+      "เพียงแค่",
+      0
+     ],
+     "count": [
+      38.1,
+      38.8
+     ],
+     "unit": "K"
+    },
+    {
+     "media": "media/proof_smc.mp4",
+     "cue": [
+      "ประมาณ",
+      0
+     ],
+     "count": [
+      36.4,
+      36.9
+     ],
+     "unit": "K"
+    },
+    {
+     "media": "media/proof_tech.mp4",
+     "cue": [
+      "30%",
+      0
+     ],
+     "count": [
+      39.1,
+      39.8
+     ],
+     "unit": "K"
+    }
+   ],
+   "w": 214,
+   "gap": 26
+  },
+  {
+   "module": "statement",
+   "start": 5.55,
+   "end": 9.55,
+   "captions": false,
+   "grade": "bw",
+   "flash": true,
+   "y": 1120,
+   "size": 80,
+   "lines": [
+    {
+     "tokens": [
+      {
+       "t": "ใน",
+       "cue": [
+        "ใน",
+        1
+       ]
+      },
+      {
+       "t": "100%",
+       "cue": [
+        "100%",
+        0
+       ]
+      },
+      {
+       "t": "นี้",
+       "cue": [
+        "นี้",
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "tokens": [
+      {
+       "t": "30%",
+       "cue": [
+        "30%",
+        1
+       ]
+      },
+      {
+       "t": "ที่เรียกว่า",
+       "cue": [
+        "ที่",
+        1
+       ]
+      },
+      {
+       "t": "Technical",
+       "cue": [
+        "Technical",
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "tokens": [
+      {
+       "t": "แต่",
+       "cue": [
+        "แต่",
+        0
+       ]
+      },
+      {
+       "t": "อีก",
+       "cue": [
+        "อีก",
+        0
+       ]
+      },
+      {
+       "t": "70%",
+       "cue": [
+        "70%",
+        0
+       ]
+      }
+     ],
+     "out": "slide"
+    }
+   ]
+  },
+  {
+   "module": "pearl_stage",
+   "start": 9.55,
+   "end": 18.4,
+   "captions": false,
+   "portal": 0.45,
+   "box_from": [
+    250,
+    560
+   ],
+   "box_to": [
+    540,
+    1000
+   ],
+   "items": [
+    {
+     "media": "media/w1_chart.mp4",
+     "title": "Chart Education",
+     "style": "violet"
+    },
+    {
+     "media": "media/w2_smc.mp4",
+     "title": "SMC Starter",
+     "style": "violet"
+    },
+    {
+     "media": "media/w3_class.mp4",
+     "fit": "contain",
+     "title": "Class Video",
+     "style": "ink"
+    },
+    {
+     "media": "media/w4_tech.mp4",
+     "title": "Tech Talking Head",
+     "style": "sky"
+    },
+    {
+     "media": "media/w5_lilac.mp4",
+     "title": "Motion Deck",
+     "style": "violet"
+    },
+    {
+     "media": "media/w6_console.mp4",
+     "title": "UI Console",
+     "style": "ink"
+    },
+    {
+     "media": "media/w7_panel.mp4",
+     "title": "Motion Panel",
+     "style": "sky"
+    }
+   ],
+   "clicks": [
+    11.15,
+    12.35,
+    13.55,
+    14.75,
+    15.95,
+    17.15
+   ]
+  },
+  {
+   "module": "speaker",
+   "start": 18.4,
+   "end": "dur",
+   "rack_in": true
+  }
+ ],
+ "demo_note": "preset S87 Pearl Portal (9:16) · ผลงานใน media/ ต้องเป็นของสมาชิก · ยอดบนการ์ด proof = ยอดจริงที่มีหลักฐาน (ไม่มี = ลบ \"count\") · เวลาทุกบทตาม plan/words_r.json ของงาน",
+ "captions": {
+  "mode": "auto",
+  "emph": {
+   "ดีเทล": "best"
+  }
+ }
+}

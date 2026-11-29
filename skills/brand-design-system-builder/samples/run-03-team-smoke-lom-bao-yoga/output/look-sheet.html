@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ลมเบา โยคะ — Look sheet v1.0</title>
+<!-- look sheet · 1080×1350 · ค่าทุกค่าจาก tokens.json v1.0 · เรนเดอร์ผ่าน Chrome เท่านั้น -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Athiti:wght@500;600&family=Noto+Sans+Thai:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-bg:#F6F1E8; --color-surface:#FCF9F3; --color-text-1:#2E3630; --color-text-2:#4E6054; --color-text-3:#5E6E66;
+    --color-primary:#58705E; --color-on-primary:#FFFFFF; --color-secondary:#E3D9C8; --color-accent:#A8603F; --color-on-accent:#FFFFFF;
+    --d-bg:#1B2622; --d-surface:#2C3A33; --d-text-1:#F1ECE2; --d-text-2:#C9CFC4; --d-primary:#A3B59F; --d-on-primary:#1B2622; --d-secondary:#34443B; --d-accent:#D9B37C;
+    --font-heading:"Athiti","Noto Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --font-body:"Noto Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:1080px; height:1350px; background:var(--color-bg); }
+  body { font-family:var(--font-body); color:var(--color-text-1); padding:44px 64px 36px; }
+  .top { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:28px; }
+  .logo { font-family:var(--font-heading); font-weight:600; font-size:44px; line-height:1.4; padding-top:.25em; color:var(--color-primary); }
+  .logo small { display:block; font-family:var(--font-body); font-weight:400; font-size:22px; line-height:1.5; color:var(--color-text-2); margin-top:-6px; }
+  .meta { font-size:20px; line-height:1.5; color:var(--color-text-3); text-align:right; }
+  h1 { font-family:var(--font-heading); font-weight:600; font-size:88px; line-height:1.4; padding-top:.25em; max-width:900px; }
+  .body { font-size:40px; line-height:1.5; padding-top:.25em; max-width:860px; color:var(--color-text-1); margin:6px 0 22px; }
+  .body .en { color:var(--color-text-2); }
+  .sw { display:flex; gap:12px; margin-bottom:22px; }
+  .sw div { flex:1; height:104px; border-radius:16px; padding:12px 16px; display:flex; flex-direction:column; justify-content:flex-end; font-size:18px; line-height:1.45; border:1px solid rgba(46,54,48,.10); }
+  .sw b { font-weight:500; font-size:20px; display:block; }
+  .row { display:grid; grid-template-columns:1fr 400px; gap:24px; margin-bottom:20px; }
+  .card { background:var(--color-secondary); border-radius:24px; padding:34px 36px 32px; border:1px solid rgba(46,54,48,.10); }
+  .card .t { font-family:var(--font-heading); font-weight:600; font-size:52px; line-height:1.4; padding-top:.25em; color:var(--color-text-1); }
+  .card .b { font-size:30px; line-height:1.5; color:var(--color-text-1); margin:6px 0 20px; }
+  .badges { display:flex; gap:12px; align-items:center; margin-bottom:22px; }
+  .badge { font-weight:500; font-size:30px; line-height:1.4; padding:8px 22px; border-radius:999px; }
+  .badge.time { background:var(--color-accent); color:var(--color-on-accent); }
+  .badge.place { background:var(--color-surface); color:var(--color-text-1); border:1px solid rgba(46,54,48,.14); }
+  .btn { display:inline-block; background:var(--color-primary); color:var(--color-on-primary); font-weight:500; font-size:32px; line-height:1.4; padding:16px 36px; border-radius:999px; }
+  .reel { background:var(--d-bg); border-radius:24px; padding:30px 30px 26px; color:var(--d-text-1); display:flex; flex-direction:column; justify-content:space-between; }
+  .reel .lbl { font-size:18px; line-height:1.5; color:var(--d-text-2); }
+  .reel .t { font-family:var(--font-heading); font-weight:600; font-size:44px; line-height:1.4; padding-top:.25em; }
+  .reel .num { font-weight:500; font-size:72px; line-height:1.4; color:var(--d-accent); padding-top:.1em; }
+  .reel .cap { background:var(--d-secondary); border-radius:16px; padding:10px 18px; font-size:22px; line-height:1.5; color:var(--d-text-1); margin-top:10px; }
+  .reel .cap span { color:var(--d-primary); font-weight:500; }
+  .foot { display:grid; grid-template-columns:1fr 1fr; gap:24px; border-top:1px solid rgba(46,54,48,.14); padding-top:14px; font-size:19px; line-height:1.55; color:var(--color-text-2); }
+  .foot b { color:var(--color-text-1); font-weight:500; }
+  .line { margin-top:8px; font-weight:500; font-size:24px; line-height:1.5; color:var(--color-text-2); }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="logo">ลมเบา<small>โยคะ · อารีย์</small></div>
+    <div class="meta">Look sheet v1.0 · 2026-10-31<br>ทิศทาง "แสงหน้าต่าง" + Reel มืดจาก "ก่อนฟ้าสาง"<br>Athiti 600 · Noto Sans Thai 400</div>
+  </div>
+
+  <h1>หายใจออกยาว ๆ<br>ก่อนเริ่มวัน</h1>
+  <p class="body">คลาสเช้า 6:30 กลุ่มเล็ก 6 คน ที่อารีย์ หรือออนไลน์จากที่บ้าน · <span class="en">Child's pose · Cat–Cow</span></p>
+
+  <div class="sw">
+    <div style="background:#F6F1E8;color:#2E3630"><b>#F6F1E8</b>พื้น · ครีมนวล</div>
+    <div style="background:#2E3630;color:#F6F1E8"><b>#2E3630</b>ตัวหนังสือ · เขียวมอสเข้ม</div>
+    <div style="background:#58705E;color:#FFFFFF"><b>#58705E</b>สีหลัก · เซจเข้ม</div>
+    <div style="background:#E3D9C8;color:#2E3630"><b>#E3D9C8</b>สีรอง · ทรายอุ่น</div>
+    <div style="background:#A8603F;color:#FFFFFF"><b>#A8603F</b>สีเน้น · ดินเผา (1 จุด/เฟรม)</div>
+  </div>
+
+  <div class="row">
+    <div class="card">
+      <div class="t">คลาสเช้าวันจันทร์</div>
+      <div class="b">ยืดหลังช่วงล่าง 45 นาที · เหมาะกับคนนั่งทำงานทั้งวัน</div>
+      <div class="badges"><span class="badge time">06:30</span><span class="badge place">อารีย์ · ออนไลน์</span></div>
+      <span class="btn">จองผ่าน LINE</span>
+    </div>
+    <div class="reel">
+      <div class="lbl">ชุดมืด · Reel / Story 9:16</div>
+      <div class="t">ตื่นก่อนเมือง<br>สิบนาที</div>
+      <div class="num">06:30</div>
+      <div class="cap"><span>LINE @lombao-yoga</span> · อารีย์</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div><b>โลโก้ (ทิศทาง ยังไม่มีไฟล์):</b> ตัวหนังสือ "ลมเบา" Athiti 600 ปลายมน ไม่มีสัญลักษณ์ · เว้นที่ว่างเท่าสูงตัว "ล" · ห้ามดอกบัวคลิปอาร์ต / โล่ฟิตเนส / กากบาทการแพทย์</div>
+    <div><b>กฎสั้น ๆ:</b> รูปแสงเช้าเป็นพระเอก หัวข้อ ≤ 6 คำ · ดินเผาจุดเดียวต่อเฟรม · ไม่มีอิโมจิ นีออน ชมพูหวาน · ไม่ใช้ "รักษา" "หายขาด" · คอนทราสต์ 32/32 ผ่าน</div>
+  </div>
+  <div class="line">LINE @lombao-yoga · อารีย์</div>
+</body>
+</html>

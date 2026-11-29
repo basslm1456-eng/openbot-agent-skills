@@ -1,0 +1,150 @@
+<!doctype html>
+<!--
+  HOW TO EDIT — Halbrook AI · LinkedIn carousel slide · 1080×1350 · light (paper) or dark (ink)
+  1. Edit only the elements marked data-edit. Headline ≤ 6 words (one word may be vermilion via <em>), one
+     Japanese line ≤ 12 characters (lang="ja", Noto Sans JP), one paragraph ≤ 7 words per line, a 3-row table.
+  2. Dark slide: change data-theme="light" to data-theme="dark" on the <html> tag. Every colour, the logo and the
+     vermilion shade switch by themselves. Keep one theme for the whole carousel.
+  3. Logo: two <img> tags, logo/draft-wordmark.svg (ink, shown on light) and logo/draft-wordmark-dark.svg (paper,
+     shown on dark) — a DRAFT, AI-generated, not a final logo; your designer replaces both files. Keep the width
+     ≥ 200 px, never stretch. Slide counter: "03 / 07" top-right.
+  4. Colours and sizes are in :root / [data-theme="dark"] from tokens.json — do not add new ones. Exactly one
+     vermilion element per frame: here the <em> word in the headline. The table dot is slate, not vermilion.
+  5. Check: open in Chrome with ?guides=1 after the file name to see the safe-area box (normal tab only). Keep
+     every text inside the dashed box. If the headline wraps to 3 lines, shorten the words, not the font.
+  6. Export: "$CHROME_PATH" --headless=new --hide-scrollbars --virtual-time-budget=20000 --window-size=1080,1350 --screenshot=carousel-slide.png carousel-slide.html
+  Placeholders (the data-edit elements, in order): {{counter}} · {{label}} · {{headline}} + {{headline_accent}} · {{jp_line}} · {{body}} · {{table_label}} · {{row}} × 3 · {{handle}} · {{source}} — the markup carries real sample copy, swap it for yours.
+  Template: carousel 1080x1350 · brand Halbrook AI · tokens v1.0 · 2026-10-31
+-->
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Halbrook AI — carousel slide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* from tokens.css v1.0 — do not invent new colours here */
+    --color-bg: #F7F4EE;
+    --color-surface: #EEEAE1;
+    --color-text-1: #161B26;
+    --color-text-2: #5C6670;
+    --color-text-3: #626B77;
+    --color-primary: #1C2D4F;
+    --color-on-primary: #F7F4EE;
+    --color-secondary: #5C6670;
+    --color-accent: #C73E1D;
+    --color-on-accent: #F7F4EE;
+    --color-success: #2E6B3F;
+    --color-warning: #8A5A00;
+    --color-danger: #8E1F14;
+    --color-rule: #161B26;
+    --color-hairline: #D9D5CC;
+    --color-scrim: rgba(22,27,38,0.72);
+    --font-heading: "IBM Plex Sans", "Noto Sans JP", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-body: "IBM Plex Sans", "Noto Sans JP", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-jp: "Noto Sans JP", "IBM Plex Sans", system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", "Noto Sans JP", ui-monospace, Menlo, monospace;
+    /* type scale social-1080 */
+    --size-hook: 104px;
+    --size-headline: 80px;
+    --size-title: 60px;
+    --size-body: 42px;
+    --size-label: 28px;
+    --size-caption: 34px;
+    --size-number: 144px;
+    --size-footnote: 28px;
+    --space-2: 8px; --space-3: 16px; --space-4: 24px; --space-5: 32px; --space-6: 48px; --space-7: 64px;
+    --radius-sm: 2px;
+    --margin: 96px;
+    --safe-top: 72px; --safe-bottom: 72px; --safe-left: 72px; --safe-right: 72px;   /* tokens.safe_area.carousel */
+  }
+  [data-theme="dark"] {
+    /* tokens.color.dark */
+    --color-bg: #161B26;
+    --color-surface: #212838;
+    --color-text-1: #F7F4EE;
+    --color-text-2: #9AA3AE;
+    --color-text-3: #8089A0;
+    --color-primary: #F7F4EE;
+    --color-on-primary: #161B26;
+    --color-secondary: #9AA3AE;
+    --color-accent: #E8745A;
+    --color-on-accent: #161B26;
+    --color-success: #6FBF8A;
+    --color-warning: #E0B04A;
+    --color-danger: #F08A7A;
+    --color-rule: #F7F4EE;
+    --color-hairline: #2E3647;
+    --color-scrim: rgba(22,27,38,0.72);
+  }
+  html, body { margin: 0; background: #888; }
+  #frame {
+    position: relative; width: 1080px; height: 1350px; overflow: hidden;
+    background: var(--color-bg); color: var(--color-text-1); font-family: var(--font-body);
+    font-variant-numeric: tabular-nums;
+  }
+  .content { position: absolute; inset: var(--margin); display: flex; flex-direction: column; }
+  .top-row, .foot-row { display: flex; align-items: center; justify-content: space-between; }
+  .top-row { padding-bottom: var(--space-4); border-bottom: 1px solid var(--color-rule); }   /* 24 px ≥ logo clear space (0.73 × 32 px) */
+  .foot-row { padding-top: var(--space-3); border-top: 1px solid var(--color-rule); margin-top: auto; }
+  .logo { display: block; width: 240px; height: auto; margin: 0; }   /* wordmark 7.57:1 → 32 px high; min 200 px wide */
+  .logo-dark { display: none; }
+  [data-theme="dark"] .logo-light { display: none; }
+  [data-theme="dark"] .logo-dark { display: block; }
+  .counter, .label, .footnote { font-family: var(--font-mono); line-height: 1.5; margin: 0; }
+  .counter { font-weight: 500; font-size: var(--size-label); color: var(--color-text-2); }
+  .label { font-weight: 500; font-size: var(--size-label); letter-spacing: 0.06em; text-transform: uppercase;
+           color: var(--color-text-2); margin-top: var(--space-5); }
+  .headline { font-family: var(--font-heading); font-weight: 600; font-size: var(--size-headline); line-height: 1.15;
+              letter-spacing: -0.01em; margin: var(--space-2) 0 0; padding-top: 0.25em; }
+  .headline em { font-style: normal; color: var(--color-accent); }   /* the one vermilion element */
+  .jp { font-family: var(--font-jp); font-weight: 500; font-size: var(--size-title); line-height: 1.5; letter-spacing: 0;
+        color: var(--color-text-1); margin: var(--space-3) 0 0; padding-top: 0.25em; }
+  .body { font-size: var(--size-body); font-weight: 400; line-height: 1.5; margin: var(--space-4) 0 0; max-width: 19em; padding-top: 0.25em; }
+  /* card: surface + 1 px rule border, no shadow, figure label top-left */
+  .card { margin-top: var(--space-5); background: var(--color-surface); border: 1px solid var(--color-rule);
+          border-radius: var(--radius-sm); padding: var(--space-4) var(--space-4) var(--space-3); }
+  .card .label { margin-top: 0; }
+  .card table { width: 100%; border-collapse: collapse; margin-top: var(--space-2); font-size: var(--size-caption); line-height: 1.5; }
+  .card td { padding: var(--space-2) 0; border-top: 1px solid var(--color-hairline); }
+  .card tr:first-child td { border-top: 0; }
+  .card td.num { text-align: right; font-family: var(--font-mono); font-weight: 500; color: var(--color-text-2); }
+  .footnote { font-weight: 400; font-size: var(--size-footnote); color: var(--color-text-3); white-space: nowrap; }
+  .safe-guides { display: none; position: absolute; top: var(--safe-top); bottom: var(--safe-bottom); left: var(--safe-left); right: var(--safe-right);
+                 border: 3px dashed rgba(255,0,0,.7); pointer-events: none; }
+  body.show-guides .safe-guides { display: block; }
+</style>
+</head>
+<body>
+<div id="frame" data-format="carousel" data-brand="Halbrook AI">
+  <div class="content">
+    <div class="top-row">
+      <!-- draft wordmark, AI-generated, not a final logo — the member's designer replaces both files; one shows per theme -->
+      <img class="logo logo-light" src="../logo/draft-wordmark.svg" data-edit="logo" alt="halbrook ai (draft)">
+      <img class="logo logo-dark" src="../logo/draft-wordmark-dark.svg" data-edit="logo" alt="halbrook ai (draft)">
+      <p class="counter" data-edit="text">03 / 07</p>
+    </div>
+    <p class="label" data-edit="text">Fig. 3 · Ledgerline · claims form</p>
+    <h1 class="headline" data-edit="text">Three fields we <em>check twice</em></h1>
+    <p class="jp" lang="ja" data-edit="text">数字は二度確認します</p>
+    <p class="body" data-edit="text">Policy number, claim date and amount each get a second pass before the record is marked checked.</p>
+    <div class="card">
+      <p class="label" data-edit="text">Table 1 · field match rate</p>
+      <table>
+        <tr><td data-edit="text">Policy number</td><td class="num" data-edit="text">99.1 %</td></tr>
+        <tr><td data-edit="text">Claim date</td><td class="num" data-edit="text">98.4 %</td></tr>
+        <tr><td data-edit="text">Amount</td><td class="num" data-edit="text">97.2 %</td></tr>
+      </table>
+    </div>
+    <div class="foot-row">
+      <p class="footnote" data-edit="text">@halbrookai</p>
+      <p class="footnote" data-edit="text">Eval set Q3 2026 · n = 8,900</p>
+    </div>
+  </div>
+  <div class="safe-guides"></div>
+</div>
+<script>if (location.search.includes('guides=1')) document.body.classList.add('show-guides');</script>
+</body>
+</html>

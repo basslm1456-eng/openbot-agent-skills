@@ -1,0 +1,72 @@
+<!doctype html>
+<!--
+  วิธีแก้ (เตี๋ยวเรือลุงต้อม · TikTok / Reel 1080×1920 · แบบ "เคล็ดลับ/เมนูวันนี้" · tokens v1.1 · 2026-10-31 · ตัวอย่างสมมติ)
+  1. แก้เฉพาะบรรทัดที่มี data-edit · ข้อความ: เปลี่ยนคำระหว่างแท็ก · รูป: เปลี่ยน URL ใน --photo (ตอนนี้เป็นไล่สีแทนรูป) · สี: แก้ที่ :root เท่านั้น (ค่าจาก tokens.json)
+  2. เปิดไฟล์นี้ใน Chrome · เติม ?guides=1 ท้ายที่อยู่ จะเห็นกรอบปลอดภัยเส้นประแดง (บน 220 / ล่าง 420 / ซ้าย 60 / ขวา 120)
+  3. ส่งออก: "$CHROME_PATH" --headless=new --screenshot=reel.png --window-size=1080,1920 --hide-scrollbars story-reel-tip.html
+  4. ตัวหนังสือต้องอยู่ในกรอบเส้นประ · หัวข้อเกิน 2 บรรทัดให้ตัดคำ ไม่ลดฟอนต์ · คำลายมือใช้ได้ 1 คำ
+-->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>เตี๋ยวเรือลุงต้อม — story-reel tip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@600;700&family=Sarabun:wght@400;600&family=Sriracha&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* จาก tokens.json v1.1 — ห้ามคิดสีใหม่ตรงนี้ */
+    --color-bg: #9B1C1C;              /* TikTok ใช้พื้นแดงป้าย */
+    --color-surface: #2E1C16;
+    --color-text-1: #FBF3E4;
+    --color-text-2: #D9C6B4;
+    --color-primary: #9B1C1C;
+    --color-on-primary: #FFF6E8;
+    --color-accent: #E8853A;          /* ชุดมืด */
+    --color-on-accent: #1F120E;
+    --color-scrim: linear-gradient(180deg, rgba(31,18,14,0) 30%, rgba(31,18,14,0.75) 100%);
+    --font-heading: "Mitr", "Sarabun", system-ui, sans-serif;
+    --font-body: "Sarabun", system-ui, sans-serif;
+    --font-accent: "Sriracha", "Mitr", system-ui, sans-serif;
+    --size-hook: 104px; --size-body: 44px; --size-label: 30px; --size-caption: 36px;
+    --space: 8px; --radius-sign: 6px; --radius-md: 16px;
+    --photo: linear-gradient(160deg, #7a3a22 0%, #c56a2e 45%, #e6b36a 100%);   /* data-edit="image" — แทนด้วย url("รูป.jpg") */
+    --safe-top: 220px; --safe-bottom: 420px; --safe-left: 60px; --safe-right: 120px;
+  }
+  html, body { margin: 0; background: #888; }
+  #frame { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--color-bg); color: var(--color-text-1); font-family: var(--font-body); }
+  .photo { position: absolute; left: 0; right: 0; top: 0; height: 1180px; background: var(--photo) center / cover no-repeat; }
+  .photo::after { content: ""; position: absolute; inset: 0; background: var(--color-scrim); }
+  .photo-edge { position: absolute; left: 0; right: 0; top: 1180px; height: 120px; background: linear-gradient(180deg, rgba(31,18,14,0.75), var(--color-bg)); }
+  .safe { position: absolute; top: var(--safe-top); bottom: var(--safe-bottom); left: var(--safe-left); right: var(--safe-right); display: flex; flex-direction: column; justify-content: flex-end; gap: calc(var(--space) * 3); }
+  .sign { display: inline-block; align-self: flex-start; font-family: var(--font-heading); font-weight: 600; font-size: var(--size-label); line-height: 1.4; padding: 10px 20px 8px; border-radius: var(--radius-sign); background: var(--color-accent); color: var(--color-on-accent); border: 4px solid var(--color-on-primary); box-shadow: 0 4px 0 rgba(31,18,14,.45); transform: rotate(-3deg); }
+  .hand { font-family: var(--font-accent); font-size: 96px; line-height: 1.3; padding-top: 0.25em; color: var(--color-text-1); margin: 0; }
+  .hook { font-family: var(--font-heading); font-weight: 700; font-size: var(--size-hook); line-height: 1.25; padding-top: 0.25em; margin: 0; max-width: 100%; }
+  .body { font-size: var(--size-body); line-height: 1.5; color: var(--color-text-2); margin: 0; padding-top: 0.25em; max-width: 92%; }
+  .caption { align-self: flex-start; font-weight: 600; font-size: var(--size-caption); line-height: 1.4; color: #2B1A14; background: #FBF3E4; border-radius: 12px; padding: 12px 20px 10px; margin-top: calc(var(--space) * 2); }
+  .bar { display: flex; align-items: baseline; justify-content: space-between; margin-top: calc(var(--space) * 2); border-top: 2px solid rgba(251,243,228,.25); padding-top: 20px; }
+  .brand { font-family: var(--font-heading); font-weight: 700; font-size: 40px; line-height: 1.4; padding-top: 0.25em; }
+  .handle { font-weight: 600; font-size: var(--size-label); line-height: 1.4; color: var(--color-text-1); }
+  .guides { display: none; position: absolute; top: var(--safe-top); bottom: var(--safe-bottom); left: var(--safe-left); right: var(--safe-right); border: 3px dashed rgba(255,0,0,.8); pointer-events: none; }
+  body.guides .guides { display: block; }
+</style>
+</head>
+<body>
+<div id="frame" data-format="story-reel" data-brand="เตี๋ยวเรือลุงต้อม">
+  <div class="photo" data-edit="image" title="เปลี่ยน --photo ใน :root"></div>
+  <div class="photo-edge"></div>
+  <div class="safe">
+    <span class="sign" data-edit="text">เมนูวันนี้</span>
+    <p class="hand" data-edit="text">ร้อน ๆ</p>
+    <h1 class="hook" data-edit="text">น้ำตกเข้ม จนช้อนยืน</h1>
+    <p class="body" data-edit="text">ต้มเองทุกเช้าตั้งแต่ตีสี่ ชามละ 15 บาท เท่าเดิม</p>
+    <span class="caption" data-edit="text">กินให้อิ่มก่อนค่อยจ่าย — ลุงต้อม</span>
+    <div class="bar">
+      <span class="brand" data-edit="logo">เตี๋ยวเรือลุงต้อม</span>
+      <span class="handle" data-edit="text">LINE @lungtom-boat</span>
+    </div>
+  </div>
+  <div class="guides"></div>
+</div>
+<script>if (location.search.includes('guides=1')) document.body.classList.add('guides');</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<!--
+  วิธีแก้ไข (ภาษาไทย)
+  1. แก้เฉพาะบรรทัดที่มี data-edit · ข้อความ: เปลี่ยนคำระหว่างแท็ก (หัวข้อ ≤ 6 คำ ≤ 2 บรรทัด · ทิปในแถบแคปชัน ≤ 2 บรรทัด)
+  2. รูป: เปลี่ยนค่า --photo ใน :root เป็น url("ชื่อไฟล์รูป.jpg") แนวตั้ง 9:16 · ตัวหนังสืออยู่บนไล่สีมืด (scrim) ด้านล่างเสมอ ห้ามทับหน้าคน
+  3. โลโก้: ตอนนี้เป็นคำว่า "ลมเบา" (data-edit="logo") · เมื่อมีไฟล์โลโก้ให้เปลี่ยนเป็น <img src="logo.svg" height="48">
+  4. สี: ไฟล์นี้ใช้ชุดมืด (data-theme="dark" ที่ #frame) · แก้ได้เฉพาะใน :root / [data-theme="dark"] และต้องมาจาก tokens.json เท่านั้น
+  5. ดูเส้นพื้นที่ปลอดภัย (บน 220 · ล่าง 420 · ซ้าย 60 · ขวา 120): เปิดใน Chrome แล้วเติม ?guides=1 ท้ายที่อยู่ (แท็บปกติเท่านั้น)
+  6. ส่งออก: "$CHROME_PATH" --headless=new --hide-scrollbars --window-size=1080,1920 --screenshot=reel.png story-reel-tip.html
+     ถ้าหัวข้อล้นเป็น 3 บรรทัด ให้ตัดคำ ไม่ลดขนาดตัวอักษร · ห้ามใช้คำว่า รักษา / หายขาด / เคลมทางการแพทย์
+  Template: story-reel 1080×1920 · ชุดมืด · แบรนด์ ลมเบา โยคะ · tokens v1.0 · 2026-10-31
+-->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ลมเบา โยคะ — story-reel tip (dark)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Athiti:wght@500;600&family=Noto+Sans+Thai:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* จาก tokens.json v1.0 (ชุดสว่าง = ค่าเริ่มต้น) — ห้ามเพิ่มสีใหม่ที่นี่ */
+    --color-bg: #F6F1E8;
+    --color-surface: #FCF9F3;
+    --color-text-1: #2E3630;
+    --color-text-2: #4E6054;
+    --color-text-3: #5E6E66;
+    --color-primary: #58705E;
+    --color-on-primary: #FFFFFF;
+    --color-secondary: #E3D9C8;
+    --color-accent: #A8603F;
+    --color-on-accent: #FFFFFF;
+    --color-scrim: linear-gradient(180deg, rgba(46,54,48,0) 40%, rgba(46,54,48,0.72) 100%);
+    --color-logo-on-photo: #F6F1E8;   /* = bg ชุดสว่าง · โลโก้ครีมบนรูป+scrim (design-system §6) */
+    --font-heading: "Athiti", "Noto Sans Thai", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-body: "Noto Sans Thai", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --size-headline: 88px;   /* type.scale.social-1080.headline */
+    --size-caption: 36px;    /* type.scale.social-1080.caption — แถบแคปชัน */
+    --size-label: 30px;      /* type.scale.social-1080.label */
+    --size-logo: 40px;
+    --space-1: 8px; --space-2: 16px; --space-3: 24px; --space-4: 32px; --space-5: 48px;
+    --radius-md: 16px; --radius-lg: 24px; --radius-pill: 999px;
+    --photo: linear-gradient(160deg, #FCF9F3 0%, #E3D9C8 55%, #A3B59F 100%);
+    --safe-top: 220px; --safe-bottom: 420px; --safe-left: 60px; --safe-right: 120px;
+  }
+  [data-theme="dark"] {
+    /* tokens.json › color.dark — ชุดมืดสำหรับ Reel/Story 9:16 */
+    --color-bg: #1B2622;
+    --color-surface: #2C3A33;
+    --color-text-1: #F1ECE2;
+    --color-text-2: #C9CFC4;
+    --color-text-3: #9FA89D;
+    --color-primary: #A3B59F;
+    --color-on-primary: #1B2622;
+    --color-secondary: #34443B;
+    --color-accent: #D9B37C;
+    --color-on-accent: #1B2622;
+    --color-scrim: linear-gradient(180deg, rgba(27,38,34,0) 35%, rgba(27,38,34,0.72) 100%);
+    /* รูปตัวอย่าง = ไล่สีจาก token ชุดมืด (secondary → surface → bg) · data-edit="image": เปลี่ยนเป็น url("photo.jpg") */
+    --photo: linear-gradient(170deg, #34443B 0%, #2C3A33 45%, #1B2622 100%);
+  }
+  html, body { margin: 0; background: #888; }
+  #frame {
+    position: relative; width: 1080px; height: 1920px; overflow: hidden;
+    background: var(--color-bg); color: var(--color-text-1); font-family: var(--font-body);
+  }
+  .photo { position: absolute; inset: 0; background: var(--photo) center / cover no-repeat; }
+  .scrim { position: absolute; inset: 0; background: var(--color-scrim); }
+  .safe { position: absolute; top: var(--safe-top); bottom: var(--safe-bottom); left: var(--safe-left); right: var(--safe-right);
+          display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-3); }
+  /* โลโก้ (ตัวหนังสือชั่วคราว) — บนซ้าย ต่ำกว่า 220 px · ครีมบนรูป+scrim */
+  .logo { position: absolute; top: 0; left: 0; font-family: var(--font-heading); font-weight: 600; font-size: var(--size-logo); line-height: 1.4;
+          color: var(--color-logo-on-photo); padding-top: 0.25em; margin: 0; }
+  .logo small { font-family: var(--font-body); font-weight: 400; font-size: var(--size-label); color: var(--color-text-2); margin-left: var(--space-2); }
+  /* ป้ายทั่วไป — text-1 บน secondary · pill 10×20 */
+  .label { align-self: flex-start; font-size: var(--size-label); font-weight: 500; line-height: 1.4; letter-spacing: 0;
+           padding: 10px 20px; border-radius: var(--radius-pill); background: var(--color-secondary); color: var(--color-text-1); }
+  /* หัวข้อ — Athiti 600 · 88 px · 1.4 · ≤ 6 คำ ≤ 2 บรรทัด · คำเน้นสีน้ำผึ้ง (จุดเดียว/เฟรม) */
+  .hook { font-family: var(--font-heading); font-size: var(--size-headline); font-weight: 600; line-height: 1.4;
+          padding-top: 0.25em; margin: 0; max-width: 92%; letter-spacing: 0; }
+  .hook em { font-style: normal; white-space: nowrap; /* คำเน้นไม่ถูกตัดข้ามบรรทัด */ color: var(--color-accent); }
+  /* แถบแคปชัน — Noto Sans Thai 400 · 36 px · สูง ≥ 96 · text-1 บน secondary · md 16 · 24×32 */
+  .caption { align-self: flex-start; max-width: 100%; min-height: 96px; box-sizing: border-box; display: block; /* ไม่ใช้ flex: ช่องว่างรอบ <b> จะหาย */
+             font-size: var(--size-caption); font-weight: 400; line-height: 1.5; color: var(--color-text-1); background: var(--color-secondary);
+             border-radius: var(--radius-md); padding: 24px 32px; margin: 0; }
+  .caption b { font-weight: 500; color: var(--color-text-1); } /* QC2-v1 #1: น้ำผึ้งจุดเดียวต่อเฟรม = คำเน้นในหัวข้อเท่านั้น */
+  /* บรรทัด LINE — ล่างซ้าย · Noto Sans Thai 500 · 36 px · ชุดมืด dark:primary */
+  .handle { font-size: var(--size-caption); font-weight: 500; line-height: 1.4; color: var(--color-primary); padding-top: 0.25em; margin: 0; }
+  /* เส้นพื้นที่ปลอดภัย: ?guides=1 ในแท็บปกติ หรือใส่ class="show-guides" ที่ <body> ตอน export แบบ headless */
+  .safe-guides { display: none; position: absolute; top: var(--safe-top); bottom: var(--safe-bottom); left: var(--safe-left); right: var(--safe-right);
+                 border: 3px dashed rgba(255,0,0,.7); pointer-events: none; }
+  body.show-guides .safe-guides { display: block; }
+</style>
+</head>
+<body>
+<div id="frame" data-format="story-reel" data-brand="ลมเบา โยคะ" data-theme="dark">
+  <div class="photo" data-edit="image" title="เปลี่ยนค่า --photo ใน [data-theme=dark]"></div>
+  <div class="scrim"></div>
+  <div class="safe">
+    <p class="logo" data-edit="logo">ลมเบา<small>โยคะ · อารีย์</small></p>
+    <span class="label" data-edit="text">ทิปหลังออฟฟิศ · 1 นาที</span>
+    <h1 class="hook" data-edit="text">นั่งนานจนหลังตึง <em>ลองท่านี้</em></h1>
+    <p class="caption" data-edit="text">ลุกยืนทุก <b>50 นาที</b> ยกแขนขึ้น หายใจออกยาว ๆ 3 ครั้ง</p>
+    <p class="handle" data-edit="text">LINE @lombao-yoga · อารีย์</p>
+  </div>
+  <div class="safe-guides"></div>
+</div>
+<script>if (location.search.includes('guides=1')) document.body.classList.add('show-guides');</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<!--
+  HOW TO EDIT ({{member_language}} — rewrite this block in the member's language)
+  1. Change only the lines marked data-edit. Text: replace the words between the tags.
+     Image: replace the URL in --photo. Logo: replace logo.svg. Colours: only in :root (from tokens.json).
+  2. Open this file in Chrome. Add ?guides=1 to the address to see the safe-area box (normal tab only;
+     headless Chrome ignores a file:// URL with ?query — for a guides export, copy the file and put class="show-guides" on <body>).
+  3. Export: Chrome → print to PDF at exact size, or a screenshot tool at 100 %, or
+     "$CHROME_PATH" --headless --screenshot=post.png --window-size={{W}},{{H}} this-file.html
+  4. Keep text inside the dashed safe box. If a line wraps to 3 lines, shorten the words, not the font.
+  Template: {{format_id}} {{W}}x{{H}} · brand {{brand_name}} · tokens v{{version}} · {{date}}
+-->
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<title>{{brand_name}} — {{format_id}} {{variant}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family={{heading_font_url}}&family={{body_font_url}}&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* from tokens.json — do not invent new colours here */
+    --color-bg: #{{bg}};
+    --color-surface: #{{surface}};
+    --color-text-1: #{{text1}};
+    --color-text-2: #{{text2}};
+    --color-primary: #{{primary}};
+    --color-on-primary: #{{on_primary}};
+    --color-accent: #{{accent}};
+    --color-scrim: {{scrim}};
+    --font-heading: "{{heading_font}}", "{{body_font}}", system-ui, sans-serif;
+    --font-body: "{{body_font}}", system-ui, sans-serif;
+    --size-hook: {{hook_px}}px;
+    --size-body: {{body_px}}px;
+    --size-label: {{label_px}}px;
+    --space: 8px;
+    --radius: {{radius_md}}px;
+    --photo: url("{{photo_url}}");           /* data-edit="image" */
+    --safe-top: {{safe_top}}px; --safe-bottom: {{safe_bottom}}px; --safe-left: {{safe_left}}px; --safe-right: {{safe_right}}px;
+  }
+  html, body { margin: 0; background: #888; }
+  #frame {
+    position: relative; width: {{W}}px; height: {{H}}px; overflow: hidden;
+    background: var(--color-bg); color: var(--color-text-1); font-family: var(--font-body);
+  }
+  .photo { position: absolute; inset: 0; background: var(--photo) center / cover no-repeat; }
+  .scrim { position: absolute; inset: 0; background: var(--color-scrim); }
+  .safe { position: absolute; top: var(--safe-top); bottom: var(--safe-bottom); left: var(--safe-left); right: var(--safe-right);
+          display: flex; flex-direction: column; justify-content: flex-end; gap: calc(var(--space) * 3); }
+  .label { display: inline-block; align-self: flex-start; font-size: var(--size-label); font-weight: 600; letter-spacing: 0;
+           padding: calc(var(--space) * 1) calc(var(--space) * 2); border-radius: 999px;
+           background: var(--color-accent); color: var(--color-bg); }
+  .hook { font-family: var(--font-heading); font-size: var(--size-hook); font-weight: 800; line-height: 1.2;
+          padding-top: 0.25em; /* keeps Thai tone marks from clipping */ margin: 0; max-width: 92%; }
+  .hook em { font-style: normal; color: var(--color-primary); }
+  .body { font-size: var(--size-body); line-height: 1.45; color: var(--color-text-2); margin: 0; max-width: 88%; padding-top: 0.25em; }
+  .bar { display: flex; align-items: center; justify-content: space-between; margin-top: calc(var(--space) * 2); }
+  .bar img { height: 48px; }
+  .handle { font-size: var(--size-label); font-weight: 600; color: var(--color-text-2); }
+  /* safe-area guides: open with ?guides=1 in a normal Chrome tab, or add class "show-guides" to <body> for headless export */
+  .safe-guides { display: none; position: absolute; top: var(--safe-top); bottom: var(--safe-bottom); left: var(--safe-left); right: var(--safe-right);
+            border: 3px dashed rgba(255,0,0,.7); pointer-events: none; }
+  body.show-guides .safe-guides { display: block; }
+</style>
+</head>
+<body>
+<div id="frame" data-format="{{format_id}}" data-brand="{{brand_name}}">
+  <div class="photo" data-edit="image" title="Replace --photo in :root"></div>
+  <div class="scrim"></div>
+  <div class="safe">
+    <span class="label" data-edit="text">{{label_text}}</span>
+    <h1 class="hook" data-edit="text">{{hook_line_1}} <em>{{hook_emphasis}}</em></h1>
+    <p class="body" data-edit="text">{{body_line}}</p>
+    <div class="bar">
+      <img src="{{logo_file}}" alt="{{brand_name}} logo" data-edit="logo">
+      <span class="handle" data-edit="text">{{handle}}</span>
+    </div>
+  </div>
+  <div class="safe-guides"></div>
+</div>
+<script>if (location.search.includes('guides=1')) document.body.classList.add('show-guides');</script>
+</body>
+</html>

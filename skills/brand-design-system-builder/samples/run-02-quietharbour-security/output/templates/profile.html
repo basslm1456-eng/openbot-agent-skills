@@ -1,0 +1,43 @@
+<!doctype html>
+<!--
+  HOW TO EDIT (English)
+  1. The profile picture is the wordmark's monogram "q" (set in the heading font) on the dark ink — keep it one colour.
+     Replace the letter with the real wordmark monogram file when you have it (data-edit="logo").
+  2. Platforms crop the picture to a CIRCLE. Everything must stay inside the inner 70 % circle.
+     Add #guides to the address to see the circle and the 150 px safe box.
+  3. Export: "$CHROME_PATH" --headless=new --screenshot=profile.png --window-size=1000,1000 --hide-scrollbars profile.html
+     Upload 1000×1000; platforms downscale it themselves.
+  Template: profile 1000×1000 · DARK set · brand Quietharbour Security · tokens v1.1 · 2026-10-31
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quietharbour Security — profile picture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-bg: #0B1220; --color-text-1: #EEF2F7; --color-accent: #5FD0BD;
+    --font-heading: "Manrope", "Inter", system-ui, sans-serif;
+    --safe: 150px;
+  }
+  html, body { margin: 0; background: #888; }
+  #frame { position: relative; width: 1000px; height: 1000px; overflow: hidden; background: var(--color-bg); color: var(--color-text-1); display: grid; place-items: center; }
+  .mark { font-family: var(--font-heading); font-weight: 800; font-size: 560px; line-height: 1; letter-spacing: -0.04em; transform: translateY(-70px); }
+  .dot { position: absolute; width: 56px; height: 56px; border-radius: 50%; background: var(--color-accent); left: 50%; top: 50%; transform: translate(176px, 68px); }
+  .safe-guides { display: none; }
+  body.guides .safe-guides { display: block; }
+  .safe-guides .circle { position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 2000px rgba(255,0,0,0.25); }
+  .safe-guides .inner { position: absolute; left: 15%; top: 15%; width: 70%; height: 70%; border-radius: 50%; border: 3px dashed rgba(255,0,0,.8); }
+  .safe-guides .box { position: absolute; inset: var(--safe); border: 3px dashed rgba(255,0,0,.5); }
+</style>
+</head>
+<body>
+<div id="frame" data-format="profile" data-brand="Quietharbour Security" data-theme="dark">
+  <div class="mark" data-edit="logo">q</div>
+  <div class="dot" title="the one accent: a sea-glass full stop"></div>
+  <div class="safe-guides"><div class="circle"></div><div class="inner"></div><div class="box"></div></div>
+</div>
+<script>const q=new URLSearchParams(location.search+'&'+location.hash.slice(1));if(q.has('guides'))document.body.classList.add('guides');</script>
+</body>
+</html>

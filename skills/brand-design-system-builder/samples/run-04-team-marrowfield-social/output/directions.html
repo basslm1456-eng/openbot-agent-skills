@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Marrowfield Social — 3 directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600&family=Oswald:wght@500;600&family=Lora:ital,wght@0,400;1,400&family=Bebas+Neue&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; background: #E6E6E1; }
+  body { font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; color: #121212; padding: 48px 48px 56px; }
+  h1 { font-family: "Anton", sans-serif; font-size: 44px; font-weight: 400; line-height: 1.1; letter-spacing: .01em; text-transform: uppercase; }
+  .sub { font-size: 20px; line-height: 1.5; color: #4A4A46; margin: 10px 0 36px; }
+  .dir { padding: 40px 44px 44px; margin-bottom: 36px; position: relative; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+  .name { font-size: 30px; line-height: 1.2; }
+  .axes { font-size: 18px; line-height: 1.5; opacity: .8; }
+  .mood { font-size: 21px; line-height: 1.5; margin-bottom: 26px; opacity: .9; }
+  .swatches { display: flex; gap: 12px; margin-bottom: 30px; }
+  .sw { flex: 1; height: 124px; padding: 12px 14px; display: flex; flex-direction: column; justify-content: flex-end; font-size: 17px; line-height: 1.4; border: 1px solid rgba(0,0,0,.12); }
+  .sw b { display: block; font-weight: 600; }
+  .sample { display: grid; grid-template-columns: 1fr 300px; gap: 36px; align-items: start; }
+  .hl { font-size: 92px; line-height: .98; margin-bottom: 18px; }
+  .body { font-size: 30px; line-height: 1.45; max-width: 640px; }
+  .pt { font-size: 24px; line-height: 1.45; max-width: 640px; margin-top: 12px; opacity: .85; }
+  .side { display: flex; flex-direction: column; gap: 14px; }
+  .btn { font-size: 26px; line-height: 1.2; padding: 18px 26px; text-align: center; font-weight: 600; }
+  .badge { font-size: 22px; line-height: 1.2; padding: 10px 18px; align-self: flex-start; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+  .card { font-size: 22px; line-height: 1.45; padding: 18px 22px; }
+  .wm { font-size: 22px; line-height: 1; letter-spacing: -.02em; text-transform: uppercase; font-family: "Anton", sans-serif; }
+  .wm small { display: block; font-family: "Archivo", sans-serif; font-size: 13px; letter-spacing: 0; text-transform: none; opacity: .65; margin-top: 6px; }
+  .font { font-size: 17px; line-height: 1.5; margin-top: 22px; opacity: .75; }
+
+  /* A · Acid Blackout — dark · loud · type-only · raw-modern */
+  .a { background: #0A0A0A; color: #F2F2EE; }
+  .a .name, .a .hl { font-family: "Anton", sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .005em; }
+  .a .name { color: #C8FF3D; }
+  .a .hl { color: #F2F2EE; }
+  .a .hl em { font-style: normal; color: #C8FF3D; }
+  .a .body, .a .card, .a .btn, .a .badge, .a .pt { font-family: "Archivo", sans-serif; }
+  .a .btn { background: #C8FF3D; color: #0A0A0A; }
+  .a .badge { background: #FF4F1F; color: #0A0A0A; }
+  .a .card { background: #1C1C1A; color: #F2F2EE; border-left: 6px solid #FF4F1F; }
+  .a .sw { border-color: rgba(255,255,255,.14); }
+  .a .font, .a .axes { color: #A3A39C; opacity: 1; }
+
+  /* B · Paper Masthead — light · quiet · photo-led · editorial-classic */
+  .b { background: #F4F1E8; color: #121212; border: 2px solid #121212; }
+  .b .name, .b .hl { font-family: "Oswald", sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: .01em; }
+  .b .hl { font-size: 84px; line-height: 1.08; }
+  .b .hl em { font-style: normal; display: inline-block; line-height: .9; background: #C8FF3D; padding: .04em .08em 0; vertical-align: baseline; }
+  .b .body, .b .card, .b .pt { font-family: "Lora", serif; }
+  .b .btn, .b .badge { font-family: "Oswald", sans-serif; font-weight: 500; }
+  .b .btn { background: #121212; color: #C8FF3D; }
+  .b .badge { background: #7A1E2E; color: #F4F1E8; }
+  .b .card { background: #FFFFFF; color: #121212; border: 1px solid #121212; font-style: italic; }
+  .b .font, .b .axes { color: #5C5B55; opacity: 1; }
+
+  /* C · Lime Flood — lime base · loud · graphic + screenshot · raw-modern · cool */
+  .c { background: #C8FF3D; color: #0A0A0A; }
+  .c .name, .c .hl { font-family: "Bebas Neue", sans-serif; font-weight: 400; letter-spacing: .01em; }
+  .c .hl { font-size: 104px; line-height: .95; }
+  .c .hl em { font-style: normal; color: #4A1FA3; }
+  .c .body, .c .card, .c .btn, .c .badge, .c .pt { font-family: "Space Grotesk", sans-serif; }
+  .c .btn { background: #0A0A0A; color: #C8FF3D; }
+  .c .badge { background: #4A1FA3; color: #C8FF3D; }
+  .c .card { background: #FFFFFF; color: #0A0A0A; border: 2px solid #0A0A0A; }
+  .c .sw { border-color: rgba(0,0,0,.18); }
+  .c .font, .c .axes { color: #0A0A0A; opacity: .75; }
+
+  .foot { font-size: 16px; line-height: 1.5; color: #4A4A46; }
+</style>
+</head>
+<body>
+<h1>Marrowfield Social — 3 directions</h1>
+<p class="sub">Lime <b>#C8FF3D</b> + black <b>#0A0A0A</b> stay the core in all three · they differ on light/dark · loud/quiet · type-only/photo-led · classic/modern · all fonts OFL · Latin + Portuguese accents · every text pair measured</p>
+
+<section class="dir a">
+  <div class="head"><div class="name">A · Acid Blackout</div><div class="axes">dark · loud · type-only · raw-modern · one surprise: signal orange</div></div>
+  <p class="mood">Black poster wall, lime words the size of the frame, one orange sticker. The wordmark's home turf.</p>
+  <div class="swatches">
+    <div class="sw" style="background:#0A0A0A;color:#F2F2EE"><b>Background</b>#0A0A0A</div>
+    <div class="sw" style="background:#F2F2EE;color:#0A0A0A"><b>Text</b>#F2F2EE</div>
+    <div class="sw" style="background:#C8FF3D;color:#0A0A0A"><b>Primary</b>#C8FF3D</div>
+    <div class="sw" style="background:#FF4F1F;color:#0A0A0A"><b>Secondary</b>#FF4F1F</div>
+    <div class="sw" style="background:#A3A39C;color:#0A0A0A"><b>Accent</b>#A3A39C</div>
+  </div>
+  <div class="sample">
+    <div>
+      <div class="hl">Your feed looks like <em>six agencies.</em></div>
+      <div class="body">Strategy, content and paid social for DTC fashion and food brands. Twelve people, Lisbon, three markets.</div>
+      <div class="pt">Conteúdo que dá que falar — estratégia, produção e paid social para marcas em Portugal, Espanha e Reino Unido.</div>
+      <div class="font">Anton 400 (headlines, caps) + Archivo 400/600 (body) · OFL · Latin + Latin-ext</div>
+    </div>
+    <div class="side">
+      <div class="btn">Book a call</div>
+      <div class="badge">Case study</div>
+      <div class="card">Client screenshots sit on a white chip, never straight on black.</div>
+      <div class="wm" style="color:#C8FF3D">Marrowfield<small>wordmark stand-in — the member's own file replaces this</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="dir b">
+  <div class="head"><div class="name">B · Paper Masthead</div><div class="axes">light · quieter · photo-led · editorial-classic · one surprise: oxblood</div></div>
+  <p class="mood">Warm paper, ink-black masthead type, a serif that reads like a magazine column, lime used as a highlighter stroke.</p>
+  <div class="swatches">
+    <div class="sw" style="background:#F4F1E8;color:#121212"><b>Background</b>#F4F1E8</div>
+    <div class="sw" style="background:#121212;color:#F4F1E8"><b>Text</b>#121212</div>
+    <div class="sw" style="background:#C8FF3D;color:#121212"><b>Primary</b>#C8FF3D</div>
+    <div class="sw" style="background:#7A1E2E;color:#F4F1E8"><b>Secondary</b>#7A1E2E</div>
+    <div class="sw" style="background:#5C5B55;color:#F4F1E8"><b>Accent</b>#5C5B55</div>
+  </div>
+  <div class="sample">
+    <div>
+      <div class="hl">Six fonts. One agency. <em>Fixed.</em></div>
+      <div class="body">Case study: how a Porto food brand went from twelve posts a month to one idea a week — and tripled saves.</div>
+      <div class="pt">Estudo de caso: de doze publicações por mês a uma ideia por semana. Mais conversa, menos ruído.</div>
+      <div class="font">Oswald 600 (headlines, caps) + Lora 400 / 400 italic (body) · OFL · Latin + Latin-ext</div>
+    </div>
+    <div class="side">
+      <div class="btn">Read the case</div>
+      <div class="badge">Issue 04</div>
+      <div class="card">Pull quote in Lora italic, on a white card with an ink rule.</div>
+      <div class="wm" style="color:#121212">Marrowfield<small>wordmark stand-in — the member's own file replaces this</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="dir c">
+  <div class="head"><div class="name">C · Lime Flood</div><div class="axes">lime base · loud · graphic + screenshots · raw-modern · one surprise: deep violet</div></div>
+  <p class="mood">The whole frame is lime. Black type cut tall, violet for the one word that bites, white chips hold the work. Flips to black for Reels.</p>
+  <div class="swatches">
+    <div class="sw" style="background:#C8FF3D;color:#0A0A0A"><b>Background</b>#C8FF3D</div>
+    <div class="sw" style="background:#0A0A0A;color:#C8FF3D"><b>Text</b>#0A0A0A</div>
+    <div class="sw" style="background:#0A0A0A;color:#F2F2EE;border-color:#0A0A0A"><b>Primary</b>#0A0A0A</div>
+    <div class="sw" style="background:#4A1FA3;color:#C8FF3D"><b>Secondary</b>#4A1FA3</div>
+    <div class="sw" style="background:#FFFFFF;color:#0A0A0A"><b>Accent</b>#FFFFFF</div>
+  </div>
+  <div class="sample">
+    <div>
+      <div class="hl">Lime is not <em>a phase.</em></div>
+      <div class="body">We run social for brands people actually talk about. Fashion, food, three countries, no rocket emojis.</div>
+      <div class="pt">Gerimos as redes de marcas de que as pessoas falam. Moda, comida, três países, nenhum foguetão.</div>
+      <div class="font">Bebas Neue 400 (headlines, caps) + Space Grotesk 400/500 (body) · OFL · Latin + Latin-ext</div>
+    </div>
+    <div class="side">
+      <div class="btn">We're hiring</div>
+      <div class="badge">Paid social</div>
+      <div class="card">Screenshot chip: white, 2 px black edge, so client work never fights the lime.</div>
+      <div class="wm" style="color:#0A0A0A">Marrowfield<small>wordmark stand-in — the member's own file replaces this</small></div>
+    </div>
+  </div>
+</section>
+
+<p class="foot">Lime on white or paper fails every contrast test (1.18:1 / 1.04:1) — lime is never text on a light background; it is text on black or a block carrying black text. Contrast table in directions.md. @marrowfield on every post.</p>
+</body>
+</html>

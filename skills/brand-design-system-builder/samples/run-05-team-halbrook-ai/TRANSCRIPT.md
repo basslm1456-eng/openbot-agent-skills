@@ -1,0 +1,32 @@
+# Team run 05 — "Halbrook AI" (fictional AI company, Singapore) · 2026-10-31
+
+> Purpose: team-mode run (Lead + 4 agents, gates M1–M4) on an international B2B AI company with no logo (exercises the draft-wordmark path), two scripts (Latin + Japanese), light main + dark for video. Member answers are scripted by the repo owner. Everything is fictional; no real company, product, person or account.
+
+## Stage 0–1 · Intake (Lead)
+**AI:** Hello. I'll ask short questions in a few rounds, five at most each; skip anything you're unsure about. Then I'll show you 2–3 looks to choose from and build the full system from your pick.
+Round A: 1) What is the company and what does it offer? 2) Who is it for? 3) Which language(s) will posts be in? 4) Where will people see it most? 5) Is the name fixed?
+**Member:** 1) Halbrook AI, 40 people in Singapore. We build document-understanding software for logistics and insurance teams: it reads bills of lading, claims forms and invoices and turns them into checked data. 2) Operations leaders and CTOs at mid-size logistics and insurance companies in Southeast Asia, Japan and the EU. 3) English, with Japanese for the Japan market. 4) LinkedIn mostly, X for the engineering crowd, YouTube for product walkthroughs, and our website's share images. 5) Fixed.
+**AI:** Round B: 1) Three words for how the brand should feel. 2) If the brand were a person at a party, how would they act? 3) What should people feel 2 seconds after seeing a post? 4) What should it never feel like? 5) Values or a promise every post carries?
+**Member:** 1) Precise · calm · human. 2) The engineer who explains the hard thing in one sentence and doesn't oversell. 3) "These people know what they're doing and won't waste my time." 4) Never sci-fi, never hype, never a glowing brain. 5) Show the model's limits honestly — we publish where it fails.
+**AI:** Round C: 1) Brands or looks you like, and why. 2) Ones you don't want to look like. 3) Colours you use or love / colours to avoid. 4) Fonts you like, or just rounded / sharp / classic. 5) Logo, photos, old posts?
+**Member:** 1) A scientific journal's figure style — thin rules, clear labels, nothing decorative. A Japanese architecture firm's website: white space, one accent, thin lines. 2) Purple-to-blue "AI" gradients, robot faces, neural-net glow. 3) Nothing fixed. Warm white and one deep ink-like colour feels right; avoid purple and neon. 4) Humanist, readable small, numbers must line up in tables. 5) No logo yet — can you give us a draft wordmark to react to? Photos: some product screenshots and a few team photos in the office.
+**AI:** Round D: 1) Formats you post most. 2) Mostly screenshots, talking-head, graphics, or a mix? 3) Light, dark, or both? 4) Anything that must appear on every post? 5) Anything to avoid?
+**Member:** 1) LinkedIn post images and carousels, X posts, YouTube thumbnails, website share images. 2) Mix of product screenshots and simple graphics; some talking-head for YouTube. 3) Light as the main look; YouTube thumbnails can be dark. 4) Skip. 5) No "100% accurate" or "replaces your team" claims; no AI-generated faces.
+
+## Stage 2 · Brief → M1
+**AI:** (brief as in `output/brand-brief.md`, 2 assumptions) Correct, or change anything?
+**Member:** Yes. One edit: our product is called "Ledgerline", mention it. → **M1 confirmed** "Yes. One edit: our product is called Ledgerline, mention it." (2026-10-31)
+
+## Stage 3 · Directions → M2
+**AI:** (sends `preview/directions.png`: A Ruled Ink · B Quiet Margin · C Bold Folio) Pick one, mix two (e.g. B's layout with A's ink), or want a different angle?
+**Member:** A, Ruled Ink — the figure idea is exactly us, keep the vermilion marker. For the wordmark I like B's lowercase "halbrook ai" better than A's rule; do that in A's face. → **M2 pick** "A, Ruled Ink. Keep the vermilion marker. Wordmark: B's lowercase idea, set in A's face." (2026-10-31)
+
+## Stage 4 · Foundation → QC gate1 → M3
+(backstage: Director built tokens (27 pairs), design-system, look sheet, draft wordmark · QC gate1 round 1 FAIL 2 blocks — a gradient scrim contradicting the "no gradients" rule, and a 20 px handle line under the 24 px minimum — Director fixed, round 2 PASS)
+**AI:** (sends `preview/look-sheet.png` and `preview/logo-draft.png`) Here is Ruled Ink as a system — paper, ink, one vermilion marker, Plex Sans with Japanese in Noto Sans JP, and your draft lowercase wordmark; every text/background pair is measured and passes. Two things to confirm: 1) X posts reuse the 1200×630 share image rather than a separate 1600×900 — fine? 2) the draft wordmark is AI-made and labelled draft; a designer should finish it. Shall we build the templates on this?
+**Member:** Yes, build. X reusing the share image is fine. The wordmark draft is a good start — we'll take it to a designer. → **M3 go** "Yes, build. X reusing the share image is fine. The wordmark draft is a good start." (2026-10-31)
+
+## Stage 5–7 · Templates ‖ Guide → QC gate2 → delivery → M4
+(backstage: Builder 4 templates + 10 PNGs ‖ Writer guide, prompt kit EN+JA, assumptions, changelog · Builder found the draft wordmark SVG fell back to a system font inside `<img>` → Director outlined the text to paths (fontTools) and added a paper-fill variant → Builder swapped templates to `<img>` · QC gate2 round 1 FAIL 3 blocks — saturation limit 1 contradicting the ink-blue button, no button size token, logo files missing from the guide — Director + Writer fixed · round 2 PASS · Lead asked Builder to drop the literal `{{ }}` braces from the sample copy and lift the thumbnail wordmark off the safe line · round 3 PASS)
+**AI:** Delivered: `brand/halbrook-ai/` with brief · design-system · tokens · four templates (LinkedIn insight · carousel light + dark · YouTube thumbnail · website/X share image) with previews · draft wordmark in ink and paper, outlined so it needs no font · quick-start · prompt kit (EN + JA) · QC passed both gates (contrast 27/27). Open questions: a vermilion detail in the wordmark or none, status colours needed, how much Japanese and who checks it, video beyond talking-head, keep AI textures or none. Change anything any time.
+**Member:** Accepted. No vermilion in the wordmark, keep it ink only. We'll have the Japanese checked in Tokyo. → **M4 accepted** "Accepted. No vermilion in the wordmark, keep it ink only." (2026-10-31) → tokens.meta.status = Confirmed by member · v1.0

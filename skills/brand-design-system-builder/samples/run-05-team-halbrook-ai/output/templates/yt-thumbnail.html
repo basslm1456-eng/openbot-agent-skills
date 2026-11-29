@@ -1,0 +1,114 @@
+<!doctype html>
+<!--
+  HOW TO EDIT — Halbrook AI · YouTube thumbnail · 1280×720 · dark set (ink)
+  1. Edit only the elements marked data-edit. Headline ≤ 4 words, no exclamation mark; one word may be
+     vermilion via <em> — that is the frame's only vermilion element. Label ≤ 3 words + episode number.
+  2. Talking head: put your photo path in --photo in :root (the left 440 px column, eye level, office daylight,
+     no AI-generated face). The photo is cropped to the column; keep the face in the middle of it. The text
+     never sits on the photo, so no scrim is needed.
+  3. Logo: <img src="../logo/draft-wordmark-dark.svg"> (paper fill for the ink background; a DRAFT, AI-generated,
+     not a final logo — your designer replaces the file). Keep the width ≥ 180 px, never stretch.
+  4. Colours and sizes come from tokens.json (color.dark, scale thumb-1280) — do not add new ones.
+     Never write "100% accurate" or "replaces your team".
+  5. Check: open in Chrome with ?guides=1 after the file name to see the safe-area box (bottom 120 px is where
+     YouTube puts the duration badge). If the headline wraps to 3 lines, shorten the words, not the font.
+  6. Export: "$CHROME_PATH" --headless=new --hide-scrollbars --virtual-time-budget=20000 --window-size=1280,720 --screenshot=yt-thumbnail.png yt-thumbnail.html
+  Placeholders (the data-edit elements, in order): {{photo_note}} · {{label}} · {{headline}} + {{headline_accent}} — the markup carries real sample copy, swap it for yours.
+  Template: yt-thumbnail 1280x720 · brand Halbrook AI · tokens v1.0 · 2026-10-31
+-->
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>Halbrook AI — yt-thumbnail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* from tokens.css v1.0 — light set kept for reference; the thumbnail always runs data-theme="dark" */
+    --color-bg: #F7F4EE;
+    --color-surface: #EEEAE1;
+    --color-text-1: #161B26;
+    --color-text-2: #5C6670;
+    --color-text-3: #626B77;
+    --color-primary: #1C2D4F;
+    --color-on-primary: #F7F4EE;
+    --color-accent: #C73E1D;
+    --color-on-accent: #F7F4EE;
+    --color-rule: #161B26;
+    --color-hairline: #D9D5CC;
+    --color-scrim: rgba(22,27,38,0.72);
+    --font-heading: "IBM Plex Sans", "Noto Sans JP", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-body: "IBM Plex Sans", "Noto Sans JP", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", "Noto Sans JP", ui-monospace, Menlo, monospace;
+    /* type scale thumb-1280 */
+    --size-headline: 110px;
+    --size-label: 40px;
+    --space-2: 8px; --space-3: 16px; --space-4: 24px; --space-5: 32px; --space-6: 48px;
+    --radius-sm: 2px;
+    --margin: 48px;
+    --photo-w: 440px;
+    --photo: none;                                 /* data-edit="image" — e.g. url("talking-head.jpg") */
+    --safe-top: 40px; --safe-bottom: 120px; --safe-left: 40px; --safe-right: 40px;   /* tokens.safe_area.yt-thumbnail */
+  }
+  [data-theme="dark"] {
+    /* tokens.color.dark */
+    --color-bg: #161B26;
+    --color-surface: #212838;
+    --color-text-1: #F7F4EE;
+    --color-text-2: #9AA3AE;
+    --color-text-3: #8089A0;
+    --color-primary: #F7F4EE;
+    --color-on-primary: #161B26;
+    --color-accent: #E8745A;
+    --color-on-accent: #161B26;
+    --color-rule: #F7F4EE;
+    --color-hairline: #2E3647;
+    --color-scrim: rgba(22,27,38,0.72);
+  }
+  html, body { margin: 0; background: #888; }
+  #frame {
+    position: relative; width: 1280px; height: 720px; overflow: hidden;
+    background: var(--color-bg); color: var(--color-text-1); font-family: var(--font-body);
+    font-variant-numeric: tabular-nums;
+  }
+  /* talking-head column: solid surface placeholder until --photo is set; no gradient anywhere */
+  .photo { position: absolute; top: 0; bottom: 0; left: 0; width: var(--photo-w);
+           background-color: var(--color-surface); background-image: var(--photo); background-position: center; background-size: cover;
+           border-right: 1px solid var(--color-rule); }
+  .photo .note { position: absolute; left: var(--margin); right: var(--space-4); bottom: calc(var(--safe-bottom) + var(--space-4));   /* 24 px clear of the bottom safe line */
+                 font-family: var(--font-mono); font-weight: 500; font-size: var(--size-label); line-height: 1.5;
+                 letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-2); margin: 0; }
+  .text { position: absolute; top: var(--margin); bottom: var(--safe-bottom); left: calc(var(--photo-w) + var(--margin)); right: var(--margin);
+          display: flex; flex-direction: column; }
+  .label { font-family: var(--font-mono); font-weight: 500; font-size: var(--size-label); line-height: 1.5;
+           letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-2); margin: 0;
+           padding-bottom: var(--space-3); border-bottom: 1px solid var(--color-rule); }
+  .headline { font-family: var(--font-heading); font-weight: 600; font-size: var(--size-headline); line-height: 1.15;
+              letter-spacing: -0.01em; margin: var(--space-3) 0 0; padding-top: 0.25em; }
+  .headline em { font-style: normal; color: var(--color-accent); }   /* the one vermilion element */
+  .bar { margin-top: auto; display: flex; align-items: center; padding-bottom: var(--space-4); }   /* 24 px: wordmark sits clearly above the bottom safe line */
+  .logo { display: block; width: 216px; height: auto; margin: 0; }   /* wordmark 7.57:1 → 29 px high; min 180 px wide; clear space ≈ 21 px kept by the 48 px margin and the empty bar */
+  .safe-guides { display: none; position: absolute; top: var(--safe-top); bottom: var(--safe-bottom); left: var(--safe-left); right: var(--safe-right);
+                 border: 3px dashed rgba(255,0,0,.7); pointer-events: none; }
+  body.show-guides .safe-guides { display: block; }
+</style>
+</head>
+<body>
+<div id="frame" data-format="yt-thumbnail" data-brand="Halbrook AI">
+  <div class="photo" data-edit="image" title="Set --photo in :root">
+    <p class="note" data-edit="text">Set --photo</p>
+  </div>
+  <div class="text">
+    <p class="label" data-edit="text">Ledgerline · ep. 12</p>
+    <h1 class="headline" data-edit="text">Where it <em>still fails</em></h1>
+    <div class="bar">
+      <!-- draft wordmark, AI-generated, not a final logo — the member's designer replaces this file (paper fill for dark) -->
+      <img class="logo" src="../logo/draft-wordmark-dark.svg" data-edit="logo" alt="halbrook ai (draft)">
+    </div>
+  </div>
+  <div class="safe-guides"></div>
+</div>
+<script>if (location.search.includes('guides=1')) document.body.classList.add('show-guides');</script>
+</body>
+</html>
